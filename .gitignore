@@ -17,7 +17,7 @@
 /build*/
 /codedocs
 /libs/
-/netsurfy
+/tinysurf
 /src/frontends/*/res/*/Messages
 \#*#
 __pycache__/

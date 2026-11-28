@@ -247,7 +247,7 @@ struct browser_window {
 
 	/** [iframe_count] iframes */
 	int iframe_count;
-	struct browser_window *iframes;
+	struct browser_window **iframes;
 
 	/** browser window child of root browser window which has input focus */
 	struct browser_window *focus;

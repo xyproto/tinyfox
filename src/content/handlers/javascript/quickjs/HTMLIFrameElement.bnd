@@ -8,6 +8,12 @@
  *         http://www.opensource.org/licenses/mit-license
  */
 
+class HTMLIFrameElement {
+	prologue %{
+#include "utils/corestrings.h"
+%};
+};
+
 init HTMLIFrameElement(struct dom_html_element *html_iframe_element::html_element);
 
 getter HTMLIFrameElement::align();
@@ -33,6 +39,11 @@ setter HTMLIFrameElement::name();
 
 getter HTMLIFrameElement::scrolling();
 setter HTMLIFrameElement::scrolling();
+
+getter HTMLIFrameElement::sandbox()
+%{
+	return qjsky_element_token_list(ctx, this_val, priv->parent.parent.parent.node, corestring_dom_sandbox, QJSKY_HIDDEN_SANDBOX_LIST);
+%}
 
 getter HTMLIFrameElement::src();
 setter HTMLIFrameElement::src();

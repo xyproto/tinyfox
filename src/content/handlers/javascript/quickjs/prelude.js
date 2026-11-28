@@ -5099,22 +5099,8 @@
         prompt: function () {
             return null;
         },
-        postMessage: function (message, targetOrigin) {
-            var data = structuredClone(message);
-            var origin = native.origin(global.location.href);
-            var target = typeof targetOrigin === "object" && targetOrigin !== null ? targetOrigin.targetOrigin : targetOrigin;
-            if (target !== undefined && target !== "*" && target !== "/" && native.origin(String(target)) !== origin) {
-                return;
-            }
-            setTimeout(function () {
-                var evt = typeof MessageEvent === "function" ? new MessageEvent("message", { data: data, origin: origin, source: global }) : new Event("message");
-                if (!("data" in evt) || evt.data !== data) {
-                    define(evt, "data", data);
-                    define(evt, "origin", origin);
-                    define(evt, "source", global);
-                }
-                global.dispatchEvent(evt);
-            }, 0);
+        postMessage: function (message, targetOrigin, transfer) {
+            sendWindowMessage(native.windowId(0), message, targetOrigin, transfer);
         }
     };
     Object.keys(windowCompat).forEach(function (name) {
@@ -6655,6 +6641,467 @@
         Promise.reject(e);
     }
 
+    var portCreating = false;
+    function MessagePort() {
+        if (!portCreating) {
+            throw new TypeError("Illegal constructor");
+        }
+        var onmessage = null;
+        define(this, "_other", null);
+        define(this, "_queue", []);
+        define(this, "_started", false);
+        define(this, "_closed", false);
+        this.onmessageerror = null;
+        Object.defineProperty(this, "onmessage", {
+            get: function () { return onmessage; },
+            set: function (fn) { onmessage = fn; this.start(); },
+            configurable: true,
+            enumerable: true
+        });
+    }
+    Object.setPrototypeOf(MessagePort.prototype, SimpleEventTarget.prototype);
+    define(MessagePort.prototype, Symbol.toStringTag, "MessagePort");
+    define(MessagePort.prototype, "_flush", function () {
+        var self = this;
+        if (!this._started || this._closed || this._queue.length === 0 || this._flushing) {
+            return;
+        }
+        define(this, "_flushing", true);
+        setTimeout(function () {
+            define(self, "_flushing", false);
+            while (self._started && !self._closed && self._queue.length > 0) {
+                var m = self._queue.shift();
+                self._emit("message", { data: m.data, origin: "", lastEventId: "", source: null, ports: m.ports });
+            }
+        }, 0);
+    });
+    define(MessagePort.prototype, "postMessage", function (message, transfer) {
+        var list = Array.isArray(transfer) ? transfer : (transfer && Array.isArray(transfer.transfer) ? transfer.transfer : []);
+        var ports = list.filter(function (t) { return t instanceof MessagePort; });
+        var other = this._other;
+        if (this._closed || other === null || other._closed) {
+            return;
+        }
+        if (other._remote !== undefined) {
+            postToFrame(1, other._remote, message, ports, "", "*", other._bridge);
+            return;
+        }
+        var data = structuredClone(message);
+        other._queue.push({ data: data, ports: ports });
+        other._flush();
+    });
+    define(MessagePort.prototype, "start", function () {
+        define(this, "_started", true);
+        this._flush();
+    });
+    define(MessagePort.prototype, "close", function () {
+        define(this, "_closed", true);
+    });
+    function MessageChannel() {
+        if (!new.target) {
+            throw new TypeError("Constructor MessageChannel requires 'new'");
+        }
+        portCreating = true;
+        try {
+            define(this, "port1", new MessagePort());
+            define(this, "port2", new MessagePort());
+        } finally {
+            portCreating = false;
+        }
+        define(this.port1, "_other", this.port2);
+        define(this.port2, "_other", this.port1);
+    }
+    define(MessageChannel.prototype, Symbol.toStringTag, "MessageChannel");
+    defineMissing(global, "MessagePort", MessagePort);
+    defineMissing(global, "MessageChannel", MessageChannel);
+
+    var frameProxies = new Map();
+    var framePortBridges = new Map();
+    var pendingFrameElements = [];
+    var bridgeCounter = 0;
+
+    function newMessagePort() {
+        portCreating = true;
+        try {
+            return new MessagePort();
+        } finally {
+            portCreating = false;
+        }
+    }
+
+    function bridgePort(targetId, port) {
+        var bridge = "b" + native.windowId(0) + "-" + Date.now().toString(36) + "-" + (bridgeCounter++) + "-" + Math.random().toString(36).slice(2);
+        var other = port._other;
+        define(port, "_closed", true);
+        if (other !== null && other._remote === undefined) {
+            define(other, "_other", { _remote: targetId, _bridge: bridge });
+            framePortBridges.set(bridge, other);
+        }
+        return bridge;
+    }
+
+    function postToFrame(kind, targetId, message, ports, origin, targetOrigin, bridge) {
+        if (targetId < 0) {
+            return;
+        }
+        var bridges = ports.map(function (p) { return bridgePort(targetId, p); });
+        try {
+            native.postFrame(kind, targetId, [message, bridges], origin, targetOrigin, bridge);
+        } catch (e) {
+            throw domException("The object can not be cloned.", "DataCloneError");
+        }
+    }
+
+    function makeWindowProxy(resolve) {
+        var proxy = {
+            postMessage: function (message, targetOrigin, transfer) {
+                sendWindowMessage(resolve(), message, targetOrigin, transfer);
+            },
+            focus: function () {
+            },
+            blur: function () {
+            },
+            close: function () {
+            }
+        };
+        Object.defineProperty(proxy, "closed", { get: function () { return resolve() < 0; }, enumerable: true });
+        Object.defineProperty(proxy, "window", { get: function () { return proxy; }, enumerable: true });
+        Object.defineProperty(proxy, "self", { get: function () { return proxy; }, enumerable: true });
+        Object.defineProperty(proxy, "frames", { get: function () { return proxy; }, enumerable: true });
+        define(proxy, Symbol.toStringTag, "Window");
+        return new Proxy(proxy, {
+            get: function (target, key) {
+                if (key in target) {
+                    return target[key];
+                }
+                if (typeof key === "string" && windowBuiltins.test(key)) {
+                    return global[key];
+                }
+                return undefined;
+            }
+        });
+    }
+    var windowBuiltins = /^(JSON|Math|Reflect|Atomics|Intl|Object|Function|Array|String|Number|Boolean|Symbol|BigInt|Date|RegExp|Error|EvalError|RangeError|ReferenceError|SyntaxError|TypeError|URIError|AggregateError|Promise|Proxy|Map|Set|WeakMap|WeakSet|WeakRef|ArrayBuffer|SharedArrayBuffer|DataView|(Ui|I)nt(8|16|32)Array|Uint8ClampedArray|Float(32|64)Array|Big(Ui|I)nt64Array|parseInt|parseFloat|isNaN|isFinite|encodeURI|encodeURIComponent|decodeURI|decodeURIComponent|escape|unescape|NaN|Infinity|undefined|TextEncoder|TextDecoder|URL|URLSearchParams|atob|btoa)$/;
+
+    function windowForId(id) {
+        if (id < 0) {
+            return null;
+        }
+        if (id === native.windowId(0)) {
+            return global;
+        }
+        var w = frameProxies.get(id);
+        if (w) {
+            return w;
+        }
+        for (var i = 0; i < pendingFrameElements.length; i++) {
+            var entry = pendingFrameElements[i];
+            if (native.windowId(3, entry.element) === id) {
+                pendingFrameElements.splice(i, 1);
+                frameProxies.set(id, entry.proxy);
+                return entry.proxy;
+            }
+        }
+        w = makeWindowProxy(function () { return id; });
+        frameProxies.set(id, w);
+        return w;
+    }
+
+    function frameWindowForElement(element) {
+        var id = native.windowId(3, element);
+        if (id >= 0) {
+            var known = frameProxies.get(id);
+            if (known) {
+                return known;
+            }
+        }
+        for (var i = 0; i < pendingFrameElements.length; i++) {
+            if (pendingFrameElements[i].element === element) {
+                if (id >= 0) {
+                    frameProxies.set(id, pendingFrameElements[i].proxy);
+                    return pendingFrameElements.splice(i, 1)[0].proxy;
+                }
+                return pendingFrameElements[i].proxy;
+            }
+        }
+        var proxy = makeWindowProxy(function () { return native.windowId(3, element); });
+        if (id >= 0) {
+            frameProxies.set(id, proxy);
+        } else {
+            pendingFrameElements.push({ element: element, proxy: proxy });
+        }
+        return proxy;
+    }
+
+    function sendWindowMessage(id, message, targetOrigin, transfer) {
+        var opts = typeof targetOrigin === "object" && targetOrigin !== null ? targetOrigin : null;
+        var target = opts ? opts.targetOrigin : targetOrigin;
+        var list = opts ? opts.transfer : transfer;
+        var origin = native.origin(global.location.href);
+        var ports = Array.isArray(list) ? list.filter(function (t) { return t instanceof MessagePort; }) : [];
+        if (target === undefined || target === "/") {
+            target = origin;
+        }
+        target = String(target);
+        if (id === native.windowId(0)) {
+            if (target !== "*" && native.origin(target) !== origin) {
+                return;
+            }
+            var data = structuredClone(message);
+            setTimeout(function () {
+                dispatchWindowMessage(data, origin, global, ports);
+            }, 0);
+            return;
+        }
+        postToFrame(0, id, message, ports, origin, target, "");
+    }
+
+    function dispatchWindowMessage(data, origin, source, ports) {
+        var evt = typeof MessageEvent === "function" ? new MessageEvent("message", { data: data, origin: origin, source: source, ports: ports }) : new Event("message");
+        if (!("data" in evt) || evt.data !== data) {
+            define(evt, "data", data);
+        }
+        if (evt.origin !== origin) {
+            define(evt, "origin", origin);
+        }
+        if (evt.source !== source) {
+            define(evt, "source", source);
+        }
+        if (!Array.isArray(evt.ports) || evt.ports.length !== ports.length) {
+            define(evt, "ports", ports);
+        }
+        global.dispatchEvent(evt);
+    }
+
+    function receiveFrameMessage(kind, sourceId, origin, targetOrigin, packet, bridge) {
+        var data = packet[0];
+        var ports = (packet[1] || []).map(function (b) {
+            var p = newMessagePort();
+            define(p, "_other", { _remote: sourceId, _bridge: b });
+            framePortBridges.set(b, p);
+            return p;
+        });
+        if (kind === 1) {
+            var port = framePortBridges.get(bridge);
+            if (port && !port._closed) {
+                port._queue.push({ data: data, ports: ports });
+                port._flush();
+            }
+            return;
+        }
+        if (targetOrigin !== "*" && native.origin(targetOrigin) !== native.origin(global.location.href)) {
+            return;
+        }
+        dispatchWindowMessage(data, origin, windowForId(sourceId), ports);
+    }
+
+    function relativeWindow(kind) {
+        return windowForId(native.windowId(kind));
+    }
+    Object.defineProperty(global, "parent", { get: function () { return relativeWindow(1); }, configurable: true, enumerable: true });
+    Object.defineProperty(global, "top", { get: function () { return relativeWindow(2); }, configurable: true, enumerable: true });
+    Object.defineProperty(global, "length", { get: function () { return native.windowId(5); }, configurable: true, enumerable: true });
+    if (typeof global.HTMLIFrameElement === "function") {
+        Object.defineProperty(global.HTMLIFrameElement.prototype, "contentWindow", {
+            get: function () { return frameWindowForElement(this); },
+            configurable: true,
+            enumerable: true
+        });
+    }
+
+    function Worker(url, options) {
+        if (!new.target) {
+            throw new TypeError("Constructor Worker requires 'new'");
+        }
+        var worker = this;
+        var resolved = new URL(String(url), global.location.href).href;
+        var inbox = [];
+        var scope = Object.create(DedicatedWorkerGlobalScope.prototype);
+        var imported = new Map();
+        var running = false;
+        var closed = false;
+        this.onmessage = null;
+        this.onerror = null;
+        this.onmessageerror = null;
+        define(this, "_scope", scope);
+        define(this, "_terminate", function () {
+            closed = true;
+        });
+        function deliverToScope(m) {
+            setTimeout(function () {
+                if (!closed) {
+                    scope._emit("message", { data: m.data, origin: "", lastEventId: "", source: null, ports: m.ports });
+                }
+            }, 0);
+        }
+        define(this, "_post", function (data, ports) {
+            if (closed) {
+                return;
+            }
+            if (running) {
+                deliverToScope({ data: data, ports: ports });
+            } else {
+                inbox.push({ data: data, ports: ports });
+            }
+        });
+        scope.onmessage = null;
+        scope.onerror = null;
+        scope.name = options && options.name ? String(options.name) : "";
+        scope.location = new URL(resolved);
+        scope.navigator = global.navigator;
+        scope.postMessage = function (message, transfer) {
+            var data = structuredClone(message);
+            var ports = transferredPorts(transfer);
+            setTimeout(function () {
+                if (!closed) {
+                    worker._emit("message", { data: data, origin: "", lastEventId: "", source: null, ports: ports });
+                }
+            }, 0);
+        };
+        scope.close = function () {
+            closed = true;
+        };
+        scope.importScripts = function () {
+            for (var i = 0; i < arguments.length; i++) {
+                var src = new URL(String(arguments[i]), resolved).href;
+                if (!imported.has(src)) {
+                    throw domException("Failed to load " + src, "NetworkError");
+                }
+                new Function("__scope", "with (__scope) {\n" + imported.get(src) + "\n}").call(sandbox, sandbox);
+            }
+        };
+        function inlineImports(code, depth) {
+            if (depth > 4) {
+                return code;
+            }
+            return code.replace(/importScripts\(\s*(['"])([^'"]+)\1\s*\)\s*;?/g, function (all, q, url) {
+                var src = new URL(url, resolved).href;
+                if (!imported.has(src)) {
+                    return all;
+                }
+                return "\n" + inlineImports(imported.get(src), depth + 1) + "\n;";
+            });
+        }
+        var sandbox = new Proxy(scope, {
+            has: function (target, key) {
+                if (key in target || key === "self" || key === "globalThis") {
+                    return true;
+                }
+                return typeof key === "string" && (workerHidden(key) || key in global);
+            },
+            get: function (target, key) {
+                if (key === Symbol.unscopables) {
+                    return undefined;
+                }
+                if (key === "self" || key === "globalThis") {
+                    return sandbox;
+                }
+                if (key === "eval") {
+                    return global.eval;
+                }
+                if (key in target) {
+                    return target[key];
+                }
+                if (typeof key === "string" && workerHidden(key)) {
+                    return undefined;
+                }
+                var v = global[key];
+                return typeof v === "function" && !/^[A-Z]/.test(String(key)) ? v.bind(global) : v;
+            },
+            set: function (target, key, value) {
+                target[key] = value;
+                return true;
+            }
+        });
+        var runner = null;
+        function runInSandbox(code) {
+            if (runner === null) {
+                runner = new Function("__scope", "return (function* () { var __code, __error; with (__scope) { while (true) { __code = yield __error; __error = undefined; try { eval(__code); } catch (e) { __error = { e: e }; } } } }).call(__scope);")(sandbox);
+                runner.next();
+            }
+            var result = runner.next(code).value;
+            if (result !== undefined) {
+                throw result.e;
+            }
+        }
+        function prefetchImports(code, depth) {
+            var urls = [];
+            var re = /importScripts\(\s*(['"])([^'"]+)\1/g;
+            var m;
+            while ((m = re.exec(code)) !== null) {
+                var src = new URL(m[2], resolved).href;
+                if (!imported.has(src) && urls.indexOf(src) < 0) {
+                    urls.push(src);
+                }
+            }
+            if (urls.length === 0 || depth > 4) {
+                return Promise.resolve();
+            }
+            return Promise.all(urls.map(function (src) {
+                return fetch(src).then(function (r) {
+                    if (!r.ok) {
+                        throw new TypeError("Failed to load " + src);
+                    }
+                    return r.text();
+                }).then(function (text) {
+                    imported.set(src, text);
+                    return prefetchImports(text, depth + 1);
+                });
+            }));
+        }
+        function fail(e) {
+            setTimeout(function () {
+                worker._emit("error", { message: String(e && e.message || e), error: e, filename: resolved, lineno: 0, colno: 0 });
+            }, 0);
+        }
+        fetch(resolved).then(function (r) {
+            if (!r.ok) {
+                throw new TypeError("Failed to load worker script " + resolved);
+            }
+            return r.text();
+        }).then(function (code) {
+            return prefetchImports(code, 0).then(function () {
+                return code;
+            });
+        }).then(function (code) {
+            if (closed) {
+                return;
+            }
+            runInSandbox(inlineImports(code, 0));
+            running = true;
+            inbox.splice(0).forEach(deliverToScope);
+        }).catch(fail);
+    }
+    Object.setPrototypeOf(Worker.prototype, SimpleEventTarget.prototype);
+    function WorkerGlobalScope() {
+        throw new TypeError("Illegal constructor");
+    }
+    Object.setPrototypeOf(WorkerGlobalScope.prototype, SimpleEventTarget.prototype);
+    define(WorkerGlobalScope.prototype, Symbol.toStringTag, "WorkerGlobalScope");
+    function DedicatedWorkerGlobalScope() {
+        throw new TypeError("Illegal constructor");
+    }
+    Object.setPrototypeOf(DedicatedWorkerGlobalScope.prototype, WorkerGlobalScope.prototype);
+    define(DedicatedWorkerGlobalScope.prototype, Symbol.toStringTag, "DedicatedWorkerGlobalScope");
+    define(DedicatedWorkerGlobalScope.prototype, "WorkerGlobalScope", WorkerGlobalScope);
+    define(DedicatedWorkerGlobalScope.prototype, "DedicatedWorkerGlobalScope", DedicatedWorkerGlobalScope);
+    var workerHiddenNames = /^(window|document|parent|top|frames|opener|frameElement|localStorage|sessionStorage|alert|confirm|prompt|print|open|close|stop|focus|blur|history|screen|customElements|getComputedStyle|matchMedia|requestAnimationFrame|cancelAnimationFrame|scroll|scrollTo|scrollBy|innerWidth|innerHeight|outerWidth|outerHeight|devicePixelRatio|Window|Document|Node|Element|Text|Comment|Event(Target)?|.*Element|HTML.*|SVG.*|CSS.*|Mutation.*|DOM(Parser|Implementation|TokenList|Rect.*|Matrix.*|Point.*)|Range|Selection|NodeList|NamedNodeMap|Attr|ShadowRoot)$/;
+    function workerHidden(name) {
+        return name !== "EventTarget" && name !== "Event" && workerHiddenNames.test(name);
+    }
+    define(Worker.prototype, Symbol.toStringTag, "Worker");
+    define(Worker.prototype, "postMessage", function (message, transfer) {
+        this._post(structuredClone(message), transferredPorts(transfer));
+    });
+    function transferredPorts(transfer) {
+        var list = Array.isArray(transfer) ? transfer : (transfer && Array.isArray(transfer.transfer) ? transfer.transfer : []);
+        return list.filter(function (t) { return t instanceof MessagePort; });
+    }
+    define(Worker.prototype, "terminate", function () {
+        this._terminate();
+    });
+    defineMissing(global, "Worker", Worker);
+
     function FileReader() {
         if (!new.target) {
             throw new TypeError("Constructor FileReader requires 'new'");
@@ -7331,6 +7778,7 @@
         },
         consoleFormatter: function () {
             return format(Array.prototype.slice.call(arguments));
-        }
+        },
+        receiveMessage: receiveFrameMessage
     };
 })

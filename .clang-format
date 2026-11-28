@@ -66,7 +66,7 @@ IncludeCategories:
     Priority:        2
   - Regex:           '"utils/'
     Priority:        4
-  - Regex:           '"netsurfy/'
+  - Regex:           '"tinysurf/'
     Priority:        5
   - Regex:           '.*'
     Priority:        6

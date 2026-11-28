@@ -144,6 +144,7 @@ static const char *const qjsky_hidden_names[QJSKY_HIDDEN__COUNT] = {
 	[QJSKY_HIDDEN_CHILD_NODES] = "child nodes",
 	[QJSKY_HIDDEN_CLASS_LIST] = "class list",
 	[QJSKY_HIDDEN_REL_LIST] = "rel list",
+	[QJSKY_HIDDEN_SANDBOX_LIST] = "sandbox list",
 	[QJSKY_HIDDEN_CONSOLE] = "console",
 	[QJSKY_HIDDEN_DATA] = "data",
 	[QJSKY_HIDDEN_DOM_IMPLEMENTATION] = "dom implementation",
@@ -3638,6 +3639,78 @@ static JSValue qjsky_native_run_module(JSContext *ctx,
 	return ret;
 }
 
+struct qjsky_frame_window {
+	int id;
+	jsheap *heap;
+	struct browser_window *bw;
+};
+
+static struct qjsky_frame_window *qjsky_frame_windows;
+static size_t qjsky_frame_window_count;
+static int qjsky_frame_window_next = 1;
+
+static int qjsky_frame_window_id(struct browser_window *bw)
+{
+	struct qjsky_frame_window *w;
+
+	if (bw == NULL || bw->jsheap == NULL) {
+		return -1;
+	}
+	for (size_t i = 0; i < qjsky_frame_window_count; i++) {
+		if (qjsky_frame_windows[i].heap == bw->jsheap) {
+			qjsky_frame_windows[i].bw = bw;
+			return qjsky_frame_windows[i].id;
+		}
+	}
+	w = realloc(qjsky_frame_windows,
+		    (qjsky_frame_window_count + 1) * sizeof(*w));
+	if (w == NULL) {
+		return -1;
+	}
+	qjsky_frame_windows = w;
+	w[qjsky_frame_window_count].id = qjsky_frame_window_next++;
+	w[qjsky_frame_window_count].heap = bw->jsheap;
+	w[qjsky_frame_window_count].bw = bw;
+	return w[qjsky_frame_window_count++].id;
+}
+
+static struct browser_window *qjsky_frame_window_bw(int id)
+{
+	for (size_t i = 0; i < qjsky_frame_window_count; i++) {
+		if (qjsky_frame_windows[i].id == id) {
+			return qjsky_frame_windows[i].bw;
+		}
+	}
+	return NULL;
+}
+
+static void qjsky_frame_window_forget(jsheap *heap)
+{
+	for (size_t i = 0; i < qjsky_frame_window_count; i++) {
+		if (qjsky_frame_windows[i].heap == heap) {
+			qjsky_frame_windows[i] =
+				qjsky_frame_windows[--qjsky_frame_window_count];
+			return;
+		}
+	}
+}
+
+static jsthread *qjsky_frame_window_thread(struct browser_window *bw)
+{
+	html_content *htmlc;
+
+	if (bw == NULL || bw->current_content == NULL ||
+	    content_get_type(bw->current_content) != CONTENT_HTML) {
+		return NULL;
+	}
+	htmlc = (html_content *)hlcache_handle_get_content(bw->current_content);
+	if (htmlc == NULL || htmlc->jsthread == NULL ||
+	    htmlc->jsthread->pending_destroy) {
+		return NULL;
+	}
+	return htmlc->jsthread;
+}
+
 nserror js_newheap(int timeout, jsheap **heap)
 {
 	jsheap *ret = calloc(1, sizeof(*ret));
@@ -3693,6 +3766,7 @@ static void qjsky_destroyheap(jsheap *heap)
 
 void js_destroyheap(jsheap *heap)
 {
+	qjsky_frame_window_forget(heap);
 	heap->pending_destroy = true;
 	if (heap->live_threads == 0) {
 		qjsky_destroyheap(heap);
@@ -4805,6 +4879,170 @@ static JSValue qjsky_native_session_write(JSContext *ctx,
 	return JS_TRUE;
 }
 
+struct qjsky_frame_message {
+	int target;
+	int source;
+	int kind;
+	int tries;
+	char *origin;
+	char *target_origin;
+	char *bridge;
+	uint8_t *data;
+	size_t len;
+};
+
+static void qjsky_frame_message_free(struct qjsky_frame_message *m)
+{
+	free(m->origin);
+	free(m->target_origin);
+	free(m->bridge);
+	free(m->data);
+	free(m);
+}
+
+static void qjsky_frame_message_cb(void *p)
+{
+	struct qjsky_frame_message *m = p;
+	struct browser_window *bw = qjsky_frame_window_bw(m->target);
+	jsthread *thread = qjsky_frame_window_thread(bw);
+	JSContext *ctx;
+	JSValue fn, argv[6];
+
+	if (bw != NULL && thread == NULL && m->tries++ < 200) {
+		guit->misc->schedule(50, qjsky_frame_message_cb, m);
+		return;
+	}
+	if (thread == NULL) {
+		qjsky_frame_message_free(m);
+		return;
+	}
+	ctx = thread->ctx;
+	argv[4] = JS_ReadObject(ctx, m->data, m->len, 0);
+	if (JS_IsException(argv[4])) {
+		qjsky_dump_error(ctx);
+		qjsky_frame_message_free(m);
+		return;
+	}
+	fn = qjsky_generic(ctx, "receiveMessage");
+	argv[0] = JS_NewInt32(ctx, m->kind);
+	argv[1] = JS_NewInt32(ctx, m->source);
+	argv[2] = JS_NewString(ctx, m->origin);
+	argv[3] = JS_NewString(ctx, m->target_origin);
+	argv[5] = JS_NewString(ctx, m->bridge);
+	if (JS_IsFunction(ctx, fn)) {
+		JS_FreeValue(ctx,
+			     qjsky_call(ctx, fn, JS_UNDEFINED, 6, argv, true));
+	}
+	for (int i = 0; i < 6; i++) {
+		JS_FreeValue(ctx, argv[i]);
+	}
+	JS_FreeValue(ctx, fn);
+	qjsky_frame_message_free(m);
+}
+
+static JSValue qjsky_native_window_id(JSContext *ctx,
+				      JSValueConst this_val,
+				      int argc,
+				      JSValueConst *argv)
+{
+	struct browser_window *bw = qjsky_thread(ctx)->window_priv->win;
+	int kind, index;
+
+	if (bw == NULL || JS_ToInt32(ctx, &kind, argv[0]) < 0) {
+		return JS_NewInt32(ctx, -1);
+	}
+	switch (kind) {
+	case 0:
+		break;
+	case 1:
+		if (bw->browser_window_type == BROWSER_WINDOW_IFRAME &&
+		    bw->parent != NULL) {
+			bw = bw->parent;
+		}
+		break;
+	case 2:
+		while (bw->browser_window_type == BROWSER_WINDOW_IFRAME &&
+		       bw->parent != NULL) {
+			bw = bw->parent;
+		}
+		break;
+	case 3: {
+		node_private_t *el = qjsky_private(ctx, argv[1], QJSKY_IFACE_NODE);
+		struct box *box = el != NULL ? box_for_node(el->node) : NULL;
+
+		if (el != NULL && (box == NULL || box->iframe == NULL) &&
+		    qjsky_node_htmlc(el->node) != NULL) {
+			html_flush_layout(qjsky_node_htmlc(el->node));
+			box = box_for_node(el->node);
+		}
+		bw = box != NULL ? box->iframe : NULL;
+		break;
+	}
+	case 4:
+		if (JS_ToInt32(ctx, &index, argv[1]) < 0 || index < 0 ||
+		    index >= bw->iframe_count) {
+			bw = NULL;
+		} else {
+			bw = bw->iframes[index];
+		}
+		break;
+	case 5:
+		return JS_NewInt32(ctx, bw->iframe_count);
+	default:
+		bw = NULL;
+		break;
+	}
+	return JS_NewInt32(ctx, qjsky_frame_window_id(bw));
+}
+
+static JSValue qjsky_native_post_frame(JSContext *ctx,
+				       JSValueConst this_val,
+				       int argc,
+				       JSValueConst *argv)
+{
+	struct qjsky_frame_message *m = calloc(1, sizeof(*m));
+	const char *strs[3] = {NULL, NULL, NULL};
+	uint8_t *data;
+	size_t len;
+
+	if (m == NULL) {
+		return JS_ThrowOutOfMemory(ctx);
+	}
+	if (JS_ToInt32(ctx, &m->kind, argv[0]) < 0 ||
+	    JS_ToInt32(ctx, &m->target, argv[1]) < 0) {
+		free(m);
+		return JS_EXCEPTION;
+	}
+	data = JS_WriteObject(ctx, &len, argv[2], 0);
+	if (data == NULL) {
+		free(m);
+		return JS_EXCEPTION;
+	}
+	m->data = malloc(len == 0 ? 1 : len);
+	if (m->data != NULL) {
+		memcpy(m->data, data, len);
+	}
+	js_free(ctx, data);
+	m->len = len;
+	for (int i = 0; i < 3; i++) {
+		strs[i] = JS_ToCString(ctx, argv[3 + i]);
+	}
+	m->origin = strs[0] != NULL ? strdup(strs[0]) : NULL;
+	m->target_origin = strs[1] != NULL ? strdup(strs[1]) : NULL;
+	m->bridge = strs[2] != NULL ? strdup(strs[2]) : NULL;
+	for (int i = 0; i < 3; i++) {
+		JS_FreeCString(ctx, strs[i]);
+	}
+	if (m->data == NULL || m->origin == NULL || m->target_origin == NULL ||
+	    m->bridge == NULL) {
+		qjsky_frame_message_free(m);
+		return JS_ThrowOutOfMemory(ctx);
+	}
+	m->source = qjsky_frame_window_id(qjsky_thread(ctx)->window_priv->win);
+	guit->misc->schedule(0, qjsky_frame_message_cb, m);
+	return JS_UNDEFINED;
+}
+
 static JSValue qjsky_native_object(JSContext *ctx)
 {
 	static const struct {
@@ -4834,6 +5072,8 @@ static JSValue qjsky_native_object(JSContext *ctx)
 		{"storageWrite", qjsky_native_storage_write, 2},
 		{"sessionRead", qjsky_native_session_read, 1},
 		{"sessionWrite", qjsky_native_session_write, 2},
+		{"windowId", qjsky_native_window_id, 2},
+		{"postFrame", qjsky_native_post_frame, 6},
 	};
 	JSValue obj = JS_NewObject(ctx);
 

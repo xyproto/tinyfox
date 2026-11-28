@@ -96,6 +96,7 @@ typedef struct html_content {
 	dom_hubbub_parser *parser; /**< Parser object handle */
 	bool parse_completed; /**< Whether the parse has been completed */
 	bool conversion_begun; /**< Whether or not the conversion has begun */
+	bool script_wait_pending;
 	bool load_fired;
 
 	/** Document tree */
@@ -296,6 +297,8 @@ nserror html_script_exec(html_content *htmlc, bool allow_defer);
  * \return NSERROR_OK or error code.
  */
 nserror html_script_free(html_content *htmlc);
+
+void html_script_cancel_wait(html_content *htmlc);
 
 
 /**

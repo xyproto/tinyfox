@@ -294,8 +294,14 @@ static inline bool layout_flex__base_and_main_sizes(const struct flex_ctx *ctx,
 
 	if (ctx->horizontal == false) {
 		if (b->width == AUTO) {
-			if (lh__box_align_self(ctx->flex, b) ==
-			    CSS_ALIGN_SELF_STRETCH) {
+			bool stretch = lh__box_align_self(ctx->flex, b) ==
+				       CSS_ALIGN_SELF_STRETCH;
+
+			if (stretch && ctx->wrap == CSS_FLEX_WRAP_NOWRAP &&
+			    b->margin[LEFT] != AUTO &&
+			    b->margin[RIGHT] != AUTO) {
+				b->width = available_width;
+			} else if (stretch) {
 				b->width = min(available_width,
 					       content_max_width);
 			} else {

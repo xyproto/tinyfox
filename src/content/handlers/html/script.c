@@ -35,11 +35,13 @@
 #include "utils/log.h"
 #include "utils/messages.h"
 #include "tinysurf/content.h"
+#include "tinysurf/misc.h"
 #include "javascript/js.h"
 #include "content/content_protected.h"
 #include "content/content_factory.h"
 #include "content/fetch.h"
 #include "content/hlcache.h"
+#include "desktop/gui_internal.h"
 
 #include "html/html.h"
 #include "html/private.h"
@@ -182,6 +184,44 @@ static struct html_script *html_process_new_script(html_content *c,
 	return nscript;
 }
 
+#define SCRIPT_WAIT_MS 5000
+
+static void html_script_wait_expired(void *pw)
+{
+	html_content *c = pw;
+	unsigned int i;
+	struct html_script *s;
+	bool gave_up = false;
+
+	c->script_wait_pending = false;
+	for (i = 0, s = c->scripts; i != c->scripts_count; i++, s++) {
+		if ((s->type != HTML_SCRIPT_ASYNC &&
+		     s->type != HTML_SCRIPT_DEFER) ||
+		    s->data.handle == NULL || s->fetched) {
+			continue;
+		}
+		NSLOG(tinysurf,
+		      INFO,
+		      "giving up on slow script '%s'",
+		      nsurl_access(hlcache_handle_get_url(s->data.handle)));
+		hlcache_handle_release(s->data.handle);
+		s->data.handle = NULL;
+		c->base.active--;
+		gave_up = true;
+	}
+	if (gave_up && html_can_begin_conversion(c)) {
+		html_begin_conversion(c);
+	}
+}
+
+void html_script_cancel_wait(html_content *c)
+{
+	if (c->script_wait_pending) {
+		guit->misc->schedule(-1, html_script_wait_expired, c);
+		c->script_wait_pending = false;
+	}
+}
+
 /**
  * Callback for asyncronous scripts
  */
@@ -214,6 +254,7 @@ static nserror convert_script_async_cb(hlcache_handle *script,
 		      "script %d done '%s'",
 		      i,
 		      nsurl_access(hlcache_handle_get_url(script)));
+		s->fetched = true;
 		parent->base.active--;
 		NSLOG(tinysurf, INFO, "%d fetches active", parent->base.active);
 
@@ -281,6 +322,7 @@ static nserror convert_script_defer_cb(hlcache_handle *script,
 		      "script %d done '%s'",
 		      i,
 		      nsurl_access(hlcache_handle_get_url(script)));
+		s->fetched = true;
 		parent->base.active--;
 		NSLOG(tinysurf, INFO, "%d fetches active", parent->base.active);
 
@@ -351,6 +393,7 @@ static nserror convert_script_sync_cb(hlcache_handle *script,
 		      "script %d done '%s'",
 		      i,
 		      nsurl_access(hlcache_handle_get_url(script)));
+		s->fetched = true;
 		parent->base.active--;
 		NSLOG(tinysurf, INFO, "%d fetches active", parent->base.active);
 
@@ -555,9 +598,13 @@ static dom_hubbub_error exec_src_script(html_content *c,
 			break;
 
 		case HTML_SCRIPT_ASYNC:
-			break;
-
 		case HTML_SCRIPT_DEFER:
+			if (!c->script_wait_pending) {
+				c->script_wait_pending = true;
+				guit->misc->schedule(SCRIPT_WAIT_MS,
+						     html_script_wait_expired,
+						     c);
+			}
 			break;
 
 		default:

@@ -36,6 +36,14 @@ struct content_html_frames;
  */
 nserror browser_window_create_iframes(struct browser_window *bw);
 
+struct browser_window *
+browser_window_create_iframe(struct browser_window *bw,
+			     struct content_html_iframe *cur);
+
+nserror browser_window_navigate_iframe(struct browser_window *bw,
+				       struct browser_window *window,
+				       struct content_html_iframe *cur);
+
 /**
  * Recalculate iframe positions following a resize.
  *

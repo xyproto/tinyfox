@@ -195,13 +195,69 @@ nserror browser_window_invalidate_iframe(struct browser_window *bw)
 	return NSERROR_OK;
 }
 
+struct browser_window *
+browser_window_create_iframe(struct browser_window *bw,
+			     struct content_html_iframe *cur)
+{
+	struct browser_window *window;
+	struct rect rect;
+
+	window = calloc(1, sizeof(*window));
+	if (window == NULL) {
+		return NULL;
+	}
+
+	browser_window_initialise_common(BW_CREATE_NONE, window, NULL);
+
+	window->browser_window_type = BROWSER_WINDOW_IFRAME;
+	window->scrolling = cur->scrolling;
+	window->border = cur->border;
+	window->border_colour = cur->border_colour;
+	window->no_resize = true;
+	window->margin_width = cur->margin_width;
+	window->margin_height = cur->margin_height;
+	window->scale = bw->scale;
+	if (cur->name != NULL) {
+		window->name = strdup(cur->name);
+		if (window->name == NULL) {
+			free(window);
+			return NULL;
+		}
+	}
+
+	window->box = cur->box;
+	window->parent = bw;
+	window->box->iframe = window;
+
+	box_bounds(window->box, &rect);
+	browser_window_set_position(window, rect.x0, rect.y0);
+	browser_window_set_dimensions(window,
+				      rect.x1 - rect.x0,
+				      rect.y1 - rect.y0);
+	return window;
+}
+
+nserror browser_window_navigate_iframe(struct browser_window *bw,
+				       struct browser_window *window,
+				       struct content_html_iframe *cur)
+{
+	if (cur->url == NULL) {
+		return NSERROR_OK;
+	}
+	return browser_window_navigate(window,
+				       cur->url,
+				       hlcache_handle_get_url(bw->current_content),
+				       BW_NAVIGATE_UNVERIFIABLE,
+				       NULL,
+				       NULL,
+				       bw->current_content);
+}
+
 /* exported function documented in desktop/frames.h */
 nserror browser_window_create_iframes(struct browser_window *bw)
 {
 	nserror ret = NSERROR_OK;
-	struct browser_window *window;
 	struct content_html_iframe *cur;
-	struct rect rect;
 	int iframes = 0;
 	int index;
 	struct content_html_iframe *iframe;
@@ -219,56 +275,23 @@ nserror browser_window_create_iframes(struct browser_window *bw)
 		return NSERROR_OK;
 	}
 
-	/* Count iframe list and allocate enough space within the
-	 * browser window.
-	 */
 	for (cur = iframe; cur; cur = cur->next) {
 		iframes++;
 	}
-	bw->iframes = calloc(iframes, sizeof(*bw));
+	bw->iframes = calloc(iframes, sizeof(*bw->iframes));
 	if (!bw->iframes) {
 		return NSERROR_NOMEM;
 	}
-	bw->iframe_count = iframes;
 
-	index = 0;
 	for (cur = iframe; cur; cur = cur->next) {
-		window = &(bw->iframes[index++]);
+		struct browser_window *window;
 
-		/* Initialise common parts */
-		browser_window_initialise_common(BW_CREATE_NONE, window, NULL);
-
-		/* window characteristics */
-		window->browser_window_type = BROWSER_WINDOW_IFRAME;
-		window->scrolling = cur->scrolling;
-		window->border = cur->border;
-		window->border_colour = cur->border_colour;
-		window->no_resize = true;
-		window->margin_width = cur->margin_width;
-		window->margin_height = cur->margin_height;
-		window->scale = bw->scale;
-		if (cur->name != NULL) {
-			window->name = strdup(cur->name);
-			if (window->name == NULL) {
-				free(bw->iframes);
-				bw->iframes = 0;
-				bw->iframe_count = 0;
-				return NSERROR_NOMEM;
-			}
+		window = browser_window_create_iframe(bw, cur);
+		if (window == NULL) {
+			browser_window_destroy_iframes(bw);
+			return NSERROR_NOMEM;
 		}
-
-		/* linking */
-		window->box = cur->box;
-		window->parent = bw;
-		window->box->iframe = window;
-
-		/* iframe dimensions */
-		box_bounds(window->box, &rect);
-
-		browser_window_set_position(window, rect.x0, rect.y0);
-		browser_window_set_dimensions(window,
-					      rect.x1 - rect.x0,
-					      rect.y1 - rect.y0);
+		bw->iframes[bw->iframe_count++] = window;
 	}
 
 	/* calculate dimensions */
@@ -277,17 +300,13 @@ nserror browser_window_create_iframes(struct browser_window *bw)
 
 	index = 0;
 	for (cur = iframe; cur; cur = cur->next) {
-		window = &(bw->iframes[index++]);
-		if (cur->url) {
-			/* fetch iframe's content */
-			ret = browser_window_navigate(
-				window,
-				cur->url,
-				hlcache_handle_get_url(bw->current_content),
-				BW_NAVIGATE_UNVERIFIABLE,
-				NULL,
-				NULL,
-				bw->current_content);
+		nserror err;
+
+		err = browser_window_navigate_iframe(bw,
+						     bw->iframes[index++],
+						     cur);
+		if (err != NSERROR_OK) {
+			ret = err;
 		}
 	}
 
@@ -302,7 +321,7 @@ void browser_window_recalculate_iframes(struct browser_window *bw)
 	int index;
 
 	for (index = 0; index < bw->iframe_count; index++) {
-		window = &(bw->iframes[index]);
+		window = bw->iframes[index];
 
 		if (window != NULL) {
 			browser_window_handle_scrollbars(window);
@@ -318,11 +337,12 @@ nserror browser_window_destroy_iframes(struct browser_window *bw)
 
 	if (bw->iframes != NULL) {
 		for (i = 0; i < bw->iframe_count; i++) {
-			if (bw->iframes[i].box != NULL) {
-				bw->iframes[i].box->iframe = NULL;
-				bw->iframes[i].box = NULL;
+			if (bw->iframes[i]->box != NULL) {
+				bw->iframes[i]->box->iframe = NULL;
+				bw->iframes[i]->box = NULL;
 			}
-			browser_window_destroy_internal(&bw->iframes[i]);
+			browser_window_destroy_internal(bw->iframes[i]);
+			free(bw->iframes[i]);
 		}
 		free(bw->iframes);
 		bw->iframes = NULL;
@@ -1070,7 +1090,7 @@ static bool browser_window_resize_frames(struct browser_window *bw,
 	if (bw->iframes) {
 		for (i = 0; i < bw->iframe_count; i++)
 			if (browser_window_resize_frames(
-				    &bw->iframes[i], mouse, x, y, pointer))
+				    bw->iframes[i], mouse, x, y, pointer))
 				return true;
 	}
 	return false;

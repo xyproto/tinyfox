@@ -40,7 +40,7 @@ jobs:
       with:
         languages: ${{ matrix.language }}
 
-    - name: Build NetSurfy
+    - name: Build TinySurf
       run: |
           cmake -B build -G Ninja -DBUILD_TESTING=OFF
           cmake --build build

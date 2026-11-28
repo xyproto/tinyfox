@@ -1379,6 +1379,15 @@ bool html_redraw_box(const html_content *html,
 		return true;
 
 	if (box->style != NULL) {
+		css_fixed opacity;
+		if (css_computed_opacity(box->style, &opacity) ==
+			    CSS_OPACITY_SET &&
+		    opacity <= 0) {
+			return true;
+		}
+	}
+
+	if (box->style != NULL) {
 		overflow_x = css_computed_overflow_x(box->style);
 		overflow_y = css_computed_overflow_y(box->style);
 	}

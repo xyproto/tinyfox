@@ -1377,7 +1377,7 @@ static dom_node **html_detach_iframes(html_content *htmlc, int *count)
 		return NULL;
 	}
 	for (int i = 0; i < bw->iframe_count; i++) {
-		struct browser_window *w = &bw->iframes[i];
+		struct browser_window *w = bw->iframes[i];
 		if (w->box != NULL) {
 			if (w->box->node != NULL) {
 				nodes[i] = dom_node_ref(w->box->node);
@@ -1390,56 +1390,97 @@ static dom_node **html_detach_iframes(html_content *htmlc, int *count)
 	return nodes;
 }
 
+static void html_free_iframe_windows(struct browser_window **windows, int n)
+{
+	for (int i = 0; i < n; i++) {
+		if (windows[i] != NULL) {
+			if (windows[i]->box != NULL) {
+				windows[i]->box->iframe = NULL;
+				windows[i]->box = NULL;
+			}
+			browser_window_destroy_internal(windows[i]);
+			free(windows[i]);
+		}
+	}
+	free(windows);
+}
+
 static void
 html_attach_iframes(html_content *htmlc, dom_node **nodes, int count)
 {
 	struct browser_window *bw = htmlc->bw;
+	struct browser_window **old;
+	struct browser_window **windows = NULL;
 	struct content_html_iframe *cur;
-	bool same = true;
+	bool *fresh = NULL;
 	int n = 0;
+	int j;
 
 	if (bw == NULL) {
 		goto out;
 	}
 	for (cur = htmlc->iframe; cur != NULL; cur = cur->next) {
-		bool found = false;
 		n++;
-		for (int i = 0; i < count && !found; i++) {
-			found = nodes[i] != NULL && cur->box != NULL &&
-				cur->box->node == nodes[i];
+	}
+	old = bw->iframes;
+	if (old == NULL) {
+		count = 0;
+	}
+	if (n > 0) {
+		windows = calloc((size_t)n, sizeof(*windows));
+		fresh = calloc((size_t)n, sizeof(*fresh));
+		if (windows == NULL || fresh == NULL) {
+			free(windows);
+			free(fresh);
+			browser_window_destroy_iframes(bw);
+			goto out;
 		}
-		same = same && found;
 	}
-	if (n != count) {
-		same = false;
-	}
-	if (!same) {
-		browser_window_destroy_iframes(bw);
-		if (htmlc->iframe != NULL) {
-			browser_window_create_iframes(bw);
-		}
-		goto out;
-	}
-	for (cur = htmlc->iframe; cur != NULL; cur = cur->next) {
-		for (int i = 0; i < count; i++) {
-			if (nodes[i] != NULL && cur->box->node == nodes[i]) {
-				struct browser_window *w = &bw->iframes[i];
-				struct rect rect;
-				w->box = cur->box;
-				cur->box->iframe = w;
-				box_bounds(cur->box, &rect);
-				browser_window_set_position(w,
-							    rect.x0,
-							    rect.y0);
-				browser_window_set_dimensions(w,
-							      rect.x1 - rect.x0,
-							      rect.y1 -
-								      rect.y0);
-				break;
+	j = 0;
+	for (cur = htmlc->iframe; cur != NULL; cur = cur->next, j++) {
+		for (int i = 0; i < count && windows[j] == NULL; i++) {
+			if (old[i] != NULL && nodes[i] != NULL &&
+			    cur->box != NULL && cur->box->node == nodes[i]) {
+				windows[j] = old[i];
+				old[i] = NULL;
 			}
 		}
+		if (windows[j] != NULL) {
+			struct rect rect;
+
+			windows[j]->box = cur->box;
+			cur->box->iframe = windows[j];
+			box_bounds(cur->box, &rect);
+			browser_window_set_position(windows[j], rect.x0, rect.y0);
+			browser_window_set_dimensions(windows[j],
+						      rect.x1 - rect.x0,
+						      rect.y1 - rect.y0);
+		} else if (cur->box != NULL) {
+			windows[j] = browser_window_create_iframe(bw, cur);
+			fresh[j] = true;
+		}
+		if (windows[j] == NULL) {
+			html_free_iframe_windows(windows, n);
+			free(fresh);
+			bw->iframes = old;
+			browser_window_destroy_iframes(bw);
+			goto out;
+		}
 	}
+	if (old != NULL) {
+		html_free_iframe_windows(old, count);
+	}
+	bw->iframes = windows;
+	bw->iframe_count = n;
+	browser_window_update_extent(bw);
 	browser_window_recalculate_iframes(bw);
+	j = 0;
+	for (cur = htmlc->iframe; cur != NULL; cur = cur->next, j++) {
+		if (fresh[j]) {
+			browser_window_navigate_iframe(bw, windows[j], cur);
+		}
+	}
+	free(fresh);
 out:
 	for (int i = 0; i < count; i++) {
 		if (nodes[i] != NULL) {
@@ -1606,6 +1647,7 @@ static void html_destroy(struct content *c)
 		guit->misc->schedule(-1, html_rebuild_cb, html);
 		html->rebuild_pending = false;
 	}
+	html_script_cancel_wait(html);
 
 	/* If we're still converting a layout, cancel it */
 	if (html->box_conversion_context != NULL) {

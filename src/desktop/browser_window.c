@@ -382,7 +382,7 @@ static bool browser_window_check_throbber(struct browser_window *bw)
 
 	if (bw->iframes) {
 		for (index = 0; index < bw->iframe_count; index++) {
-			if (browser_window_check_throbber(&bw->iframes[index]))
+			if (browser_window_check_throbber(bw->iframes[index]))
 				return true;
 		}
 	}
@@ -954,7 +954,7 @@ static void browser_window_check_load(struct browser_window *bw)
 			return;
 		}
 		for (int i = 0; i < bw->iframe_count; i++) {
-			if (!browser_window_loaded(&bw->iframes[i])) {
+			if (!browser_window_loaded(bw->iframes[i])) {
 				return;
 			}
 		}
@@ -2021,7 +2021,7 @@ browser_window_set_scale_internal(struct browser_window *bw, float scale)
 
 	/* scale iframes */
 	for (i = 0; i < bw->iframe_count; i++) {
-		res = browser_window_set_scale_internal(&bw->iframes[i], scale);
+		res = browser_window_set_scale_internal(bw->iframes[i], scale);
 	}
 
 	return res;
@@ -2083,7 +2083,7 @@ browser_window_find_target_internal(struct browser_window *bw,
 
 	if (bw->iframes != NULL) {
 		for (i = 0; i < bw->iframe_count; i++) {
-			browser_window_find_target_internal(&bw->iframes[i],
+			browser_window_find_target_internal(bw->iframes[i],
 							    target,
 							    depth,
 							    page,
@@ -4158,7 +4158,7 @@ void browser_window_stop(struct browser_window *bw)
 	if (bw->iframes) {
 		children = bw->iframe_count;
 		for (index = 0; index < children; index++)
-			browser_window_stop(&bw->iframes[index]);
+			browser_window_stop(bw->iframes[index]);
 	}
 
 	if (bw->current_content != NULL) {
