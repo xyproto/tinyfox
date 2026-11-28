@@ -21,8 +21,8 @@
  * GTK helper functions (interface)
  */
 
-#ifndef NETSURFY_GTK_COMPAT_H_
-#define NETSURFY_GTK_COMPAT_H_
+#ifndef TINYSURF_GTK_COMPAT_H_
+#define TINYSURF_GTK_COMPAT_H_
 
 #include <stdint.h>
 
@@ -198,4 +198,4 @@ guint nsgtk_builder_add_from_resource(GtkBuilder *builder,
 				      const gchar *resource_path,
 				      GError **error);
 
-#endif /* NETSURFY_GTK_COMPAT_H */
+#endif /* TINYSURF_GTK_COMPAT_H */

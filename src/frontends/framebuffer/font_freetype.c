@@ -199,7 +199,7 @@ bool fb_font_init(void)
 	/* Start with the sans serif font */
 	fb_face = fb_new_face(nsoption_charp(fb_face_sans_serif),
 			      "sans_serif.ttf",
-			      NETSURFY_FB_FONT_SANS_SERIF);
+			      TINYSURF_FB_FONT_SANS_SERIF);
 	if (fb_face == NULL) {
 		/* The sans serif font is the default and must be found. */
 		NSLOG(tinysurf, INFO, "Could not find the default font");
@@ -213,7 +213,7 @@ bool fb_font_init(void)
 	/* Bold sans serif face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_sans_serif_bold),
 			      "sans_serif_bold.ttf",
-			      NETSURFY_FB_FONT_SANS_SERIF_BOLD);
+			      TINYSURF_FB_FONT_SANS_SERIF_BOLD);
 	if (fb_face == NULL) {
 		/* seperate bold face unavailabe use the normal weight version
 		 */
@@ -226,7 +226,7 @@ bool fb_font_init(void)
 	/* Italic sans serif face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_sans_serif_italic),
 			      "sans_serif_italic.ttf",
-			      NETSURFY_FB_FONT_SANS_SERIF_ITALIC);
+			      TINYSURF_FB_FONT_SANS_SERIF_ITALIC);
 	if (fb_face == NULL) {
 		/* seperate italic face unavailabe use the normal weight version
 		 */
@@ -239,7 +239,7 @@ bool fb_font_init(void)
 	/* Bold italic sans serif face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_sans_serif_italic_bold),
 			      "sans_serif_italic_bold.ttf",
-			      NETSURFY_FB_FONT_SANS_SERIF_ITALIC_BOLD);
+			      TINYSURF_FB_FONT_SANS_SERIF_ITALIC_BOLD);
 	if (fb_face == NULL) {
 		/* seperate italic face unavailabe use the normal weight version
 		 */
@@ -252,7 +252,7 @@ bool fb_font_init(void)
 	/* serif face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_serif),
 			      "serif.ttf",
-			      NETSURFY_FB_FONT_SERIF);
+			      TINYSURF_FB_FONT_SERIF);
 	if (fb_face == NULL) {
 		/* serif face unavailabe use the default */
 		fb_faces[FB_FACE_SERIF] = fb_faces[FB_FACE_SANS_SERIF];
@@ -263,7 +263,7 @@ bool fb_font_init(void)
 	/* bold serif face*/
 	fb_face = fb_new_face(nsoption_charp(fb_face_serif_bold),
 			      "serif_bold.ttf",
-			      NETSURFY_FB_FONT_SERIF_BOLD);
+			      TINYSURF_FB_FONT_SERIF_BOLD);
 	if (fb_face == NULL) {
 		/* bold serif face unavailabe use the normal weight */
 		fb_faces[FB_FACE_SERIF_BOLD] = fb_faces[FB_FACE_SERIF];
@@ -275,7 +275,7 @@ bool fb_font_init(void)
 	/* monospace face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_monospace),
 			      "monospace.ttf",
-			      NETSURFY_FB_FONT_MONOSPACE);
+			      TINYSURF_FB_FONT_MONOSPACE);
 	if (fb_face == NULL) {
 		/* serif face unavailabe use the default */
 		fb_faces[FB_FACE_MONOSPACE] = fb_faces[FB_FACE_SANS_SERIF];
@@ -286,7 +286,7 @@ bool fb_font_init(void)
 	/* bold monospace face*/
 	fb_face = fb_new_face(nsoption_charp(fb_face_monospace_bold),
 			      "monospace_bold.ttf",
-			      NETSURFY_FB_FONT_MONOSPACE_BOLD);
+			      TINYSURF_FB_FONT_MONOSPACE_BOLD);
 	if (fb_face == NULL) {
 		/* bold serif face unavailabe use the normal weight */
 		fb_faces[FB_FACE_MONOSPACE_BOLD] = fb_faces[FB_FACE_MONOSPACE];
@@ -297,7 +297,7 @@ bool fb_font_init(void)
 	/* cursive face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_cursive),
 			      "cursive.ttf",
-			      NETSURFY_FB_FONT_CURSIVE);
+			      TINYSURF_FB_FONT_CURSIVE);
 	if (fb_face == NULL) {
 		/* cursive face unavailabe use the default */
 		fb_faces[FB_FACE_CURSIVE] = fb_faces[FB_FACE_SANS_SERIF];
@@ -308,7 +308,7 @@ bool fb_font_init(void)
 	/* fantasy face */
 	fb_face = fb_new_face(nsoption_charp(fb_face_fantasy),
 			      "fantasy.ttf",
-			      NETSURFY_FB_FONT_FANTASY);
+			      TINYSURF_FB_FONT_FANTASY);
 	if (fb_face == NULL) {
 		/* fantasy face unavailabe use the default */
 		fb_faces[FB_FACE_FANTASY] = fb_faces[FB_FACE_SANS_SERIF];

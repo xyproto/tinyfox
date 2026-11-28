@@ -22,8 +22,8 @@
  * \brief Interface to URL parsing and joining operations.
  */
 
-#ifndef _NETSURFY_UTILS_URL_H_
-#define _NETSURFY_UTILS_URL_H_
+#ifndef _TINYSURF_UTILS_URL_H_
+#define _TINYSURF_UTILS_URL_H_
 
 #include "utils/errors.h"
 

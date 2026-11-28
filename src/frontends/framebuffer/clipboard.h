@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_CLIPBOARD_H
-#define NETSURFY_FB_CLIPBOARD_H
+#ifndef TINYSURF_FB_CLIPBOARD_H
+#define TINYSURF_FB_CLIPBOARD_H
 
 extern struct gui_clipboard_table *framebuffer_clipboard_table;
 

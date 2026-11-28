@@ -21,8 +21,8 @@
  * \brief Interface to time operations.
  */
 
-#ifndef _NETSURFY_UTILS_TIME_H_
-#define _NETSURFY_UTILS_TIME_H_
+#ifndef _TINYSURF_UTILS_TIME_H_
+#define _TINYSURF_UTILS_TIME_H_
 
 #include <time.h>
 

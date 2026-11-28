@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_DESKTOP_LOCAL_HISTORY_H
-#define NETSURFY_DESKTOP_LOCAL_HISTORY_H
+#ifndef TINYSURF_DESKTOP_LOCAL_HISTORY_H
+#define TINYSURF_DESKTOP_LOCAL_HISTORY_H
 
 #include <stdbool.h>
 #include <stdint.h>

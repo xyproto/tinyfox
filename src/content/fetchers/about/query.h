@@ -21,8 +21,8 @@
  * about scheme query handlers support interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_H
 
 /**
  * generate a generic query description

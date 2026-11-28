@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_LOG_H
-#define NETSURFY_LOG_H
+#ifndef TINYSURF_LOG_H
+#define TINYSURF_LOG_H
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -65,13 +65,13 @@ extern nserror nslog_set_filter(const char *filter);
 extern nserror nslog_set_filter_by_options(void);
 
 /* ensure a logging level is defined */
-#ifndef NETSURFY_LOG_LEVEL
-#define NETSURFY_LOG_LEVEL INFO
+#ifndef TINYSURF_LOG_LEVEL
+#define TINYSURF_LOG_LEVEL INFO
 #endif
 
 #define NSLOG_LVL(level) NSLOG_LEVEL_##level
 #define NSLOG_EVL(level) NSLOG_LVL(level)
-#define NSLOG_COMPILED_MIN_LEVEL NSLOG_EVL(NETSURFY_LOG_LEVEL)
+#define NSLOG_COMPILED_MIN_LEVEL NSLOG_EVL(TINYSURF_LOG_LEVEL)
 
 #ifdef WITH_NSLOG
 

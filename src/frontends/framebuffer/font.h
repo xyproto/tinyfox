@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_FONT_H
-#define NETSURFY_FB_FONT_H
+#ifndef TINYSURF_FB_FONT_H
+#define TINYSURF_FB_FONT_H
 
 extern struct gui_layout_table *framebuffer_layout_table;
 extern struct gui_utf8_table *framebuffer_utf8_table;
@@ -72,4 +72,4 @@ nserror fb_font_width(const struct plot_font_style *fstyle,
 #include "framebuffer/font_internal.h"
 #endif
 
-#endif /* NETSURFY_FB_FONT_H */
+#endif /* TINYSURF_FB_FONT_H */

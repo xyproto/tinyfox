@@ -22,8 +22,8 @@
  * Provide gettext interface to the utility localisation routines
  */
 
-#ifndef _NETSURFY_GTK_GETTEXT_MESSAGES_H_
-#define _NETSURFY_GTK_GETTEXT_MESSAGES_H_
+#ifndef _TINYSURF_GTK_GETTEXT_MESSAGES_H_
+#define _TINYSURF_GTK_GETTEXT_MESSAGES_H_
 
 char *gettext(const char *msgid);
 char *dgettext(const char *domainname, const char *msgid);

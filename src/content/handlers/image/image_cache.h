@@ -34,8 +34,8 @@
  * content handler complete control.
  */
 
-#ifndef NETSURFY_IMAGE_IMAGE_CACHE_H_
-#define NETSURFY_IMAGE_IMAGE_CACHE_H_
+#ifndef TINYSURF_IMAGE_IMAGE_CACHE_H_
+#define TINYSURF_IMAGE_IMAGE_CACHE_H_
 
 #include "utils/errors.h"
 #include "tinysurf/content_type.h"

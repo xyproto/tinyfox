@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_FETCH_H
-#define NETSURFY_GTK_FETCH_H
+#ifndef TINYSURF_GTK_FETCH_H
+#define TINYSURF_GTK_FETCH_H
 
 extern struct gui_fetch_table *nsgtk_fetch_table;
 

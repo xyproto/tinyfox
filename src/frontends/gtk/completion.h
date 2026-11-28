@@ -21,8 +21,8 @@
  * Interface to url entry completion.
  */
 
-#ifndef _NETSURFY_GTK_COMPLETION_H_
-#define _NETSURFY_GTK_COMPLETION_H_
+#ifndef _TINYSURF_GTK_COMPLETION_H_
+#define _TINYSURF_GTK_COMPLETION_H_
 
 struct nsgtk_scaffolding;
 

@@ -21,8 +21,8 @@
  * Interface to form handling functions internal to HTML content handler.
  */
 
-#ifndef NETSURFY_HTML_FORM_INTERNAL_H
-#define NETSURFY_HTML_FORM_INTERNAL_H
+#ifndef TINYSURF_HTML_FORM_INTERNAL_H
+#define TINYSURF_HTML_FORM_INTERNAL_H
 
 #include <stdbool.h>
 

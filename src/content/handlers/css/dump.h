@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_CSS_DUMP_H_
-#define NETSURFY_CSS_DUMP_H_
+#ifndef TINYSURF_CSS_DUMP_H_
+#define TINYSURF_CSS_DUMP_H_
 
 /**
  * Dump a computed style \a style to the give file handle \a stream.

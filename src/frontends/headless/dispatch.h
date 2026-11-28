@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_HEADLESS_DISPATCH_H
-#define NETSURFY_HEADLESS_DISPATCH_H 1
+#ifndef TINYSURF_HEADLESS_DISPATCH_H
+#define TINYSURF_HEADLESS_DISPATCH_H 1
 
 typedef void (*handle_command_fn)(int argc, char **argv);
 
@@ -27,4 +27,4 @@ void headless_process_command(void);
 
 void headless_free_handlers(void);
 
-#endif /* NETSURFY_HEADLESS_DISPATCH_H */
+#endif /* TINYSURF_HEADLESS_DISPATCH_H */

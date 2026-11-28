@@ -5,8 +5,8 @@
  *         http://www.opensource.org/licenses/mit-license
  */
 
-#ifndef NETSURFY_JAVASCRIPT_QUICKJS_URLUTILS_H
-#define NETSURFY_JAVASCRIPT_QUICKJS_URLUTILS_H
+#ifndef TINYSURF_JAVASCRIPT_QUICKJS_URLUTILS_H
+#define TINYSURF_JAVASCRIPT_QUICKJS_URLUTILS_H
 
 #include <stddef.h>
 #include <quickjs.h>

@@ -19,8 +19,8 @@
 /** \file
  * Trivial bloom filter */
 
-#ifndef _NETSURFY_UTILS_BLOOM_H_
-#define _NETSURFY_UTILS_BLOOM_H_
+#ifndef _TINYSURF_UTILS_BLOOM_H_
+#define _TINYSURF_UTILS_BLOOM_H_
 
 #include <stdbool.h>
 #include <stddef.h>

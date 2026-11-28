@@ -21,8 +21,8 @@
  * Target independent plotting interface.
  */
 
-#ifndef _NETSURFY_PLOTTERS_H_
-#define _NETSURFY_PLOTTERS_H_
+#ifndef _TINYSURF_PLOTTERS_H_
+#define _TINYSURF_PLOTTERS_H_
 
 #include <stdbool.h>
 #include <stdio.h>

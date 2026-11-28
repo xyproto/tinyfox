@@ -567,7 +567,7 @@ int main(int argc, char **argv)
 
 	/* Prep the search paths */
 	respaths = nsheadless_init_resource(
-		"${HOME}/.tinysurf/:${NETSURFYRES}:" HEADLESS_RESPATH
+		"${HOME}/.tinysurf/:${TINYSURFRES}:" HEADLESS_RESPATH
 		":./frontends/headless/res");
 
 	/* initialise logging. Not fatal if it fails but not much we can do

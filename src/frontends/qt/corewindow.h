@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_QT_COREWINDOW_H
-#define NETSURFY_QT_COREWINDOW_H 1
+#ifndef TINYSURF_QT_COREWINDOW_H
+#define TINYSURF_QT_COREWINDOW_H 1
 
 /**
  * qt core window operation table

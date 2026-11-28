@@ -24,8 +24,8 @@
  * This library is used to inject allocation faults into TinySurf tests
  */
 
-#ifndef NETSURFY_TEST_MALLOC_FIG_H
-#define NETSURFY_TEST_MALLOC_FIG_H
+#ifndef TINYSURF_TEST_MALLOC_FIG_H
+#define TINYSURF_TEST_MALLOC_FIG_H
 
 void malloc_limit(unsigned int count);
 

@@ -21,8 +21,8 @@
  * Interface to HTML imagemap
  */
 
-#ifndef NETSURFY_HTML_IMAGEMAP_H
-#define NETSURFY_HTML_IMAGEMAP_H
+#ifndef TINYSURF_HTML_IMAGEMAP_H
+#define TINYSURF_HTML_IMAGEMAP_H
 
 #include <dom/dom.h>
 

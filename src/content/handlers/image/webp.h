@@ -21,8 +21,8 @@
  * Interface to image/webp content handlers
  */
 
-#ifndef _NETSURFY_IMAGE_WEBP_H_
-#define _NETSURFY_IMAGE_WEBP_H_
+#ifndef _TINYSURF_IMAGE_WEBP_H_
+#define _TINYSURF_IMAGE_WEBP_H_
 
 nserror nswebp_init(void);
 

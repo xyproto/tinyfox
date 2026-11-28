@@ -21,8 +21,8 @@
  * about scheme config handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_CONFIG_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_CONFIG_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_CONFIG_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_CONFIG_H
 
 /**
  * Handler to generate about scheme config page.

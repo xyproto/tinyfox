@@ -23,8 +23,8 @@
  * Scrollbar widgets used in frames code, not for frontend use
  */
 
-#ifndef NETSURFY_DESKTOP_SCROLLBAR_H
-#define NETSURFY_DESKTOP_SCROLLBAR_H
+#ifndef TINYSURF_DESKTOP_SCROLLBAR_H
+#define TINYSURF_DESKTOP_SCROLLBAR_H
 
 #include <stdbool.h>
 #include <limits.h>

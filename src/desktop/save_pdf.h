@@ -20,8 +20,8 @@
 	PDF Plotting
 */
 
-#ifndef NETSURFY_PDF_PLOTTERS_H
-#define NETSURFY_PDF_PLOTTERS_H
+#ifndef TINYSURF_PDF_PLOTTERS_H
+#define TINYSURF_PDF_PLOTTERS_H
 
 #include "desktop/print.h"
 
@@ -38,4 +38,4 @@ void pdf_end(void);
 
 nserror save_pdf(const char *path);
 
-#endif /*NETSURFY_PDF_PLOTTERS_H*/
+#endif /*TINYSURF_PDF_PLOTTERS_H*/

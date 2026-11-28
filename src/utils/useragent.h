@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_UTILS_USERAGENT_H_
-#define _NETSURFY_UTILS_USERAGENT_H_
+#ifndef _TINYSURF_UTILS_USERAGENT_H_
+#define _TINYSURF_UTILS_USERAGENT_H_
 
 /** Retrieve the core user agent for this release.
  *

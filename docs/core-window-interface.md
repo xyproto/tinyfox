@@ -437,8 +437,8 @@ frontends/example/ssl_cert.h
      * along with this program.  If not, see <http://www.gnu.org/licenses/>.
      */
     
-    #ifndef NETSURFY_EXAMPLE_SSL_CERT_H
-    #define NETSURFY_EXAMPLE_SSL_CERT_H 1
+    #ifndef TINYSURF_EXAMPLE_SSL_CERT_H
+    #define TINYSURF_EXAMPLE_SSL_CERT_H 1
     
     struct nsurl;
     struct ssl_cert_info;

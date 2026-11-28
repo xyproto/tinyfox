@@ -21,8 +21,8 @@
  * libdom utilities (implementation).
  */
 
-#ifndef NETSURFY_UTILS_LIBDOM_H_
-#define NETSURFY_UTILS_LIBDOM_H_
+#ifndef TINYSURF_UTILS_LIBDOM_H_
+#define TINYSURF_UTILS_LIBDOM_H_
 
 #include <stdbool.h>
 #include <stdio.h>

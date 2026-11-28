@@ -22,8 +22,8 @@
  * Interface to acquire common colours used throughout TinySurf's interface.
  */
 
-#ifndef _NETSURFY_UTILS_NSCOLOUR_H_
-#define _NETSURFY_UTILS_NSCOLOUR_H_
+#ifndef _TINYSURF_UTILS_NSCOLOUR_H_
+#define _TINYSURF_UTILS_NSCOLOUR_H_
 
 #include "tinysurf/types.h"
 

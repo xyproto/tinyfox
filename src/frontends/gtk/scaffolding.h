@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_SCAFFOLDING_H
-#define NETSURFY_GTK_SCAFFOLDING_H 1
+#ifndef TINYSURF_GTK_SCAFFOLDING_H
+#define TINYSURF_GTK_SCAFFOLDING_H 1
 
 #include <stdbool.h>
 #include "utils/errors.h"
@@ -160,4 +160,4 @@ void nsgtk_scaffolding_set_title(struct gui_window *gw, const char *title);
 struct nsgtk_scaffolding *
 nsgtk_scaffolding_from_notebook(GtkNotebook *notebook);
 
-#endif /* NETSURFY_GTK_SCAFFOLDING_H */
+#endif /* TINYSURF_GTK_SCAFFOLDING_H */

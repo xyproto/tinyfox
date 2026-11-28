@@ -21,8 +21,8 @@
  * Font handling in Haru pdf documents (interface).
  */
 
-#ifndef _NETSURFY_DESKTOP_FONT_HARU_H_
-#define _NETSURFY_DESKTOP_FONT_HARU_H_
+#ifndef _TINYSURF_DESKTOP_FONT_HARU_H_
+#define _TINYSURF_DESKTOP_FONT_HARU_H_
 
 #include <hpdf.h>
 

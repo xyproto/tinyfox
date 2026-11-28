@@ -247,8 +247,8 @@ nserror nslog_init(nslog_ensure_t *ensure, int *pargc, char **argv)
 
 #ifdef WITH_NSLOG
 
-	if (nslog_set_filter(verbose_log ? NETSURFY_BUILTIN_VERBOSE_FILTER
-					 : NETSURFY_BUILTIN_LOG_FILTER) !=
+	if (nslog_set_filter(verbose_log ? TINYSURF_BUILTIN_VERBOSE_FILTER
+					 : TINYSURF_BUILTIN_LOG_FILTER) !=
 	    NSERROR_OK) {
 		ret = NSERROR_INIT_FAILED;
 		verbose_log = false;

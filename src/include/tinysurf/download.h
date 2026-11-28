@@ -22,8 +22,8 @@
  * Interface to platform-specific download operations.
  */
 
-#ifndef _NETSURFY_DOWNLOAD_H_
-#define _NETSURFY_DOWNLOAD_H_
+#ifndef _TINYSURF_DOWNLOAD_H_
+#define _TINYSURF_DOWNLOAD_H_
 
 struct gui_window;
 struct download_context;

@@ -23,8 +23,8 @@
  * Form handling public interface.
  */
 
-#ifndef _NETSURFY_FORM_H_
-#define _NETSURFY_FORM_H_
+#ifndef _TINYSURF_FORM_H_
+#define _TINYSURF_FORM_H_
 
 struct form_control;
 struct rect;

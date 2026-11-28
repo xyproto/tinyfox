@@ -21,8 +21,8 @@
  * Browser window console stuff
  */
 
-#ifndef _NETSURFY_CONSOLE_H_
-#define _NETSURFY_CONSOLE_H_
+#ifndef _TINYSURF_CONSOLE_H_
+#define _TINYSURF_CONSOLE_H_
 
 /**
  * Sources of messages which end up in the browser window console
@@ -68,4 +68,4 @@ typedef enum {
 	BW_CS_FLAG_LEVEL_MASK = 7 << 1,
 } browser_window_console_flags;
 
-#endif /* _NETSURFY_CONSOLE_H_ */
+#endif /* _TINYSURF_CONSOLE_H_ */

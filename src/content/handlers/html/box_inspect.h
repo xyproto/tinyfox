@@ -21,8 +21,8 @@
  * HTML Box tree inspection interface.
  */
 
-#ifndef NETSURFY_HTML_BOX_INSPECT_H
-#define NETSURFY_HTML_BOX_INSPECT_H
+#ifndef TINYSURF_HTML_BOX_INSPECT_H
+#define TINYSURF_HTML_BOX_INSPECT_H
 
 /**
  * Find the absolute coordinates of a box.

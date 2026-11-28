@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_CSS_UTILS_H_
-#define NETSURFY_CSS_UTILS_H_
+#ifndef TINYSURF_CSS_UTILS_H_
+#define TINYSURF_CSS_UTILS_H_
 
 #include <libcss/libcss.h>
 

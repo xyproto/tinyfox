@@ -18,11 +18,11 @@
 
 /**
  * \file
- * Netsurfy core css API
+ * TinySurf core css API
  */
 
-#ifndef _NETSURFY_CSS_H_
-#define _NETSURFY_CSS_H_
+#ifndef _TINYSURF_CSS_H_
+#define _TINYSURF_CSS_H_
 
 /**
  * Convert a CSS color to a TinySurf colour primitive

@@ -293,14 +293,14 @@ fi
 # Setup GTK major version if required (either 2 or 3 currently)
 case "${TARGET_TOOLKIT}" in
     gtk2)
-	NETSURFY_GTK_MAJOR=2
+	TINYSURF_GTK_MAJOR=2
 	;;
     gtk3)
-	NETSURFY_GTK_MAJOR=3
+	TINYSURF_GTK_MAJOR=3
 	;;
     *)
-	if [ "x${NETSURFY_GTK_MAJOR}" = "x" ]; then
-	    NETSURFY_GTK_MAJOR=2
+	if [ "x${TINYSURF_GTK_MAJOR}" = "x" ]; then
+	    TINYSURF_GTK_MAJOR=2
 	fi
 	;;
 esac
@@ -316,7 +316,7 @@ export BUILD_PREFIX=${TARGET_WORKSPACE}/inst-${BUILD}
 export PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PKG_CONFIG_PATH}::
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${PREFIX}/lib
 export PATH=${PATH}:${BUILD_PREFIX}/bin
-export NETSURFY_GTK_MAJOR
+export TINYSURF_GTK_MAJOR
 
 # make tool
 MAKE=make

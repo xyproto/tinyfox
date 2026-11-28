@@ -25,8 +25,8 @@
  *  necessary to provide fallbacks.
  */
 
-#ifndef NETSURFY_UTILS_SYS_TIME_H_
-#define NETSURFY_UTILS_SYS_TIME_H_
+#ifndef TINYSURF_UTILS_SYS_TIME_H_
+#define TINYSURF_UTILS_SYS_TIME_H_
 
 #include <sys/time.h>
 

@@ -23,8 +23,8 @@
  * The content enumerations are defined here.
  */
 
-#ifndef NETSURFY_CONTENT_TYPE_H
-#define NETSURFY_CONTENT_TYPE_H
+#ifndef TINYSURF_CONTENT_TYPE_H
+#define TINYSURF_CONTENT_TYPE_H
 
 /** Debugging dump operations */
 enum content_debug {

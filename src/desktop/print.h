@@ -29,8 +29,8 @@
  * print_set_up, print_draw_next_page and print_cleanup directly.
  */
 
-#ifndef NETSURFY_DESKTOP_PRINT_H
-#define NETSURFY_DESKTOP_PRINT_H
+#ifndef TINYSURF_DESKTOP_PRINT_H
+#define TINYSURF_DESKTOP_PRINT_H
 
 #include <stdbool.h>
 #include <libcss/libcss.h>

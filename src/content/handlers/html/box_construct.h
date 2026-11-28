@@ -69,8 +69,8 @@
  * Here implied boxes have been added and a float is present.
  */
 
-#ifndef NETSURFY_HTML_BOX_CONSTRUCT_H
-#define NETSURFY_HTML_BOX_CONSTRUCT_H
+#ifndef TINYSURF_HTML_BOX_CONSTRUCT_H
+#define TINYSURF_HTML_BOX_CONSTRUCT_H
 
 /**
  * Construct a box tree from a dom and html content

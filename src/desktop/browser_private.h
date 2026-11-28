@@ -22,8 +22,8 @@
  * Browser window private structure.
  */
 
-#ifndef NETSURFY_DESKTOP_BROWSER_PRIVATE_H_
-#define NETSURFY_DESKTOP_BROWSER_PRIVATE_H_
+#ifndef TINYSURF_DESKTOP_BROWSER_PRIVATE_H_
+#define TINYSURF_DESKTOP_BROWSER_PRIVATE_H_
 
 #include "content/fetch.h"
 #include "desktop/frame_types.h"

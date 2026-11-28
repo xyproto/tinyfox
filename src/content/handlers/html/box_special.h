@@ -21,8 +21,8 @@
  * HTML Box tree construction special element conversion interface.
  */
 
-#ifndef NETSURFY_HTML_BOX_SPECIAL_H
-#define NETSURFY_HTML_BOX_SPECIAL_H
+#ifndef TINYSURF_HTML_BOX_SPECIAL_H
+#define TINYSURF_HTML_BOX_SPECIAL_H
 
 
 /**

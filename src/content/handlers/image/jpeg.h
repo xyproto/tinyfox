@@ -20,8 +20,8 @@
  * Content for image/jpeg (interface).
  */
 
-#ifndef _NETSURFY_IMAGE_JPEG_H_
-#define _NETSURFY_IMAGE_JPEG_H_
+#ifndef _TINYSURF_IMAGE_JPEG_H_
+#define _TINYSURF_IMAGE_JPEG_H_
 
 nserror nsjpeg_init(void);
 

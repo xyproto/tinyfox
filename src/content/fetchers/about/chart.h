@@ -21,8 +21,8 @@
  * about scheme chart handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_CHART_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_CHART_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_CHART_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_CHART_H
 
 /**
  * Handler to generate about scheme chart page.

@@ -21,8 +21,8 @@
  * \brief core web search facilities interface.
  */
 
-#ifndef _NETSURFY_DESKTOP_SEARCH_WEB_H_
-#define _NETSURFY_DESKTOP_SEARCH_WEB_H_
+#ifndef _TINYSURF_DESKTOP_SEARCH_WEB_H_
+#define _TINYSURF_DESKTOP_SEARCH_WEB_H_
 
 struct bitmap;
 struct nsurl;

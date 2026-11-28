@@ -20,8 +20,8 @@
  * Fetching of data from a URL (interface).
  */
 
-#ifndef _NETSURFY_DESKTOP_FETCH_H_
-#define _NETSURFY_DESKTOP_FETCH_H_
+#ifndef _TINYSURF_DESKTOP_FETCH_H_
+#define _TINYSURF_DESKTOP_FETCH_H_
 
 #include <stdbool.h>
 

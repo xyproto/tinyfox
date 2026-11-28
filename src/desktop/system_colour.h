@@ -20,14 +20,14 @@
  * \file
  * Interface to system colour values.
  *
- * Netsurfy has a list of user configurable colours with frontend
+ * TinySurf has a list of user configurable colours with frontend
  * specific defaults. These colours are used for the css system
  * colours and to colour and style internally rendered widgets
  * (e.g. cookies treeview or local file directory views.
  */
 
-#ifndef NETSURFY_DESKTOP_SYSTEM_COLOUR_H
-#define NETSURFY_DESKTOP_SYSTEM_COLOUR_H
+#ifndef TINYSURF_DESKTOP_SYSTEM_COLOUR_H
+#define TINYSURF_DESKTOP_SYSTEM_COLOUR_H
 
 #include <libcss/libcss.h>
 

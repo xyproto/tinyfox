@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_WINDOW_H
-#define NETSURFY_GTK_WINDOW_H 1
+#ifndef TINYSURF_GTK_WINDOW_H
+#define TINYSURF_GTK_WINDOW_H 1
 
 struct nsgtk_pi_window;
 
@@ -99,4 +99,4 @@ nserror
 nsgtk_window_item_activate(struct gui_window *gw, nsgtk_toolbar_button itemid);
 
 
-#endif /* NETSURFY_GTK_WINDOW_H */
+#endif /* TINYSURF_GTK_WINDOW_H */

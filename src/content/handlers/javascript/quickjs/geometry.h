@@ -5,8 +5,8 @@
  *         http://www.opensource.org/licenses/mit-license
  */
 
-#ifndef NETSURFY_JAVASCRIPT_QUICKJS_GEOMETRY_H
-#define NETSURFY_JAVASCRIPT_QUICKJS_GEOMETRY_H
+#ifndef TINYSURF_JAVASCRIPT_QUICKJS_GEOMETRY_H
+#define TINYSURF_JAVASCRIPT_QUICKJS_GEOMETRY_H
 
 #include <stdbool.h>
 #include <quickjs.h>

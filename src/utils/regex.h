@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_UTILS_REGEX_H_
-#define NETSURFY_UTILS_REGEX_H_
+#ifndef TINYSURF_UTILS_REGEX_H_
+#define TINYSURF_UTILS_REGEX_H_
 
 #include "utils/config.h"
 

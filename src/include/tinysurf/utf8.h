@@ -22,8 +22,8 @@
  * Interface to platform-specific utf8 operations.
  */
 
-#ifndef _NETSURFY_UTF8_H_
-#define _NETSURFY_UTF8_H_
+#ifndef _TINYSURF_UTF8_H_
+#define _TINYSURF_UTF8_H_
 
 /**
  * User interface utf8 characterset conversion routines.

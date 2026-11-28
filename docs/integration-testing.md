@@ -138,7 +138,7 @@ with the `accept_language` user option.
 
 The following launch action would start a browser:
  * Passing `--verbose` on the commandline
- * The `NETSURFYRES` environment variable set to `/home/tinysurf/resources`
+ * The `TINYSURFRES` environment variable set to `/home/tinysurf/resources`
  * The user options `enable_javascript` and `send_referer` set to false.
  * The `LANGUAGE` environment variable set to `en`
 
@@ -147,7 +147,7 @@ The following launch action would start a browser:
   launch-options:
   - verbose
   environment:
-    NETSURFYRES: /home/tinysurf/resources
+    TINYSURFRES: /home/tinysurf/resources
   options:
   - enable_javascript=0
   - send_referer=0

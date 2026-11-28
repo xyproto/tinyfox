@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_FRAMEBUFFER_OPTIONS_H_
-#define _NETSURFY_FRAMEBUFFER_OPTIONS_H_
+#ifndef _TINYSURF_FRAMEBUFFER_OPTIONS_H_
+#define _TINYSURF_FRAMEBUFFER_OPTIONS_H_
 
 /* currently nothing here */
 

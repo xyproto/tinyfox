@@ -10,8 +10,8 @@
  * Shadow trees: flat tree traversal and per-scope style selection.
  */
 
-#ifndef NETSURFY_HTML_SHADOW_H
-#define NETSURFY_HTML_SHADOW_H
+#ifndef TINYSURF_HTML_SHADOW_H
+#define TINYSURF_HTML_SHADOW_H
 
 #include <libcss/libcss.h>
 

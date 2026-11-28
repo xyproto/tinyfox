@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_UTILS_HTTP_CONTENT_DISPOSITION_H_
-#define NETSURFY_UTILS_HTTP_CONTENT_DISPOSITION_H_
+#ifndef TINYSURF_UTILS_HTTP_CONTENT_DISPOSITION_H_
+#define TINYSURF_UTILS_HTTP_CONTENT_DISPOSITION_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 

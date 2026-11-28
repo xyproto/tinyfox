@@ -20,8 +20,8 @@
  * Internal core bitmap interface.
  */
 
-#ifndef _NETSURFY_DESKTOP_BITMAP_H_
-#define _NETSURFY_DESKTOP_BITMAP_H_
+#ifndef _TINYSURF_DESKTOP_BITMAP_H_
+#define _TINYSURF_DESKTOP_BITMAP_H_
 
 #include <nsutils/endian.h>
 

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_PAGE_INFO_H
-#define NETSURFY_GTK_PAGE_INFO_H 1
+#ifndef TINYSURF_GTK_PAGE_INFO_H
+#define TINYSURF_GTK_PAGE_INFO_H 1
 
 /**
  * Page information window

@@ -20,8 +20,8 @@
  * GTK printing (interface).
  */
 
-#ifndef NETSURFY_GTK_PRINT_PLOTTERS_H
-#define NETSURFY_GTK_PRINT_PLOTTERS_H
+#ifndef TINYSURF_GTK_PRINT_PLOTTERS_H
+#define TINYSURF_GTK_PRINT_PLOTTERS_H
 
 
 #include <gtk/gtk.h>

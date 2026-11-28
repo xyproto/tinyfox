@@ -40,8 +40,8 @@
  * dereference (which this current implementation keeps).
  */
 
-#ifndef _NETSURFY_UTILS_NSOPTION_H_
-#define _NETSURFY_UTILS_NSOPTION_H_
+#ifndef _TINYSURF_UTILS_NSOPTION_H_
+#define _TINYSURF_UTILS_NSOPTION_H_
 
 #include <stdio.h>
 #include <stdint.h>

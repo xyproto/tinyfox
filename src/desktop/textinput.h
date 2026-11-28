@@ -24,8 +24,8 @@
  * Textual input handling interface
  */
 
-#ifndef NETSURFY_DESKTOP_TEXTINPUT_H
-#define NETSURFY_DESKTOP_TEXTINPUT_H
+#ifndef TINYSURF_DESKTOP_TEXTINPUT_H
+#define TINYSURF_DESKTOP_TEXTINPUT_H
 
 struct browser_window;
 

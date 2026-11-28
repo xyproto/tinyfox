@@ -29,8 +29,8 @@
  * is the correct approach.
  */
 
-#ifndef _NETSURFY_LAYOUT_H_
-#define _NETSURFY_LAYOUT_H_
+#ifndef _TINYSURF_LAYOUT_H_
+#define _TINYSURF_LAYOUT_H_
 
 struct plot_font_style;
 

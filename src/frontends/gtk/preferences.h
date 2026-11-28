@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_PREFERENCES_H
-#define NETSURFY_GTK_PREFERENCES_H
+#ifndef TINYSURF_GTK_PREFERENCES_H
+#define TINYSURF_GTK_PREFERENCES_H
 
 #include <gtk/gtk.h>
 

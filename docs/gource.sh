@@ -6,7 +6,7 @@
 
 # Settings
 
-TITLE="Netsurfy"
+TITLE="TinySurf"
 
 # length and quality
 TYPE="std" # sml, std, lrg

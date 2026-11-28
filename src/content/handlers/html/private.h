@@ -21,8 +21,8 @@
  * Private data for text/html content.
  */
 
-#ifndef NETSURFY_HTML_PRIVATE_H
-#define NETSURFY_HTML_PRIVATE_H
+#ifndef TINYSURF_HTML_PRIVATE_H
+#define TINYSURF_HTML_PRIVATE_H
 
 #include <dom/bindings/hubbub/parser.h>
 

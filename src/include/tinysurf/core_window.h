@@ -29,8 +29,8 @@
  *  operations like drawing and user input in a portable way.
  */
 
-#ifndef _NETSURFY_CORE_WINDOW_H_
-#define _NETSURFY_CORE_WINDOW_H_
+#ifndef _TINYSURF_CORE_WINDOW_H_
+#define _TINYSURF_CORE_WINDOW_H_
 
 struct core_window;
 struct rect;

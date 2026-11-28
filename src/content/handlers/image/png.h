@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_RISCOS_PNG_H_
-#define _NETSURFY_RISCOS_PNG_H_
+#ifndef _TINYSURF_RISCOS_PNG_H_
+#define _TINYSURF_RISCOS_PNG_H_
 
 nserror nspng_init(void);
 

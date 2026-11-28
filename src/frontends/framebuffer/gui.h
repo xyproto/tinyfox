@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_GUI_H
-#define NETSURFY_FB_GUI_H
+#ifndef TINYSURF_FB_GUI_H
+#define TINYSURF_FB_GUI_H
 
 
 struct fbtk_widget_s;
@@ -57,7 +57,7 @@ extern struct gui_window *window_list;
 
 void gui_resize(struct fbtk_widget_s *root, int width, int height);
 
-#endif /* NETSURFY_FB_GUI_H */
+#endif /* TINYSURF_FB_GUI_H */
 
 /*
  * Local Variables:

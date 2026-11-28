@@ -21,8 +21,8 @@
  * Interface to HTML searching.
  */
 
-#ifndef NETSURFY_CONTENT_SEARCH_H
-#define NETSURFY_CONTENT_SEARCH_H
+#ifndef TINYSURF_CONTENT_SEARCH_H
+#define TINYSURF_CONTENT_SEARCH_H
 
 #include "desktop/search.h"
 

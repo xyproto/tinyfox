@@ -22,8 +22,8 @@
  * Interface to platform-specific fetcher operations.
  */
 
-#ifndef _NETSURFY_FETCH_H_
-#define _NETSURFY_FETCH_H_
+#ifndef _TINYSURF_FETCH_H_
+#define _TINYSURF_FETCH_H_
 
 struct nsurl;
 

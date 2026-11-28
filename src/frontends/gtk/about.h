@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_ABOUT_H
-#define NETSURFY_GTK_ABOUT_H
+#ifndef TINYSURF_GTK_ABOUT_H
+#define TINYSURF_GTK_ABOUT_H
 
 void nsgtk_about_dialog_init(GtkWindow *parent);
 

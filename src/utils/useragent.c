@@ -29,8 +29,8 @@
 
 static const char *core_user_agent_string = NULL;
 
-#ifndef NETSURFY_UA_FORMAT_STRING
-#define NETSURFY_UA_FORMAT_STRING "Mozilla/5.0 (%s) TinySurf/%d.%d"
+#ifndef TINYSURF_UA_FORMAT_STRING
+#define TINYSURF_UA_FORMAT_STRING "Mozilla/5.0 (%s) TinySurf/%d.%d"
 #endif
 
 /**
@@ -54,7 +54,7 @@ static void user_agent_build_string(void)
 
 	len = snprintf(NULL,
 		       0,
-		       NETSURFY_UA_FORMAT_STRING,
+		       TINYSURF_UA_FORMAT_STRING,
 		       sysname,
 		       tinysurf_version_major,
 		       tinysurf_version_minor);
@@ -65,7 +65,7 @@ static void user_agent_build_string(void)
 	}
 	snprintf(ua_string,
 		 len + 1,
-		 NETSURFY_UA_FORMAT_STRING,
+		 TINYSURF_UA_FORMAT_STRING,
 		 sysname,
 		 tinysurf_version_major,
 		 tinysurf_version_minor);

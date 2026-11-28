@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_THROBBER_H
-#define NETSURFY_GTK_THROBBER_H
+#ifndef TINYSURF_GTK_THROBBER_H
+#define TINYSURF_GTK_THROBBER_H
 
 /**
  * Initialise global throbber context
@@ -39,4 +39,4 @@ void nsgtk_throbber_finalise(void);
  */
 nserror nsgtk_throbber_get_frame(int frame, GdkPixbuf **pixbuf);
 
-#endif /* NETSURFY_GTK_THROBBER_H */
+#endif /* TINYSURF_GTK_THROBBER_H */

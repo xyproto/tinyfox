@@ -21,8 +21,8 @@
  * about scheme URL method handler
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_ABOUT_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_ABOUT_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_ABOUT_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_ABOUT_H
 
 /**
  * Register about scheme handler.

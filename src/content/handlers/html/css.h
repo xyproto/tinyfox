@@ -21,8 +21,8 @@
  * HTML content handler CSS interface.
  */
 
-#ifndef NETSURFY_HTML_CSS_H
-#define NETSURFY_HTML_CSS_H
+#ifndef TINYSURF_HTML_CSS_H
+#define TINYSURF_HTML_CSS_H
 
 /**
  * Initialise html content css handling.

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_HEADLESS_BROWSER_H
-#define NETSURFY_HEADLESS_BROWSER_H
+#ifndef TINYSURF_HEADLESS_BROWSER_H
+#define TINYSURF_HEADLESS_BROWSER_H
 
 struct hlcache_handle;
 
@@ -48,4 +48,4 @@ void headless_kill_browser_windows(void);
 
 nserror headless_warn_user(const char *warning, const char *detail);
 
-#endif /* NETSURFY_HEADLESS_BROWSER_H */
+#endif /* TINYSURF_HEADLESS_BROWSER_H */

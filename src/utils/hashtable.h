@@ -21,8 +21,8 @@
  * Interface to Write-Once hash table for string to string mapping
  */
 
-#ifndef _NETSURFY_UTILS_HASHTABLE_H_
-#define _NETSURFY_UTILS_HASHTABLE_H_
+#ifndef _TINYSURF_UTILS_HASHTABLE_H_
+#define _TINYSURF_UTILS_HASHTABLE_H_
 
 #include <stdbool.h>
 

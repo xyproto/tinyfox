@@ -22,8 +22,8 @@
  * Browser interfaces.
  */
 
-#ifndef NETSURFY_BROWSER_H_
-#define NETSURFY_BROWSER_H_
+#ifndef TINYSURF_BROWSER_H_
+#define TINYSURF_BROWSER_H_
 
 /**
  * Set the DPI of the browser.

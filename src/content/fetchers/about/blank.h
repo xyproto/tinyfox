@@ -21,8 +21,8 @@
  * about scheme blank handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_BLANK_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_BLANK_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_BLANK_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_BLANK_H
 
 /**
  * Handler to generate about scheme blank page.

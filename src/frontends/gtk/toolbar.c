@@ -910,7 +910,7 @@ nsgtk_browser_window_create(struct browser_window *bw, bool intab)
 		if (nsoption_charp(homepage_url) != NULL) {
 			addr = nsoption_charp(homepage_url);
 		} else {
-			addr = NETSURFY_HOMEPAGE;
+			addr = TINYSURF_HOMEPAGE;
 		}
 		res = nsurl_create(addr, &url);
 	}
@@ -1708,7 +1708,7 @@ static gboolean home_button_clicked_cb(GtkWidget *widget, gpointer data)
 	if (nsoption_charp(homepage_url) != NULL) {
 		addr = nsoption_charp(homepage_url);
 	} else {
-		addr = NETSURFY_HOMEPAGE;
+		addr = TINYSURF_HOMEPAGE;
 	}
 
 	res = toolbar_navigate_to_url(tb, addr);

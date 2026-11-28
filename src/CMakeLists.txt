@@ -1,18 +1,18 @@
-set(NETSURFY_GEN ${CMAKE_CURRENT_BINARY_DIR}/gen)
-file(MAKE_DIRECTORY ${NETSURFY_GEN})
+set(TINYSURF_GEN ${CMAKE_CURRENT_BINARY_DIR}/gen)
+file(MAKE_DIRECTORY ${TINYSURF_GEN})
 
 add_custom_command(
-  OUTPUT ${NETSURFY_GEN}/search_engines.inc
+  OUTPUT ${TINYSURF_GEN}/search_engines.inc
   COMMAND ${CMAKE_COMMAND} -DINPUT=${PROJECT_SOURCE_DIR}/resources/SearchEngines
-    -DOUTPUT=${NETSURFY_GEN}/search_engines.inc -DNAME=tinysurf_search_engines
+    -DOUTPUT=${TINYSURF_GEN}/search_engines.inc -DNAME=tinysurf_search_engines
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/bin2c.cmake
   DEPENDS ${PROJECT_SOURCE_DIR}/resources/SearchEngines
     ${CMAKE_CURRENT_SOURCE_DIR}/tools/bin2c.cmake
   VERBATIM)
 
 set(HOST_TOOLS_DIR ${CMAKE_BINARY_DIR}/host-tools)
-if(NETSURFY_HOST_C_COMPILER)
-  set(host_compiler -DCMAKE_C_COMPILER=${NETSURFY_HOST_C_COMPILER})
+if(TINYSURF_HOST_C_COMPILER)
+  set(host_compiler -DCMAKE_C_COMPILER=${TINYSURF_HOST_C_COMPILER})
 elseif(NOT CMAKE_CROSSCOMPILING)
   set(host_compiler -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER})
 endif()
@@ -41,13 +41,13 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${host_tool_sourc
 if(CMAKE_HOST_WIN32)
   set(host_executable_suffix .exe)
 endif()
-set(NETSURFY_NSGENBIND ${HOST_TOOLS_DIR}/nsgenbind${host_executable_suffix})
-set(NETSURFY_SPLIT_MESSAGES ${HOST_TOOLS_DIR}/split-messages${host_executable_suffix})
-set(NETSURFY_CSS_GEN_PARSER ${HOST_TOOLS_DIR}/css_gen_parser${host_executable_suffix})
+set(TINYSURF_NSGENBIND ${HOST_TOOLS_DIR}/nsgenbind${host_executable_suffix})
+set(TINYSURF_SPLIT_MESSAGES ${HOST_TOOLS_DIR}/split-messages${host_executable_suffix})
+set(TINYSURF_CSS_GEN_PARSER ${HOST_TOOLS_DIR}/css_gen_parser${host_executable_suffix})
 
 add_subdirectory(libs)
 
-set(NETSURFY_CORE_SOURCES
+set(TINYSURF_CORE_SOURCES
   content/content.c
   content/content_factory.c
   content/fetch.c
@@ -143,7 +143,7 @@ set(NETSURFY_CORE_SOURCES
   desktop/scrollbar.c
   desktop/search.c
   desktop/searchweb.c
-  ${NETSURFY_GEN}/search_engines.inc
+  ${TINYSURF_GEN}/search_engines.inc
   desktop/selection.c
   desktop/system_colour.c
   desktop/textarea.c
@@ -182,17 +182,17 @@ set(NETSURFY_CORE_SOURCES
   utils/utf8.c
   utils/utils.c
 )
-if(NETSURFY_FS_BACKING_STORE)
-  list(APPEND NETSURFY_CORE_SOURCES content/fs_backing_store.c)
+if(TINYSURF_FS_BACKING_STORE)
+  list(APPEND TINYSURF_CORE_SOURCES content/fs_backing_store.c)
 endif()
-if(NETSURFY_USE_WEBP)
-  list(APPEND NETSURFY_CORE_SOURCES content/handlers/image/webp.c)
+if(TINYSURF_USE_WEBP)
+  list(APPEND TINYSURF_CORE_SOURCES content/handlers/image/webp.c)
 endif()
-if(NETSURFY_USE_JPEGXL)
-  list(APPEND NETSURFY_CORE_SOURCES content/handlers/image/jpegxl.c)
+if(TINYSURF_USE_JPEGXL)
+  list(APPEND TINYSURF_CORE_SOURCES content/handlers/image/jpegxl.c)
 endif()
 
-set(NETSURFY_GTK_SOURCES
+set(TINYSURF_GTK_SOURCES
   frontends/gtk/about.c
   frontends/gtk/accelerator.c
   frontends/gtk/bitmap.c
@@ -230,22 +230,22 @@ set(NETSURFY_GTK_SOURCES
 
 add_custom_target(testament
   COMMAND ${CMAKE_COMMAND} -DROOT=${PROJECT_SOURCE_DIR}
-    -DTARGET=${NETSURFY_GEN}/testament.h
+    -DTARGET=${TINYSURF_GEN}/testament.h
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/git-testament.cmake
   WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
-  BYPRODUCTS ${NETSURFY_GEN}/testament.h
+  BYPRODUCTS ${TINYSURF_GEN}/testament.h
   VERBATIM)
 
 set(JAVASCRIPT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/content/handlers/javascript)
-if(NETSURFY_USE_QUICKJS)
-  set(QUICKJS_GEN ${NETSURFY_GEN}/quickjs)
+if(TINYSURF_USE_QUICKJS)
+  set(QUICKJS_GEN ${TINYSURF_GEN}/quickjs)
   file(GLOB quickjs_bindings CONFIGURE_DEPENDS
     ${JAVASCRIPT_DIR}/quickjs/*.bnd ${JAVASCRIPT_DIR}/WebIDL/*.idl)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${quickjs_bindings})
   file(REMOVE_RECURSE ${QUICKJS_GEN})
   file(MAKE_DIRECTORY ${QUICKJS_GEN})
   execute_process(
-    COMMAND ${NETSURFY_NSGENBIND} -I ${JAVASCRIPT_DIR}/WebIDL
+    COMMAND ${TINYSURF_NSGENBIND} -I ${JAVASCRIPT_DIR}/WebIDL
       ${JAVASCRIPT_DIR}/quickjs/tinysurf.bnd ${QUICKJS_GEN}
     RESULT_VARIABLE nsgenbind_result
     OUTPUT_QUIET)
@@ -267,7 +267,7 @@ if(NETSURFY_USE_QUICKJS)
       ${CMAKE_CURRENT_SOURCE_DIR}/tools/bin2c.cmake
     VERBATIM)
 
-  set(NETSURFY_JAVASCRIPT_SOURCES
+  set(TINYSURF_JAVASCRIPT_SOURCES
     content/handlers/javascript/content.c
     content/handlers/javascript/quickjs/qjsky.c
     content/handlers/javascript/quickjs/geometry.c
@@ -277,7 +277,7 @@ if(NETSURFY_USE_QUICKJS)
     ${QUICKJS_GEN}/prelude.js.inc
     ${nsgenbind_sources})
 else()
-  set(NETSURFY_JAVASCRIPT_SOURCES
+  set(TINYSURF_JAVASCRIPT_SOURCES
     content/handlers/javascript/fetcher.c
     content/handlers/javascript/none/none.c)
 endif()
@@ -309,8 +309,8 @@ if(WIN32)
       configure_file("${source}" "${destination}" COPYONLY)
     endif()
   endfunction()
-  tinysurf_copy_resource("${GTK_RES_DIR}" "${NETSURFY_GEN}/resources")
-  set(GTK_RES_DIR ${NETSURFY_GEN}/resources)
+  tinysurf_copy_resource("${GTK_RES_DIR}" "${TINYSURF_GEN}/resources")
+  set(GTK_RES_DIR ${TINYSURF_GEN}/resources)
 endif()
 file(GLOB TINYSURF_FLAT_ICONS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/img/icons-*.png"
@@ -323,26 +323,26 @@ foreach(icon IN LISTS TINYSURF_FLAT_ICONS)
   elseif(icon_path MATCHES "^scalable-actions-(.+)$")
     set(icon_path "scalable/actions/${CMAKE_MATCH_1}")
   endif()
-  configure_file("${icon}" "${NETSURFY_GEN}/resources/icons/${icon_path}" COPYONLY)
+  configure_file("${icon}" "${TINYSURF_GEN}/resources/icons/${icon_path}" COPYONLY)
 endforeach()
-set(MESSAGES_DIR ${NETSURFY_GEN}/messages)
-set(NETSURFY_MESSAGES)
-foreach(language ${NETSURFY_MESSAGES_LANGUAGES})
+set(MESSAGES_DIR ${TINYSURF_GEN}/messages)
+set(TINYSURF_MESSAGES)
+foreach(language ${TINYSURF_MESSAGES_LANGUAGES})
   add_custom_command(
     OUTPUT ${MESSAGES_DIR}/${language}/Messages
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MESSAGES_DIR}/${language}
-    COMMAND ${NETSURFY_SPLIT_MESSAGES} -l ${language} -p gtk -f messages
+    COMMAND ${TINYSURF_SPLIT_MESSAGES} -l ${language} -p gtk -f messages
       -o ${MESSAGES_DIR}/${language}/Messages -z ${PROJECT_SOURCE_DIR}/resources/FatMessages
-    DEPENDS ${PROJECT_SOURCE_DIR}/resources/FatMessages ${NETSURFY_SPLIT_MESSAGES}
+    DEPENDS ${PROJECT_SOURCE_DIR}/resources/FatMessages ${TINYSURF_SPLIT_MESSAGES}
     VERBATIM)
-  list(APPEND NETSURFY_MESSAGES ${MESSAGES_DIR}/${language}/Messages)
+  list(APPEND TINYSURF_MESSAGES ${MESSAGES_DIR}/${language}/Messages)
 endforeach()
 add_custom_command(
   OUTPUT ${MESSAGES_DIR}/Messages
   COMMAND ${CMAKE_COMMAND} -E copy ${MESSAGES_DIR}/en/Messages ${MESSAGES_DIR}/Messages
   DEPENDS ${MESSAGES_DIR}/en/Messages
   VERBATIM)
-list(APPEND NETSURFY_MESSAGES ${MESSAGES_DIR}/Messages)
+list(APPEND TINYSURF_MESSAGES ${MESSAGES_DIR}/Messages)
 
 function(tinysurf_gresource name sourcedir)
   set(dependencies ${ARGN})
@@ -368,23 +368,23 @@ function(tinysurf_gresource name sourcedir)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     ${GTK_RES_DIR}/${name}.gresource.xml)
   add_custom_command(
-    OUTPUT ${NETSURFY_GEN}/${name}_gresource.c
+    OUTPUT ${TINYSURF_GEN}/${name}_gresource.c
     COMMAND ${GLIB_COMPILE_RESOURCES} --generate-source --sourcedir ${sourcedir} --sourcedir ${PROJECT_SOURCE_DIR}
-      --target=${NETSURFY_GEN}/${name}_gresource.c ${GTK_RES_DIR}/${name}.gresource.xml
+      --target=${TINYSURF_GEN}/${name}_gresource.c ${GTK_RES_DIR}/${name}.gresource.xml
     DEPENDS ${GTK_RES_DIR}/${name}.gresource.xml ${dependencies}
     VERBATIM)
 endfunction()
 tinysurf_gresource(tinysurf ${GTK_RES_DIR})
 tinysurf_gresource(ui ${GTK_RES_DIR}/gtk4)
-tinysurf_gresource(messages ${MESSAGES_DIR} ${NETSURFY_MESSAGES})
+tinysurf_gresource(messages ${MESSAGES_DIR} ${TINYSURF_MESSAGES})
 
 add_executable(tinysurf
-  ${NETSURFY_CORE_SOURCES}
-  ${NETSURFY_JAVASCRIPT_SOURCES}
-  ${NETSURFY_GTK_SOURCES}
-  ${NETSURFY_GEN}/tinysurf_gresource.c
-  ${NETSURFY_GEN}/ui_gresource.c
-  ${NETSURFY_GEN}/messages_gresource.c)
+  ${TINYSURF_CORE_SOURCES}
+  ${TINYSURF_JAVASCRIPT_SOURCES}
+  ${TINYSURF_GTK_SOURCES}
+  ${TINYSURF_GEN}/tinysurf_gresource.c
+  ${TINYSURF_GEN}/ui_gresource.c
+  ${TINYSURF_GEN}/messages_gresource.c)
 add_dependencies(tinysurf testament)
 set_target_properties(tinysurf PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
@@ -401,10 +401,10 @@ target_include_directories(tinysurf PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/frontends
   ${CMAKE_CURRENT_SOURCE_DIR}/content/handlers
-  ${NETSURFY_GEN})
+  ${TINYSURF_GEN})
 
 target_compile_definitions(tinysurf PRIVATE
-  ${NETSURFY_CORE_DEFINES}
+  ${TINYSURF_CORE_DEFINES}
   gtk
   nsgtk
   G_DISABLE_SINGLE_INCLUDES
@@ -416,23 +416,23 @@ target_compile_definitions(tinysurf PRIVATE
   _POSIX_C_SOURCE=200809L
   _BSD_SOURCE
   _DEFAULT_SOURCE
-  "GTK_RESPATH=\"${NETSURFY_GTK_RES_PATH}\""
+  "GTK_RESPATH=\"${TINYSURF_GTK_RES_PATH}\""
   WITH_GRESOURCE)
 
 target_compile_options(tinysurf PRIVATE
-  "$<$<COMPILE_LANGUAGE:C>:${NETSURFY_WARNING_FLAGS};-include;${NETSURFY_CONFIG_HEADER}>")
+  "$<$<COMPILE_LANGUAGE:C>:${TINYSURF_WARNING_FLAGS};-include;${TINYSURF_CONFIG_HEADER}>")
 
 target_link_libraries(tinysurf PRIVATE
-  ${NETSURFY_CORE_LIBRARIES}
-  $<$<BOOL:${NETSURFY_USE_QUICKJS}>:qjs>
+  ${TINYSURF_CORE_LIBRARIES}
+  $<$<BOOL:${TINYSURF_USE_QUICKJS}>:qjs>
   PkgConfig::GTK)
 
 install(TARGETS tinysurf RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-if(NETSURFY_BUILD_HEADLESS)
+if(TINYSURF_BUILD_HEADLESS)
   add_executable(tinysurf-headless
-    ${NETSURFY_CORE_SOURCES}
-    ${NETSURFY_JAVASCRIPT_SOURCES}
+    ${TINYSURF_CORE_SOURCES}
+    ${TINYSURF_JAVASCRIPT_SOURCES}
     frontends/headless/401login.c
     frontends/headless/bitmap.c
     frontends/headless/browser.c
@@ -447,8 +447,8 @@ if(NETSURFY_BUILD_HEADLESS)
     frontends/headless/plot.c
     frontends/headless/schedule.c)
   target_sources(tinysurf-headless PRIVATE
-    ${NETSURFY_GEN}/tinysurf_gresource.c
-    ${NETSURFY_GEN}/messages_gresource.c)
+    ${TINYSURF_GEN}/tinysurf_gresource.c
+    ${TINYSURF_GEN}/messages_gresource.c)
   add_dependencies(tinysurf-headless testament)
   set_target_properties(tinysurf-headless PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
   target_include_directories(tinysurf-headless PRIVATE
@@ -456,23 +456,23 @@ if(NETSURFY_BUILD_HEADLESS)
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/frontends
     ${CMAKE_CURRENT_SOURCE_DIR}/content/handlers
-    ${NETSURFY_GEN})
+    ${TINYSURF_GEN})
   target_compile_definitions(tinysurf-headless PRIVATE
-    ${NETSURFY_CORE_DEFINES}
+    ${TINYSURF_CORE_DEFINES}
     nsheadless
     _XOPEN_SOURCE=700
     _POSIX_C_SOURCE=200809L
     _BSD_SOURCE
     _DEFAULT_SOURCE
-    "HEADLESS_RESPATH=\"${NETSURFY_GTK_RES_PATH}\"")
-  target_compile_options(tinysurf-headless PRIVATE ${NETSURFY_WARNING_FLAGS} -include ${NETSURFY_CONFIG_HEADER})
+    "HEADLESS_RESPATH=\"${TINYSURF_GTK_RES_PATH}\"")
+  target_compile_options(tinysurf-headless PRIVATE ${TINYSURF_WARNING_FLAGS} -include ${TINYSURF_CONFIG_HEADER})
   target_link_libraries(tinysurf-headless PRIVATE
-    ${NETSURFY_CORE_LIBRARIES}
-    $<$<BOOL:${NETSURFY_USE_QUICKJS}>:qjs>
+    ${TINYSURF_CORE_LIBRARIES}
+    $<$<BOOL:${TINYSURF_USE_QUICKJS}>:qjs>
     PkgConfig::GLIB)
 endif()
 
-set(NETSURFY_DATADIR ${CMAKE_INSTALL_DATADIR}/tinysurf)
+set(TINYSURF_DATADIR ${CMAKE_INSTALL_DATADIR}/tinysurf)
 function(tinysurf_install_resolved destination)
   foreach(path ${ARGN})
     get_filename_component(name ${path} NAME)
@@ -489,21 +489,21 @@ list(APPEND GTK_RESOURCES
   ${PROJECT_SOURCE_DIR}/img/default.ico
   ${PROJECT_SOURCE_DIR}/img/tinysurf-16x16.png)
 file(GLOB GTK_UI_FILES ${GTK_RES_DIR}/gtk4/*.ui)
-tinysurf_install_resolved(${NETSURFY_DATADIR} ${GTK_RESOURCES} ${GTK_UI_FILES})
+tinysurf_install_resolved(${TINYSURF_DATADIR} ${GTK_RESOURCES} ${GTK_UI_FILES})
 install(FILES ${PROJECT_SOURCE_DIR}/img/tinysurf.png
-  DESTINATION ${NETSURFY_DATADIR} RENAME tinysurf-icon.png)
-install(FILES ${MESSAGES_DIR}/Messages DESTINATION ${NETSURFY_DATADIR})
+  DESTINATION ${TINYSURF_DATADIR} RENAME tinysurf-icon.png)
+install(FILES ${MESSAGES_DIR}/Messages DESTINATION ${TINYSURF_DATADIR})
 
-file(GLOB GTK_ICONS ${NETSURFY_GEN}/resources/icons/*.png)
-tinysurf_install_resolved(${NETSURFY_DATADIR}/icons ${GTK_ICONS})
+file(GLOB GTK_ICONS ${TINYSURF_GEN}/resources/icons/*.png)
+tinysurf_install_resolved(${TINYSURF_DATADIR}/icons ${GTK_ICONS})
 file(GLOB GTK_THROBBER ${GTK_RES_DIR}/throbber/*.png)
-tinysurf_install_resolved(${NETSURFY_DATADIR}/throbber ${GTK_THROBBER})
+tinysurf_install_resolved(${TINYSURF_DATADIR}/throbber ${GTK_THROBBER})
 install(FILES ${PROJECT_SOURCE_DIR}/img/tinysurf-256x256.png
   DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps
   RENAME tinysurf.png)
 
-foreach(language ${NETSURFY_MESSAGES_LANGUAGES})
+foreach(language ${TINYSURF_MESSAGES_LANGUAGES})
   file(GLOB language_files ${GTK_RES_DIR}/${language}/*)
-  tinysurf_install_resolved(${NETSURFY_DATADIR}/${language} ${language_files})
-  install(FILES ${MESSAGES_DIR}/${language}/Messages DESTINATION ${NETSURFY_DATADIR}/${language})
+  tinysurf_install_resolved(${TINYSURF_DATADIR}/${language} ${language_files})
+  install(FILES ${MESSAGES_DIR}/${language}/Messages DESTINATION ${TINYSURF_DATADIR}/${language})
 endforeach()

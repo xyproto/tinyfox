@@ -22,8 +22,8 @@
  * Interface to platform-specific clipboard operations.
  */
 
-#ifndef _NETSURFY_CLIPBOARD_H_
-#define _NETSURFY_CLIPBOARD_H_
+#ifndef _TINYSURF_CLIPBOARD_H_
+#define _TINYSURF_CLIPBOARD_H_
 
 #include <stddef.h>
 

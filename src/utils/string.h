@@ -21,8 +21,8 @@
  * \brief Interface to utility string handling.
  */
 
-#ifndef _NETSURFY_UTILS_STRING_H_
-#define _NETSURFY_UTILS_STRING_H_
+#ifndef _TINYSURF_UTILS_STRING_H_
+#define _TINYSURF_UTILS_STRING_H_
 
 #include <stdlib.h>
 #include <stdarg.h>

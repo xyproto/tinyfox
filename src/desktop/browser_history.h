@@ -28,8 +28,8 @@
  * desktop/local_history.h
  */
 
-#ifndef NETSURFY_DESKTOP_BROWSER_HISTORY_H
-#define NETSURFY_DESKTOP_BROWSER_HISTORY_H
+#ifndef TINYSURF_DESKTOP_BROWSER_HISTORY_H
+#define TINYSURF_DESKTOP_BROWSER_HISTORY_H
 
 #include <stdbool.h>
 

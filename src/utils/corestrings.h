@@ -20,8 +20,8 @@
  * Useful interned string pointers (interface).
  */
 
-#ifndef NETSURFY_UTILS_CORESTRINGS_H_
-#define NETSURFY_UTILS_CORESTRINGS_H_
+#ifndef TINYSURF_UTILS_CORESTRINGS_H_
+#define TINYSURF_UTILS_CORESTRINGS_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 #include "utils/errors.h"

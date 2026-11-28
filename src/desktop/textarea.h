@@ -22,8 +22,8 @@
  * Single/Multi-line UTF-8 text area interface
  */
 
-#ifndef NETSURFY_DESKTOP_TEXTAREA_H
-#define NETSURFY_DESKTOP_TEXTAREA_H
+#ifndef TINYSURF_DESKTOP_TEXTAREA_H
+#define TINYSURF_DESKTOP_TEXTAREA_H
 
 #include <stdint.h>
 #include <stdbool.h>

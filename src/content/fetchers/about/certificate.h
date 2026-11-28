@@ -21,8 +21,8 @@
  * about scheme certificate handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_CERTIFICATE_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_CERTIFICATE_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_CERTIFICATE_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_CERTIFICATE_H
 
 /**
  * Handler to generate about scheme certificate page.

@@ -749,7 +749,7 @@ nl.ami.MultiTabClose:Er zijn meerdere tabbladen geopend. Tabbladen allemaal slui
 zh_CN.ami.MultiTabClose:您确定要关闭多个标签页吗？
 
 en.ami.TCPIPShutdown:The TCP/IP stack has signalled that it is about to shutdown and TinySurf must exit.  TinySurf will quit in 5 seconds unless this shutdown is aborted.
-de.ami.TCPIPShutdown:Der TCP/IP Stack geht grad' zur Hölle und reißt Netsurfy mit sich. In genau 5 Sekunden - es sei denn, der Shutdown wird abgebrochen.
+de.ami.TCPIPShutdown:Der TCP/IP Stack geht grad' zur Hölle und reißt TinySurf mit sich. In genau 5 Sekunden - es sei denn, der Shutdown wird abgebrochen.
 fr.ami.TCPIPShutdown:La pile TCP/IP a signalé son arrêt et TinySurf doit donc être fermé.  TinySurf va s’arrêter dans 5 secondes à moins que cet arrêt soit annulé.
 it.ami.TCPIPShutdown:Lo stack TCP/IP ha dato segnale di essere in procinto di arresto,  TinySurf verrà chiuso.  TinySurf si chiuderà entro 5 secondi a meno che lo shutdown non venga interrotto.
 nl.ami.TCPIPShutdown:De TCP/IP-stack meldt dat deze wordt afgesloten waardoor TinySurf gestopt moet worden. TinySurf zal stoppen in 5 seconden, tenzij het afsluiten wordt afgebroken.
@@ -4747,11 +4747,11 @@ zh_CN.gtk.gtkFindClose:关闭搜索栏
 
 # GTK preferences dialog
 
-en.gtk.preferencesTitle:Netsurfy Preferences
-de.gtk.preferencesTitle:Netsurfy Einstellungen
-fr.gtk.preferencesTitle:Préférences de Netsurfy
-it.gtk.preferencesTitle:Preferenze di Netsurfy
-nl.gtk.preferencesTitle:Netsurfy-voorkeuren
+en.gtk.preferencesTitle:TinySurf Preferences
+de.gtk.preferencesTitle:TinySurf Einstellungen
+fr.gtk.preferencesTitle:Préférences de TinySurf
+it.gtk.preferencesTitle:Preferenze di TinySurf
+nl.gtk.preferencesTitle:TinySurf-voorkeuren
 zh_CN.gtk.preferencesTitle:TinySurf 首选项
 
 # Main tab
@@ -6951,7 +6951,7 @@ zh_CN.ro.HelpHotlistMenu0-3-2:\S隐藏所有条目详细信息。
 
 en.ro.HelpHotlistMenu0-4:\Rcontrol the display of TinySurf's toolbars.
 de.ro.HelpHotlistMenu0-4:Knopfleisteneinstellungen vornehmen.
-fr.ro.HelpHotlistMenu0-4:\Rcontroler l’affichage des barres d’outils de Netsurfy.
+fr.ro.HelpHotlistMenu0-4:\Rcontroler l’affichage des barres d’outils de TinySurf.
 it.ro.HelpHotlistMenu0-4:\Rcontrolla la visualizzazione delle barre strumenti di TinySurf.
 nl.ro.HelpHotlistMenu0-4:Verplaats de muispijl naar rechts om de gereedschapbalken aan te passen.
 zh_CN.ro.HelpHotlistMenu0-4:\R控制显示 TinySurf 工具栏。
@@ -7280,7 +7280,7 @@ zh_CN.ro.HelpCookiesMenu0-1-2:\S隐藏所有 Cookie 详细信息。
 
 en.ro.HelpCookiesMenu0-2:\Rcontrol the display of TinySurf's toolbars.
 de.ro.HelpCookiesMenu0-2:Die Iconleiste verändern.
-fr.ro.HelpCookiesMenu0-2:\Rcontroler l’affichage des barres d’outils de Netsurfy.
+fr.ro.HelpCookiesMenu0-2:\Rcontroler l’affichage des barres d’outils de TinySurf.
 it.ro.HelpCookiesMenu0-2:\Rcontrolla la visualizzazione delle barre strumenti di TinySurf.
 nl.ro.HelpCookiesMenu0-2:Verplaats de muispijl naar rechts om de gereedschapbalken aan te passen.
 zh_CN.ro.HelpCookiesMenu0-2:\R控制显示 TinySurf 工具栏。
@@ -7337,7 +7337,7 @@ zh_CN.ro.HelpAppInfo:\TTinySurf 信息 \w。|M相关贡献者列表和制作人�
 
 en.ro.HelpConfigure:\Tconfiguration \w for TinySurf
 de.ro.HelpConfigure:Dies ist das Konfigurationsfenster von TinySurf.
-fr.ro.HelpConfigure:\Tla fenêtre de configuration pour Netsurfy
+fr.ro.HelpConfigure:\Tla fenêtre de configuration pour TinySurf
 it.ro.HelpConfigure:\Tconfigurazione \w per TinySurf
 nl.ro.HelpConfigure:Dit is het TinySurf-instellingenvenster.
 zh_CN.ro.HelpConfigure:\T TinySurf 的配置 \w
@@ -7575,7 +7575,7 @@ zh_CN.ro.HelpConnectConfig18:\S增加同时获取的最大数量。
 
 en.ro.HelpConnectConfig20:\Tmaximum number of simultaneous fetches that TinySurf will perform per host.
 de.ro.HelpConnectConfig20:Das ist die Maximalzahl simultaner Fetches, die je Host von TinySurf verwendet werden.
-fr.ro.HelpConnectConfig20:\Tle nombre maximum de téléchargements simultanés que Netsurfy peut effectuer par hôte.
+fr.ro.HelpConnectConfig20:\Tle nombre maximum de téléchargements simultanés que TinySurf peut effectuer par hôte.
 it.ro.HelpConnectConfig20:\Tnumero massimo di tentativi simultanei che TinySurf dovrà eseguire per host.
 nl.ro.HelpConnectConfig20:Dit is het maximaal aantal simultaan uit te voeren ophaalopdrachten per host.
 zh_CN.ro.HelpConnectConfig20:\T TinySurf 将在每台主机上的最大同时获取数。
@@ -7645,14 +7645,14 @@ zh_CN.ro.HelpContentConfig:\T文本配置 \w
 
 en.ro.HelpContentConfig2:This indicates whether TinySurf will attempt to block advertisements on web pages|MIn rare circumstances, this option may cause valid content to be blocked too.
 de.ro.HelpContentConfig2:Stellt ein, ob TinySurf versuchen soll, die auf Webseiten eingeblendete Werbung automatisch zu unterdrücken.|MIn seltenen Fällen wird dadurch jedoch auch 'echter' Seiteninhalt geblockt.
-fr.ro.HelpContentConfig2:Ceci indique si Netsurfy doit essayer de bloquer les pubs sur les pages web.|MEn de rares circonstances, cette option peut également bloquer du contenu valide.
+fr.ro.HelpContentConfig2:Ceci indique si TinySurf doit essayer de bloquer les pubs sur les pages web.|MEn de rares circonstances, cette option peut également bloquer du contenu valide.
 it.ro.HelpContentConfig2:Indica se TinySurf tenterà di bloccare gli annunci pubblicitari sulle pagine Web|MNota che in rare circostanze questa opzione potrebbe causare il blocco anche di contenuti validi.
 nl.ro.HelpContentConfig2:Deze optie geeft aan of TinySurf advertenties op webpagina's probeert te blokkeren.|MIn zeldzame situaties, kan deze optie ook zinvolle informatie blokkeren.
 zh_CN.ro.HelpContentConfig2:这表示 TinySurf 是否会尝试屏蔽网页上的广告|M在极少数情况下，此选项可能会导致屏蔽有效内容。
 
 en.ro.HelpContentConfig3:This indicates whether TinySurf will stop web sites from automatically opening new windows on your desktop.
 de.ro.HelpContentConfig3:Stellt ein, ob TinySurf das automatische Öffnen neuer Fenster auf dem Desktop unterbinden soll.
-fr.ro.HelpContentConfig3:Ceci indique si Netsurfy doit empêcher les sites web d’ouvrir automatiquement de nouvelles fenêtres sur votre Bureau.
+fr.ro.HelpContentConfig3:Ceci indique si TinySurf doit empêcher les sites web d’ouvrir automatiquement de nouvelles fenêtres sur votre Bureau.
 it.ro.HelpContentConfig3:Indica se TinySurf impedirà ai siti Web di aprire automaticamente nuove finestre sul desktop.
 nl.ro.HelpContentConfig3:Deze optie geeft aan of TinySurf websites, die automatisch nieuwe pagina's proberen te openen blokkeerd.
 zh_CN.ro.HelpContentConfig3:这表示TinySurf是否会阻止网站在您的桌面上自动打开新窗口。
@@ -7708,7 +7708,7 @@ zh_CN.ro.HelpFontConfig:\T字体配置 \w
 
 en.ro.HelpFontConfig3:\Tcurrently selected sans-serif font.|MTinySurf will use this font wherever a web page specifies a sans-serif typeface.
 de.ro.HelpFontConfig3:Das ist die aktuell gewählte Schriftart für Sans-serif.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite ein Schriftbild in Sans-serif vorgegeben wird.
-fr.ro.HelpFontConfig3:\Tla fonte sans-sérif actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web spécifiera une police sans-sérif.
+fr.ro.HelpFontConfig3:\Tla fonte sans-sérif actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web spécifiera une police sans-sérif.
 it.ro.HelpFontConfig3:\Tfont sans-serif correntemente selezionato.|MTinySurf utilizzerà questo font ovunque una pagina Web specifichi un carattere tipografico di tipo sans-serif.
 nl.ro.HelpFontConfig3:Dit is momenteel het geselecteerde schreefloos lettertype.|MTinySurf gebruikt dit lettertype wanneer een webpagina om deze tekststijl vraagt.
 zh_CN.ro.HelpFontConfig3:\T当前选定的无衬线字体。|M TinySurf 将在网页指定 无衬线字体的任何地方使用此字体。
@@ -7722,7 +7722,7 @@ zh_CN.ro.HelpFontConfig4:\S选择一个无衬线字体。
 
 en.ro.HelpFontConfig6:\Tcurrently selected serif font.|MTinySurf will use this font wherever a web page specifies a serif typeface.
 de.ro.HelpFontConfig6:Das ist die aktuell gewählte Schriftart für Serif.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite ein Schriftbild in Serif vorgegeben wird.
-fr.ro.HelpFontConfig6:\Tla fonte sérif actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web spécifiera une police sérif.
+fr.ro.HelpFontConfig6:\Tla fonte sérif actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web spécifiera une police sérif.
 it.ro.HelpFontConfig6:\Tfont serif correntemente selezionato.|MTinySurf utilizzerà questo font ovunque una pagina Web specifichi un carattere tipografico di tipo serif.
 nl.ro.HelpFontConfig6:Dit is momenteel het geselecteerde lettertype met schreef.|MTinySurf gebruikt dit lettertype wanneer een webpagina om deze tekststijl vraagt.
 zh_CN.ro.HelpFontConfig6:\T当前选定的衬线字体。|M TinySurf 将在网页指定衬线字体的任何地方使用此字体。
@@ -7736,7 +7736,7 @@ zh_CN.ro.HelpFontConfig7:\S选择一个无衬线字体。
 
 en.ro.HelpFontConfig9:\Tcurrently selected monospace font.|MTinySurf will use this font wherever a web page specifies a monospace typeface.
 de.ro.HelpFontConfig9:Das ist die aktuell gewählte Schriftart für Monospace.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite ein Schriftbild in Monospace vorgegeben wird.
-fr.ro.HelpFontConfig9:\Tla fonte sérif actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web spécifiera une police monospace.
+fr.ro.HelpFontConfig9:\Tla fonte sérif actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web spécifiera une police monospace.
 it.ro.HelpFontConfig9:\Tfont monospaziato correntemente selezionato.|MTinySurf utilizzerà questo font ovunque una pagina Web specifichi un carattere tipografico di tipo monospaziato.
 nl.ro.HelpFontConfig9:Dit is momenteel het geselecteerde monospace-lettertype.|MTinySurf gebruikt dit lettertype wanneer een webpagina om deze tekststijl vraagt.
 zh_CN.ro.HelpFontConfig9:\T当前选定的等宽字体。|M TinySurf 将在网页指定等宽字体的任何地方使用此字体。
@@ -7750,7 +7750,7 @@ zh_CN.ro.HelpFontConfig10:\S选择一个等宽字体。
 
 en.ro.HelpFontConfig12:\Tcurrently selected cursive font.|MTinySurf will use this font wherever a web page specifies a cursive typeface.
 de.ro.HelpFontConfig12:Das ist die aktuell gewählte Schriftart für Kursiv.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite ein Schriftbild in Kursiv vorgegeben wird.
-fr.ro.HelpFontConfig12:\Tla fonte cursive actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web spécifiera une police cursive.
+fr.ro.HelpFontConfig12:\Tla fonte cursive actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web spécifiera une police cursive.
 it.ro.HelpFontConfig12:\Tfont corsivo correntemente selezionato.|MTinySurf utilizzerà questo font ovunque una pagina Web specifichi un carattere tipografico di tipo corsivo.
 nl.ro.HelpFontConfig12:Dit is momenteel het geselecteerde cursieve lettertype.|MTinySurf gebruikt dit lettertype wanneer een webpagina om deze tekststijl vraagt.
 zh_CN.ro.HelpFontConfig12:\T当前选定的手写字体。|M TinySurf 将在网页指定手写字体的任何地方使用此字体。
@@ -7764,7 +7764,7 @@ zh_CN.ro.HelpFontConfig13:\S选择一个手写字体。
 
 en.ro.HelpFontConfig15:\Tcurrently selected fantasy font.|MTinySurf will use this font wherever a web page specifies a fantasy typeface.
 de.ro.HelpFontConfig15:Das ist die aktuell gewählte Schriftart für Fantasy.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite ein Schriftbild in Fantasy vorgegeben wird.
-fr.ro.HelpFontConfig15:\Tla fonte fantaisie actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web spécifiera une police fantaisie.
+fr.ro.HelpFontConfig15:\Tla fonte fantaisie actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web spécifiera une police fantaisie.
 it.ro.HelpFontConfig15:\Tfont fantasia correntemente selezionato.|MTinySurf utilizzerà questo font ovunque una pagina Web specifichi un carattere tipografico di tipo fantasia.
 nl.ro.HelpFontConfig15:Dit is momenteel het geselecteerde fantasie-lettertype.|MTinySurf gebruikt dit lettertype wanneer een webpagina om deze tekststijl vraagt.
 zh_CN.ro.HelpFontConfig15:\T当前选定的 Fantasy 字体。|M TinySurf 将在网页指定 Fantasy 字体的任何地方使用此字体。
@@ -7778,7 +7778,7 @@ zh_CN.ro.HelpFontConfig16:\S选择一个 Fantasy 字体。
 
 en.ro.HelpFontConfig18:\Tcurrently selected font family.|MTinySurf will use this wherever a web page does not specify a typeface.
 de.ro.HelpFontConfig18:Das ist die aktuell gewählte Schriftart für die Standardtextanzeige.|MTinySurf wird diese Schriftart überall dort verwenden, wo von der Webseite KEIN bestimmtes Schriftbild vorgegeben wird.
-fr.ro.HelpFontConfig18:\Tla famille de fontes actuellement sélectionnée.|MNetsurfy utilisera cette fonte à chaque fois qu’une page web ne spécifiera aucune police.
+fr.ro.HelpFontConfig18:\Tla famille de fontes actuellement sélectionnée.|MTinySurf utilisera cette fonte à chaque fois qu’une page web ne spécifiera aucune police.
 it.ro.HelpFontConfig18:\Tfamiglia font correntemente selezionata.|MTinySurf lo utilizzerà laddove una pagina Web non specifichi un carattere tipografico.
 nl.ro.HelpFontConfig18:Dit is momenteel het geselecteerde lettertypesoort.|MTinySurf gebruikt dit lettertype als een webpagina geen lettertypesoort specificeerd.
 zh_CN.ro.HelpFontConfig18:\T当前选定的字体家族。|M TinySurf 将在网页未指定字体的地方使用此字体。
@@ -7792,7 +7792,7 @@ zh_CN.ro.HelpFontConfig19:\S选择默认字体家族。
 
 en.ro.HelpFontConfig23:You can enter a default font size here.|MTinySurf will use this wherever a web page does not specify a font size of its own.
 de.ro.HelpFontConfig23:Hier kann eine Standarfontgröße gewählt werden.|MTinySurf wird diese Größe immer dann verwenden, wenn von der Webseite keine eigene Schriftgröße eingestellt wird.
-fr.ro.HelpFontConfig23:Vous pouvez entrer ici une taille par défaut.|MNetsurfy l’utilisera chaque fois qu’une page web ne spécifiera pas de taille de fonte.
+fr.ro.HelpFontConfig23:Vous pouvez entrer ici une taille par défaut.|MTinySurf l’utilisera chaque fois qu’une page web ne spécifiera pas de taille de fonte.
 it.ro.HelpFontConfig23:Puoi inserire qui la dimensione predefinita del carattere.|MTinySurf lo utilizzerà laddove una pagina Web non specifichi una propria dimensione del carattere.
 nl.ro.HelpFontConfig23:In dit veld kan een standaardlettergrootte ingevoerd worden.|MTinySurf gebruikt deze lettergrootte waar een webpagina niet van zichzelf de grootte specificeerd.
 zh_CN.ro.HelpFontConfig23:您可以在此输入默认字体大小。|MTinySurf 将在网页未指定自己的字体大小时使用此大小。
@@ -7813,7 +7813,7 @@ zh_CN.ro.HelpFontConfig25:\S提高默认字体大小。
 
 en.ro.HelpFontConfig28:You can enter a minimum font size here.|MTinySurf will not allow web pages to display smaller text than this.
 de.ro.HelpFontConfig28:Hier kann eine minimale Schriftgröße eingestellt werden.|MTinySurf wird keine Darstellung von noch kleineren Schriften zulassen.
-fr.ro.HelpFontConfig28:Vous pouvez entrer ici une taille de fonte minimum.|MNetsurfy ne permettra pas aux pages web d’afficher un texte ayant une taille plus petite.
+fr.ro.HelpFontConfig28:Vous pouvez entrer ici une taille de fonte minimum.|MTinySurf ne permettra pas aux pages web d’afficher un texte ayant une taille plus petite.
 it.ro.HelpFontConfig28:Puoi inserire qui la dimensione minima del carattere.|MTinySurf non consentirà alle pagine Web di visualizzare un testo più piccolo di questo.
 nl.ro.HelpFontConfig28:In dit veld kan een minimum lettertypegrootte ingevoerd worden.|MTinySurf staat webpagina's dan niet toe om kleinere lettertypes te tonen.
 zh_CN.ro.HelpFontConfig28:您可以在此处输入最小字体大小。|MTinySurf 不允许网页显示小于此大小的文本。
@@ -7869,14 +7869,14 @@ zh_CN.ro.HelpHomeConfig3:您可以在此处输入默认主页网址。
 
 en.ro.HelpHomeConfig4:\Sselect a recently typed URL.|MThese addresses have recently been typed into a TinySurf browser \w's URL bar.
 de.ro.HelpHomeConfig4:Klicken mit AUSWAHL zur schnellen Auswahl einer Adresse.|MDie angezeigten Adressen wurden in letzter Zeit in die Adressleiste eines Browserfensters eingegeben.
-fr.ro.HelpHomeConfig4:\Ssélectionner une URL récemment tapée.|MCes adresses ont été récemment tapées dans la barre d’URL du navigateur Netsurfy.
+fr.ro.HelpHomeConfig4:\Ssélectionner une URL récemment tapée.|MCes adresses ont été récemment tapées dans la barre d’URL du navigateur TinySurf.
 it.ro.HelpHomeConfig4:\Sseleziona un URL digitato di recente.|MQuesti indirizzi sono stati digitati recentemente nella barra indirizzi del browser TinySurf.
 nl.ro.HelpHomeConfig4:Klik met KIES om een recent bezochte pagina te selecteren als startpagina.
 zh_CN.ro.HelpHomeConfig4:\S选择最近键入的地址。|M这些地址最近已键入 TinySurf 浏览器 \w 的地址栏。
 
 en.ro.HelpHomeConfig5:This indicates whether TinySurf will open a browser \w on start-up.
 de.ro.HelpHomeConfig5:Stellt ein, ob TinySurf beim Starten automatisch ein Browserfenster öffnet.
-fr.ro.HelpHomeConfig5:Ceci indique si Netsurfy doit ouvrir une fenêtre de navigation au démarrage.
+fr.ro.HelpHomeConfig5:Ceci indique si TinySurf doit ouvrir une fenêtre de navigation au démarrage.
 it.ro.HelpHomeConfig5:Indica se TinySurf aprirà  una finestra del browser all'avvio.
 nl.ro.HelpHomeConfig5:Deze optie geeft aan of TinySurf automatisch een browservenster opent nadat het programma is opgestart.
 zh_CN.ro.HelpHomeConfig5:这表示 TinySurf 是否在启动时打开浏览器 \w。
@@ -7967,7 +7967,7 @@ zh_CN.ro.HelpImageConfig14:\S增加画帧之间的最短时间。
 
 en.ro.HelpImageConfig16:This indicates whether TinySurf will disable animations on web pages.|MWhen animations are disabled, TinySurf will show the first frame as a static image.
 de.ro.HelpImageConfig16:Erlaubt das Abschalten der Animationsdarstellung auf Webseiten.|MSind die Animationen abgeschaltet, wird von TinySurf lediglich das erste Einzelbild der Animationsfolge als einfaches Bild angezeigt.
-fr.ro.HelpImageConfig16:Ceci indique si Netsurfy doit annuler les animations des pages web.|MLorsque les animations sont désactivées, Netsurfy utilisera la première image comme image statique.
+fr.ro.HelpImageConfig16:Ceci indique si TinySurf doit annuler les animations des pages web.|MLorsque les animations sont désactivées, TinySurf utilisera la première image comme image statique.
 it.ro.HelpImageConfig16:Indica se TinySurf disabiliterà le animazioni sulle pagine Web.|MQuando le animazioni sono disabilitate TinySurf mostrerà il primo fotogramma come immagine statica.
 nl.ro.HelpImageConfig16:Deze optie geeft aan of animaties getoond worden.|MWanneer animaties niet worden getoond, dan wordt de eerste beeld van de animatie als een statische afbeelding getoond.
 zh_CN.ro.HelpImageConfig16:这表示 TinySurf 是否禁用网页上的动画。|M禁用动画时，TinySurf 会将第一帧动画显示为静态图像。
@@ -8002,21 +8002,21 @@ zh_CN.ro.HelpInterfaceConfig:\T界面配置 \w
 
 en.ro.HelpInterfaceConfig2:This indicates whether TinySurf will strip file extensions when saving files to disc.
 de.ro.HelpInterfaceConfig2:Beim Abspeichern von Dateien auf einen Datenträger werden die Dateinamenserweiterungen (Extensions) aus dem Dateinamen entfernt.
-fr.ro.HelpInterfaceConfig2:Ceci indique si Netsurfy supprime les extensions de fichiers lors d’une sauvegarde sur disque.
+fr.ro.HelpInterfaceConfig2:Ceci indique si TinySurf supprime les extensions de fichiers lors d’une sauvegarde sur disque.
 it.ro.HelpInterfaceConfig2:Indica se TinySurf rimuoverà le estensioni dei file durante il salvataggio dei file su disco.
 nl.ro.HelpInterfaceConfig2:Deze optie geeft aan of bestandsextensies verwijderd zullen worden bij het bewaren.
 zh_CN.ro.HelpInterfaceConfig2:这表示 TinySurf 是否在将文件保存到磁盘时省去文件扩展名。
 
 en.ro.HelpInterfaceConfig3:This indicates whether TinySurf will ask for confirmation before overwriting files of the same name.
 de.ro.HelpInterfaceConfig3:Beim Abspeichern wird vor dem Überschreiben namensgleicher Dateien von TinySurf nachgefragt, ob dies so erfolgen soll.
-fr.ro.HelpInterfaceConfig3:Ceci indique si Netsurfy doit demander confirmation avant d’écraser des fichiers portant le même nom.
+fr.ro.HelpInterfaceConfig3:Ceci indique si TinySurf doit demander confirmation avant d’écraser des fichiers portant le même nom.
 it.ro.HelpInterfaceConfig3:Indica se TinySurf chiederà conferma prima di sovrascrivere i file con lo stesso nome.
 nl.ro.HelpInterfaceConfig3:Deze optie geeft aan of er toestemming wordt gevraagd voor het overschrijven van bestanden met dezelfde naam.
 zh_CN.ro.HelpInterfaceConfig3:这表示 TinySurf 是否在覆盖同名文件之前需要确认。
 
 en.ro.HelpInterfaceConfig6:This indicates whether TinySurf's URL suggestion feature is enabled.|MURL suggestion shows options for completing URLs as you type into TinySurf's URL bar.
 de.ro.HelpInterfaceConfig6:Fantastisches Feature zum automatischen Vorschlagen von URL Adressen bei deren Eingabe.|MDiese Funktion zeigt bei der Eingabe von Webadressen in die Adressleiste mögliche sinnvolle Adressvorschläge während des Eintippens an.
-fr.ro.HelpInterfaceConfig6:Ceci indique si la fontion de suggestion d’URL de Netsurfy est activée.|MLa suggestion d’URL montre les possibilités de complétion d’URL au fur et à mesure où elles sont tapées dans la barre.
+fr.ro.HelpInterfaceConfig6:Ceci indique si la fontion de suggestion d’URL de TinySurf est activée.|MLa suggestion d’URL montre les possibilités de complétion d’URL au fur et à mesure où elles sont tapées dans la barre.
 it.ro.HelpInterfaceConfig6:Indica se la funzione di suggerimento URL di TinySurf sarà abilitata.|MIl suggerimento URL mostra le opzioni per il completamento degli URL durante la digitazione nella barra indirizzi di TinySurf.
 nl.ro.HelpInterfaceConfig6:Deze optie geeft aan of het geven van adressuggesties is ingesteld.|MAdressuggestie geeft tijdens het typen van een adres een suggestie van het complete webadres.
 zh_CN.ro.HelpInterfaceConfig6:这表示是否启用 TinySurf 的地址建议功能。|M当您在 TinySurf 的地址栏中键入时，地址建议会显示用于填写地址的选项。
@@ -8030,7 +8030,7 @@ zh_CN.ro.HelpInterfaceConfig7:这表示是否在 TinySurf 本地历史 \w 中显
 
 en.ro.HelpInterfaceConfig10:This indicates whether TinySurf will use a thumbnail when iconising windows to the Pinboard.
 de.ro.HelpInterfaceConfig10:Beim verkleinernden Ablegen eines Browserfensters auf dem Desktophintergrund (Iconisieren) wird von TinySurf ein fensterspezifisches Icon erzeugt, welches den aktuellen Seiteninhalt wiedergibt.
-fr.ro.HelpInterfaceConfig10:Ceci indique si Netsurfy doit utiliser une miniature lors de l’iconisation vers le Punaiseur (Pinboard).
+fr.ro.HelpInterfaceConfig10:Ceci indique si TinySurf doit utiliser une miniature lors de l’iconisation vers le Punaiseur (Pinboard).
 it.ro.HelpInterfaceConfig10:Indica se TinySurf utilizzerà una miniatura quando si iconificano le finestre nella Pinboard.
 nl.ro.HelpInterfaceConfig10:Deze optie geeft aan of er een miniatuur van de pagina wordt getoond bij het symboliseren van vensters naar het prikbord.
 zh_CN.ro.HelpInterfaceConfig10:这表示 TinySurf 是否在将窗口图标化到插接板时使用缩略图。
@@ -8079,7 +8079,7 @@ zh_CN.ro.HelpLanguageConfig:\T语言配置 \w
 
 en.ro.HelpLanguageConfig3:\Tcurrently selected interface language.|MThe interface language is the language used for TinySurf's messages and dialogue boxes.
 de.ro.HelpLanguageConfig3:Das ist die aktuell eingestellte Sprache für die Bedienoberfläche.|MDiese Sprache wird genutzt, um TinySurf's Meldungen, Texte der Dialogboxen, Menüs darzustellen.
-fr.ro.HelpLanguageConfig3:\Tla langue d’interface sélectionnée actuellement.|MLa langue d’interface est la langue utilisée pour les messages et les boîtes de dialogue de Netsurfy.
+fr.ro.HelpLanguageConfig3:\Tla langue d’interface sélectionnée actuellement.|MLa langue d’interface est la langue utilisée pour les messages et les boîtes de dialogue de TinySurf.
 it.ro.HelpLanguageConfig3:\Tla lingua dell'interfaccia correntemente selezionata.|MLa lingua dell'interfaccia � la lingua utilizzata per i messaggi e le finestre di dialogo di TinySurf.
 nl.ro.HelpLanguageConfig3:Dit is momenteel de geselecteerde gebruikersinterfacetaal.|MDe interfacetaal is de taal voor de melding- en dialoogvensters.
 zh_CN.ro.HelpLanguageConfig3:\T当前选择的界面语言。|M界面语言是 TinySurf 浏览器消息和对话框使用的语言。
@@ -8093,7 +8093,7 @@ zh_CN.ro.HelpLanguageConfig4:\S选择界面语言。
 
 en.ro.HelpLanguageConfig6:\Tcurrently selected web page language.|MIf a web site provides a choice of languages, TinySurf will request the page in your preferred language.
 de.ro.HelpLanguageConfig6:Das ist die aktuelle Sprache zur Anzeige auf Webseiten.|MWenn eine Webseite die Darstellung in verschiedenen Sprachen anbietet, wird TinySurf die Webseite in der hier eingestellten bevorzugten Sprache abrufen.
-fr.ro.HelpLanguageConfig6:\Tla langue de page web sélectionnée actuellement.|MSi un site web fournit un choix de langues, Netsurfy demandera la page dans votre langue favorite.
+fr.ro.HelpLanguageConfig6:\Tla langue de page web sélectionnée actuellement.|MSi un site web fournit un choix de langues, TinySurf demandera la page dans votre langue favorite.
 it.ro.HelpLanguageConfig6:\Tla lingua della pagina web correntemente selezionata.|MSe un sito Web offre una scelta di lingue, TinySurf richiederà la pagina nella tua lingua preferita.
 nl.ro.HelpLanguageConfig6:Dit is momenteel de geselecteerde webpaginataal.|MWanneer een pagina meerdere taalmogelijkheden biedt, zal de TinySurf de pagina in de gewenste taal proberen op te vragen.
 zh_CN.ro.HelpLanguageConfig6:\T当前选择的网页语言。|M如果网站提供语言选择，TinySurf 将以您的首选语言请求网页。
@@ -8135,7 +8135,7 @@ zh_CN.ro.HelpSecurityConfig:\T安全配置 \w
 
 en.ro.HelpSecurityConfig2:This indicates whether TinySurf will send site referral information to web servers.|MWhen this is enabled TinySurf will tell the web server of a new page the address of the site you came from, after following a link.
 de.ro.HelpSecurityConfig2:TinySurf sendet Seitenreferenzinformationen an Webserver.|MIst diese Option gewählt, schickt TinySurf an den Server einer neuen Webseite die Adresse der Seite von der aus die aktuelle über einen Link aufgerufen wurde.
-fr.ro.HelpSecurityConfig2:Ceci indique si Netsurfy doit envoyer l’information de renvoi de site aux serveurs web.|MLorsque ceci est activé Netsurfy signalera au serveur web d’une nouvelle page l’adresse du site d’où vous venez, après avoir suivi un lien.
+fr.ro.HelpSecurityConfig2:Ceci indique si TinySurf doit envoyer l’information de renvoi de site aux serveurs web.|MLorsque ceci est activé TinySurf signalera au serveur web d’une nouvelle page l’adresse du site d’où vous venez, après avoir suivi un lien.
 it.ro.HelpSecurityConfig2:Indica se TinySurf invierà  le informazioni di riferimento del sito ai server Web.|MQuando questo � abilitato, TinySurf comunicherà  al server Web di una nuova pagina l'indirizzo del sito dal quale proveniva, dopo aver seguito un link.
 nl.ro.HelpSecurityConfig2:Deze optie geeft aan of site-gerelateerde informatie naar webservers wordt meegezonden.|MIndien toegestaan, ontvangt de webserver informatie over de vorige pagina waar, via een koppeling, vandaan is gekomen.
 zh_CN.ro.HelpSecurityConfig2:这表示 TinySurf 是否将站点推荐信息发送到网络服务器。|M启用此选项后，TinySurf 将在跟踪链接后将您的站点网址告知新网页的网络服务器。
@@ -8212,7 +8212,7 @@ zh_CN.ro.HelpThemeConfig4:\S保存这些设置并关闭 \w。|M\A在不关闭 \w
 
 en.ro.HelpThemePConfig:This pane shows the available themes.|MThe selected icon theme is used for TinySurf browser \ws, the hotlist, global history and cookie management.
 de.ro.HelpThemePConfig:Dieser Dialog zeigt die verfügbaren Themen.|MDas ausgewählte Thema wird bei der Anzeige von Browserfenster, Cookieverwaltung, Hotlist und History eingesetzt.
-fr.ro.HelpThemePConfig:Cette fenêtre indique les thèmes disponibles.|MLe thème de l’icône sélectionnée est utilisée pour les fenêtres de navigation de Netsurfy, la fenêtre des marque-pages et l’historique global.
+fr.ro.HelpThemePConfig:Cette fenêtre indique les thèmes disponibles.|MLe thème de l’icône sélectionnée est utilisée pour les fenêtres de navigation de TinySurf, la fenêtre des marque-pages et l’historique global.
 it.ro.HelpThemePConfig:Questo pannello mostra i temi disponibili.|MIl tema delle icone selezionato verrà  usato dal browser TinySurf \ws, dai segnalibri, dalla cronologia globale e dal gestore dei cookie.
 nl.ro.HelpThemePConfig:Dit deelvenster toont de beschikbare thema's.|MHet geselecteerde thema wordt gebruikt in de TinySurf-browservensters, de favorietenlijst en de browsergeschiedenis.
 zh_CN.ro.HelpThemePConfig:此窗格显示可用的主题。|M选定的图标主题用于 TinySurf 浏览器 \ws、常用列表、全局历史记录和 Cookie 管理。

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_DESKTOP_HOTLIST_H_
-#define _NETSURFY_DESKTOP_HOTLIST_H_
+#ifndef _TINYSURF_DESKTOP_HOTLIST_H_
+#define _TINYSURF_DESKTOP_HOTLIST_H_
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_FBTK_H
-#define NETSURFY_FB_FBTK_H
+#ifndef TINYSURF_FB_FBTK_H
+#define TINYSURF_FB_FBTK_H
 
 #include "tinysurf/types.h"
 

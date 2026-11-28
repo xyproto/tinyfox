@@ -21,8 +21,8 @@
  * Target independent plotting GTK+ interface.
  */
 
-#ifndef NETSURFY_GTK_PLOTTERS_H
-#define NETSURFY_GTK_PLOTTERS_H 1
+#ifndef TINYSURF_GTK_PLOTTERS_H
+#define TINYSURF_GTK_PLOTTERS_H 1
 
 #include <gtk/gtk.h>
 
@@ -36,4 +36,4 @@ extern cairo_t *current_cr;
 void nsgtk_set_colour(colour c);
 void nsgtk_plot_caret(int x, int y, int h);
 
-#endif /* NETSURFY_GTK_PLOTTERS_H */
+#endif /* TINYSURF_GTK_PLOTTERS_H */

@@ -21,8 +21,8 @@
  * HTML content DOM event handling interface
  */
 
-#ifndef NETSURFY_HTML_DOM_EVENT_H
-#define NETSURFY_HTML_DOM_EVENT_H
+#ifndef TINYSURF_HTML_DOM_EVENT_H
+#define TINYSURF_HTML_DOM_EVENT_H
 
 /**
  * html content DOM action callback function selector

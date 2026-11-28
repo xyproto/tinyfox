@@ -21,8 +21,8 @@
  * Treeview handling interface.
  */
 
-#ifndef _NETSURFY_DESKTOP_TREEVIEW_H_
-#define _NETSURFY_DESKTOP_TREEVIEW_H_
+#ifndef _TINYSURF_DESKTOP_TREEVIEW_H_
+#define _TINYSURF_DESKTOP_TREEVIEW_H_
 
 #include <stdbool.h>
 #include <stdint.h>

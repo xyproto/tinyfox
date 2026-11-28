@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_HEADLESS_SCHEDULE_H
-#define NETSURFY_HEADLESS_SCHEDULE_H
+#ifndef TINYSURF_HEADLESS_SCHEDULE_H
+#define TINYSURF_HEADLESS_SCHEDULE_H
 
 /**
  * Schedule a callback.

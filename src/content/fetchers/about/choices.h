@@ -21,8 +21,8 @@
  * about scheme choices handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_CHOICES_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_CHOICES_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_CHOICES_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_CHOICES_H
 
 /**
  * Handler to generate about scheme choices page.

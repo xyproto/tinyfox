@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_GTK_VIEWSOURCE_H_
-#define _NETSURFY_GTK_VIEWSOURCE_H_
+#ifndef _TINYSURF_GTK_VIEWSOURCE_H_
+#define _TINYSURF_GTK_VIEWSOURCE_H_
 
 nserror nsgtk_viewsource(GtkWindow *parent, struct browser_window *bw);
 

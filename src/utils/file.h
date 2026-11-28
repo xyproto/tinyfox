@@ -32,8 +32,8 @@
  * drive letter and a \\ as a separator.
  */
 
-#ifndef NETSURFY_UTILS_FILE_H
-#define NETSURFY_UTILS_FILE_H
+#ifndef TINYSURF_UTILS_FILE_H
+#define TINYSURF_UTILS_FILE_H
 
 #include <stdarg.h>
 

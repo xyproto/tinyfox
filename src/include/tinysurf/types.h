@@ -24,8 +24,8 @@
  * These are convenience types used throughout the browser.
  */
 
-#ifndef NETSURFY_TYPES_H
-#define NETSURFY_TYPES_H
+#ifndef TINYSURF_TYPES_H
+#define TINYSURF_TYPES_H
 
 #include <stdint.h>
 

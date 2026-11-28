@@ -24,8 +24,8 @@
  *         exporting the html content to disc.
  */
 
-#ifndef NETSURFY_HTML_HTML_SAVE_H
-#define NETSURFY_HTML_HTML_SAVE_H
+#ifndef TINYSURF_HTML_HTML_SAVE_H
+#define TINYSURF_HTML_HTML_SAVE_H
 
 /**
  * get the dom document of a html content from a handle

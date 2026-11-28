@@ -62,8 +62,8 @@ foreach(test ${TESTS})
     _POSIX_C_SOURCE=200809L
     _XOPEN_SOURCE=600
     nsgtk
-    "NETSURFY_BUILTIN_LOG_FILTER=\"level:WARNING\""
-    "NETSURFY_BUILTIN_VERBOSE_FILTER=\"level:DEBUG\""
+    "TINYSURF_BUILTIN_LOG_FILTER=\"level:WARNING\""
+    "TINYSURF_BUILTIN_VERBOSE_FILTER=\"level:DEBUG\""
     "TESTROOT=\"${TESTROOT}\""
     WITH_UTF8PROC)
   target_compile_options(test_${test} PRIVATE

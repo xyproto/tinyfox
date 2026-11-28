@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_MISC_H
-#define NETSURFY_GTK_MISC_H 1
+#ifndef TINYSURF_GTK_MISC_H
+#define TINYSURF_GTK_MISC_H 1
 
 extern struct gui_misc_table *nsgtk_misc_table;
 

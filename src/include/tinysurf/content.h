@@ -23,8 +23,8 @@
  * The content functions manipulate content objects.
  */
 
-#ifndef _NETSURFY_CONTENT_H_
-#define _NETSURFY_CONTENT_H_
+#ifndef _TINYSURF_CONTENT_H_
+#define _TINYSURF_CONTENT_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 

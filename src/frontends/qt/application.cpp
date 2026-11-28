@@ -424,7 +424,7 @@ NS_Application::NS_Application(int &argc,
 
 	/* Prep the resource search paths */
 	res = nsqt_init_resource_path(
-		"${HOME}/.tinysurf/:${NETSURFYRES}:" QT_RESPATH);
+		"${HOME}/.tinysurf/:${TINYSURFRES}:" QT_RESPATH);
 	if (res != NSERROR_OK) {
 		throw NS_Exception("Resources failed to initialise", res);
 	}
@@ -468,7 +468,7 @@ NS_Application::NS_Application(int &argc,
 	/* tinysurf initialisation */
 	res = tinysurf_init(NULL);
 	if (res != NSERROR_OK) {
-		throw NS_Exception("Netsurfy core initialisation failed", res);
+		throw NS_Exception("TinySurf core initialisation failed", res);
 	}
 
 	/* Web search engine sources */
@@ -719,7 +719,7 @@ nserror NS_Application::create_browser_widget(nsurl *url,
 		if (nsoption_charp(homepage_url) != NULL) {
 			addr = nsoption_charp(homepage_url);
 		} else {
-			addr = NETSURFY_HOMEPAGE;
+			addr = TINYSURF_HOMEPAGE;
 		}
 		res = nsurl_create(addr, &url);
 		if (res == NSERROR_OK) {

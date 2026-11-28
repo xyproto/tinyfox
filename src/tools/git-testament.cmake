@@ -160,8 +160,8 @@ file(WRITE "${TARGET}" "/* ${TARGET}
  * Copyright 2012 TinySurf Browser Project
  */
 
-#ifndef NETSURFY_REVISION_TESTAMENT
-#define NETSURFY_REVISION_TESTAMENT \"${checksum}\"
+#ifndef TINYSURF_REVISION_TESTAMENT
+#define TINYSURF_REVISION_TESTAMENT \"${checksum}\"
 
 /* Revision testament checksum:
  * MD5:${checksum}

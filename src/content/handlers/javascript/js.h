@@ -20,8 +20,8 @@
  * Interface to javascript engine functions.
  */
 
-#ifndef NETSURFY_JAVASCRIPT_JS_H_
-#define NETSURFY_JAVASCRIPT_JS_H_
+#ifndef TINYSURF_JAVASCRIPT_JS_H_
+#define TINYSURF_JAVASCRIPT_JS_H_
 
 #include "utils/errors.h"
 
@@ -182,4 +182,4 @@ void js_run_modules(jsthread *thread);
 
 void js_import_map(jsthread *thread, const char *text, size_t len);
 
-#endif /* NETSURFY_JAVASCRIPT_JS_H_ */
+#endif /* TINYSURF_JAVASCRIPT_JS_H_ */

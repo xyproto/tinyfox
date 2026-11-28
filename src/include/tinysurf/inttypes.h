@@ -18,11 +18,11 @@
 
 /**
  * \file
- * Netsurfy additional integer type formatting macros.
+ * TinySurf additional integer type formatting macros.
  */
 
-#ifndef NETSURFY_INTTYPES_H
-#define NETSURFY_INTTYPES_H
+#ifndef TINYSURF_INTTYPES_H
+#define TINYSURF_INTTYPES_H
 
 #include <inttypes.h>
 

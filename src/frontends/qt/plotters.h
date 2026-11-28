@@ -21,11 +21,11 @@
  * Target independent plotting QT interface.
  */
 
-#ifndef NETSURFY_QT_PLOTTERS_H
-#define NETSURFY_QT_PLOTTERS_H 1
+#ifndef TINYSURF_QT_PLOTTERS_H
+#define TINYSURF_QT_PLOTTERS_H 1
 
 struct plotter_table;
 
 extern const struct plotter_table nsqt_plotters;
 
-#endif /* NETSURFY_QT_PLOTTERS_H */
+#endif /* TINYSURF_QT_PLOTTERS_H */

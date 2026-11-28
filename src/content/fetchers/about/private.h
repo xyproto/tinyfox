@@ -21,8 +21,8 @@
  * Private interfaces for the about scheme fetcher.
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_PRIVATE_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_PRIVATE_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_PRIVATE_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_PRIVATE_H
 
 struct fetch_about_context;
 struct fetch_multipart_data;

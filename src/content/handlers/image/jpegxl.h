@@ -20,8 +20,8 @@
  * Content for image/jpegxl (interface).
  */
 
-#ifndef _NETSURFY_IMAGE_JPEGXL_H_
-#define _NETSURFY_IMAGE_JPEGXL_H_
+#ifndef _TINYSURF_IMAGE_JPEGXL_H_
+#define _TINYSURF_IMAGE_JPEGXL_H_
 
 nserror nsjpegxl_init(void);
 

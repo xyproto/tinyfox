@@ -21,8 +21,8 @@
  * Box tree treeview box replacement (interface).
  */
 
-#ifndef NETSURFY_HTML_BOX_TEXTAREA_H
-#define NETSURFY_HTML_BOX_TEXTAREA_H
+#ifndef TINYSURF_HTML_BOX_TEXTAREA_H
+#define TINYSURF_HTML_BOX_TEXTAREA_H
 
 struct dom_node;
 struct html_content;

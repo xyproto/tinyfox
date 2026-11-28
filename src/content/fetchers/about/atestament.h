@@ -21,8 +21,8 @@
  * about scheme testament handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_TESTAMENT_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_TESTAMENT_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_TESTAMENT_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_TESTAMENT_H
 
 /**
  * Handler to generate about scheme testament page.

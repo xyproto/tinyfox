@@ -26,7 +26,7 @@ Compilation control
 At compilation time the logging behaviour can be controlled by using
 configuration overrides in a Makefile.config The parameters are:
 
-  - NETSURFY_USE_NSLOG  
+  - TINYSURF_USE_NSLOG  
   This controls if the TinySurf logging library (nslog) is used to
   allow comprehensive filtering of messages. The value defaults to
   AUTO which will use pkg-config to locate the library and enable if
@@ -34,18 +34,18 @@ configuration overrides in a Makefile.config The parameters are:
   logging will revert to simple boolean enabled/disabled logging
   controlled by the -v command line switch.
   
-  - NETSURFY_LOG_LEVEL  
+  - TINYSURF_LOG_LEVEL  
   This controls what level of message is compiled into the TinySurf
   binary. The default value is VERBOSE and when not using nslog this
   value is also used to select what level of logging is shown with the
   -v command line switch.
   
-  - NETSURFY_BUILTIN_LOG_FILTER  
+  - TINYSURF_BUILTIN_LOG_FILTER  
   When using nslog this sets the default non-verbose filter. The
   default value ("level:WARNING") shows all messages of level WARNING
   and above
 
-  - NETSURFY_BUILTIN_VERBOSE_FILTER  
+  - TINYSURF_BUILTIN_VERBOSE_FILTER  
   When using nslog this sets the default verbose filter. The default
   value ("level:VERBOSE") shows all messages of level VERBOSE and
   above. The verbose level is selected from the commandline with the

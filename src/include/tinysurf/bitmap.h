@@ -29,8 +29,8 @@
  * \ref bitmap_set_format().
  */
 
-#ifndef _NETSURFY_BITMAP_H_
-#define _NETSURFY_BITMAP_H_
+#ifndef _TINYSURF_BITMAP_H_
+#define _TINYSURF_BITMAP_H_
 
 /** Bitmap creation flags. */
 enum gui_bitmap_flags {

@@ -23,8 +23,8 @@
  * operations.
  */
 
-#ifndef NETSURFY_WINDOW_H
-#define NETSURFY_WINDOW_H
+#ifndef TINYSURF_WINDOW_H
+#define TINYSURF_WINDOW_H
 
 #include "tinysurf/console.h"
 

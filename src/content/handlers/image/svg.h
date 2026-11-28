@@ -20,8 +20,8 @@
  * Content for image/svg (interface).
  */
 
-#ifndef _NETSURFY_IMAGE_SVG_H_
-#define _NETSURFY_IMAGE_SVG_H_
+#ifndef _TINYSURF_IMAGE_SVG_H_
+#define _TINYSURF_IMAGE_SVG_H_
 
 nserror svg_init(void);
 

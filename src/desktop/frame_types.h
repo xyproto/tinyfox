@@ -21,8 +21,8 @@
  * Interface to browser frames.
  */
 
-#ifndef _NETSURFY_DESKTOP_FRAME_TYPES_H_
-#define _NETSURFY_DESKTOP_FRAME_TYPES_H_
+#ifndef _TINYSURF_DESKTOP_FRAME_TYPES_H_
+#define _TINYSURF_DESKTOP_FRAME_TYPES_H_
 
 struct frame_dimension {
 	float value;

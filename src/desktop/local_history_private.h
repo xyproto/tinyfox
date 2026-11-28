@@ -21,8 +21,8 @@
  * Interface to browser history private operations
  */
 
-#ifndef NETSURFY_DESKTOP_BROWSER_HISTORY_PRIVATE_H
-#define NETSURFY_DESKTOP_BROWSER_HISTORY_PRIVATE_H
+#ifndef TINYSURF_DESKTOP_BROWSER_HISTORY_PRIVATE_H
+#define TINYSURF_DESKTOP_BROWSER_HISTORY_PRIVATE_H
 
 #include "content/handlers/css/utils.h"
 

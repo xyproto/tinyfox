@@ -22,8 +22,8 @@
  * Browser window creation and manipulation interface.
  */
 
-#ifndef NETSURFY_BROWSER_WINDOW_H_
-#define NETSURFY_BROWSER_WINDOW_H_
+#ifndef TINYSURF_BROWSER_WINDOW_H_
+#define TINYSURF_BROWSER_WINDOW_H_
 
 #include <stdbool.h>
 #include <stdio.h>

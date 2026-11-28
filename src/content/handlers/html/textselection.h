@@ -21,8 +21,8 @@
  * HTML text selection handling
  */
 
-#ifndef NETSURFY_HTML_TEXTSELECTION_H
-#define NETSURFY_HTML_TEXTSELECTION_H
+#ifndef TINYSURF_HTML_TEXTSELECTION_H
+#define TINYSURF_HTML_TEXTSELECTION_H
 
 struct content;
 struct selection;

@@ -22,8 +22,8 @@
  * Interface to platform-specific miscellaneous browser operation table.
  */
 
-#ifndef NETSURFY_MISC_H_
-#define NETSURFY_MISC_H_
+#ifndef TINYSURF_MISC_H_
+#define TINYSURF_MISC_H_
 
 struct form_control;
 struct gui_window;

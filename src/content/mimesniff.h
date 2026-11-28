@@ -21,8 +21,8 @@
  * MIME type sniffer interface
  */
 
-#ifndef NETSURFY_CONTENT_MIMESNIFF_H_
-#define NETSURFY_CONTENT_MIMESNIFF_H_
+#ifndef TINYSURF_CONTENT_MIMESNIFF_H_
+#define TINYSURF_CONTENT_MIMESNIFF_H_
 
 #include <stdbool.h>
 

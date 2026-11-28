@@ -21,8 +21,8 @@
  * Pave info viewer window interface
  */
 
-#ifndef NETSURFY_DESKTOP_PAGE_INFO_H
-#define NETSURFY_DESKTOP_PAGE_INFO_H
+#ifndef TINYSURF_DESKTOP_PAGE_INFO_H
+#define TINYSURF_DESKTOP_PAGE_INFO_H
 
 #include <stdint.h>
 #include <stdbool.h>

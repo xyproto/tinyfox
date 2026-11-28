@@ -28,8 +28,8 @@
  *   with different macro definitions so there is no guard
  */
 
-#ifndef NETSURFY_DESKTOP_OPTIONS_H_
-#define NETSURFY_DESKTOP_OPTIONS_H_
+#ifndef TINYSURF_DESKTOP_OPTIONS_H_
+#define TINYSURF_DESKTOP_OPTIONS_H_
 
 #include "tinysurf/types.h"
 
@@ -295,6 +295,6 @@ NSOPTION_COLOUR(sys_colour_SelectedItemText, 0x00ffffff)
 NSOPTION_COLOUR(sys_colour_VisitedText, 0x008b1a55)
 
 /** Filter for non-verbose logging */
-NSOPTION_STRING(log_filter, NETSURFY_BUILTIN_LOG_FILTER)
+NSOPTION_STRING(log_filter, TINYSURF_BUILTIN_LOG_FILTER)
 /** Filter for verbose logging */
-NSOPTION_STRING(verbose_filter, NETSURFY_BUILTIN_VERBOSE_FILTER)
+NSOPTION_STRING(verbose_filter, TINYSURF_BUILTIN_VERBOSE_FILTER)

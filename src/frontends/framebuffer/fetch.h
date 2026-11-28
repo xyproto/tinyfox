@@ -17,8 +17,8 @@
  */
 
 
-#ifndef NETSURFY_FB_FETCH_H
-#define NETSURFY_FB_FETCH_H
+#ifndef TINYSURF_FB_FETCH_H
+#define TINYSURF_FB_FETCH_H
 
 extern struct gui_fetch_table *framebuffer_fetch_table;
 

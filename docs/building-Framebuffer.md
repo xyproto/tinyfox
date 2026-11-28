@@ -184,18 +184,18 @@
   |       resources, it searches three locations:
   |
   |           1. ~/.tinysurf/
-  |           2. $NETSURFYRES/
+  |           2. $TINYSURFRES/
   |           3. /usr/share/tinysurf/
   |
   |       In the build tree, the resources are located at
   |
   |           framebuffer/res
   |
-  |       Setting $NETSURFYRES to point at the resources in the build tree
+  |       Setting $TINYSURFRES to point at the resources in the build tree
   |       will enable you to run TinySurf from here without installation.
   |       To do this, run:
   |
-  |           export NETSURFYRES=`pwd`/framebuffer/res
+  |           export TINYSURFRES=`pwd`/framebuffer/res
 
 
   Fonts
@@ -203,7 +203,7 @@
 
   The framebuffer port currently has two choices for font
   handling. The font handler may be selected at compile time by using
-  the NETSURFY_FB_FONTLIB configuration key. Currently supported values
+  the TINYSURF_FB_FONTLIB configuration key. Currently supported values
   are internal and freetype
 
   Internal
@@ -232,16 +232,16 @@
   be set to the absolute path of the relevant font file including its
   .ttf extension. The variables are:
 
-  NETSURFY_FB_FONT_SANS_SERIF
-  NETSURFY_FB_FONT_SANS_SERIF_BOLD
-  NETSURFY_FB_FONT_SANS_SERIF_ITALIC
-  NETSURFY_FB_FONT_SANS_SERIF_ITALIC_BOLD
-  NETSURFY_FB_FONT_SERIF
-  NETSURFY_FB_FONT_SERIF_BOLD
-  NETSURFY_FB_FONT_MONOSPACE
-  NETSURFY_FB_FONT_MONOSPACE_BOLD
-  NETSURFY_FB_FONT_CURSIVE
-  NETSURFY_FB_FONT_FANTASY
+  TINYSURF_FB_FONT_SANS_SERIF
+  TINYSURF_FB_FONT_SANS_SERIF_BOLD
+  TINYSURF_FB_FONT_SANS_SERIF_ITALIC
+  TINYSURF_FB_FONT_SANS_SERIF_ITALIC_BOLD
+  TINYSURF_FB_FONT_SERIF
+  TINYSURF_FB_FONT_SERIF_BOLD
+  TINYSURF_FB_FONT_MONOSPACE
+  TINYSURF_FB_FONT_MONOSPACE_BOLD
+  TINYSURF_FB_FONT_CURSIVE
+  TINYSURF_FB_FONT_FANTASY
   
   The font selection may be changed by placing truetype font files
   in the resources path. The resource files will be the generic names

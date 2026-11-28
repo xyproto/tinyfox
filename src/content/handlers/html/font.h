@@ -24,8 +24,8 @@
  * UTF-8 strings with lengths given.
  */
 
-#ifndef NETSURFY_HTML_FONT_H
-#define NETSURFY_HTML_FONT_H
+#ifndef TINYSURF_HTML_FONT_H
+#define TINYSURF_HTML_FONT_H
 
 struct plot_font_style;
 

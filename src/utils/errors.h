@@ -20,8 +20,8 @@
  * Error codes
  */
 
-#ifndef NETSURFY_UTILS_ERRORS_H_
-#define NETSURFY_UTILS_ERRORS_H_
+#ifndef TINYSURF_UTILS_ERRORS_H_
+#define TINYSURF_UTILS_ERRORS_H_
 
 /**
  * Enumeration of error codes

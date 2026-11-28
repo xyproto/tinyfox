@@ -24,8 +24,8 @@
  * ASCII text (as used by most web specs), regardless of system locale.
  */
 
-#ifndef _NETSURFY_UTILS_ASCII_H_
-#define _NETSURFY_UTILS_ASCII_H_
+#ifndef _TINYSURF_UTILS_ASCII_H_
+#define _TINYSURF_UTILS_ASCII_H_
 
 #include <errno.h>
 #include <stdlib.h>

@@ -20,8 +20,8 @@
  * Content for image/ico (interface).
  */
 
-#ifndef _NETSURFY_IMAGE_ICO_H_
-#define _NETSURFY_IMAGE_ICO_H_
+#ifndef _TINYSURF_IMAGE_ICO_H_
+#define _TINYSURF_IMAGE_ICO_H_
 
 nserror nsico_init(void);
 

@@ -5,8 +5,8 @@
  *         http://www.opensource.org/licenses/mit-license
  */
 
-#ifndef NETSURFY_HEADLESS_DUCK_H
-#define NETSURFY_HEADLESS_DUCK_H
+#ifndef TINYSURF_HEADLESS_DUCK_H
+#define TINYSURF_HEADLESS_DUCK_H
 
 struct gui_window;
 

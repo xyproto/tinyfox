@@ -20,8 +20,8 @@
  * Initialisation/finalisation of image handlers.
  */
 
-#ifndef NETSURFY_IMAGE_IMAGE_H_
-#define NETSURFY_IMAGE_IMAGE_H_
+#ifndef TINYSURF_IMAGE_IMAGE_H_
+#define TINYSURF_IMAGE_IMAGE_H_
 
 #include "utils/errors.h"
 

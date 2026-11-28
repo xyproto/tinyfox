@@ -22,8 +22,8 @@
  * TinySurf core interface registration, construction and destruction.
  */
 
-#ifndef _NETSURFY_NETSURFY_H_
-#define _NETSURFY_NETSURFY_H_
+#ifndef _TINYSURF_TINYSURF_H_
+#define _TINYSURF_TINYSURF_H_
 
 #include "utils/errors.h"
 #include "desktop/gui_table.h"

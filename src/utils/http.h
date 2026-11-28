@@ -20,8 +20,8 @@
  * HTTP header parsing functions
  */
 
-#ifndef NETSURFY_UTILS_HTTP_H_
-#define NETSURFY_UTILS_HTTP_H_
+#ifndef TINYSURF_UTILS_HTTP_H_
+#define TINYSURF_UTILS_HTTP_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 

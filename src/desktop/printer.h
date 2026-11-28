@@ -24,8 +24,8 @@
  * pages and cleaning up.
  */
 
-#ifndef NETSURFY_DESKTOP_PRINTER_H
-#define NETSURFY_DESKTOP_PRINTER_H
+#ifndef TINYSURF_DESKTOP_PRINTER_H
+#define TINYSURF_DESKTOP_PRINTER_H
 
 struct plotter_table;
 struct print_settings;

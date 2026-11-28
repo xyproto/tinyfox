@@ -20,8 +20,8 @@
  * GDK support functions for missing interfaces
  */
 
-#ifndef NETSURFY_GTK_GDK_H_
-#define NETSURFY_GTK_GDK_H_
+#ifndef TINYSURF_GTK_GDK_H_
+#define TINYSURF_GTK_GDK_H_
 
 #include <gtk/gtk.h>
 
@@ -33,4 +33,4 @@
 GdkPixbuf *
 nsgdk_pixbuf_get_from_surface(cairo_surface_t *surface, int width, int height);
 
-#endif /* NETSURFY_GTK_GDK_H */
+#endif /* TINYSURF_GTK_GDK_H */

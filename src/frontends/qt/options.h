@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_QT_OPTIONS_H_
-#define NETSURFY_QT_OPTIONS_H_
+#ifndef TINYSURF_QT_OPTIONS_H_
+#define TINYSURF_QT_OPTIONS_H_
 
 /* currently nothing here */
 

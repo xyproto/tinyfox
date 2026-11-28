@@ -21,8 +21,8 @@
  * \brief Core download context (interface)
  */
 
-#ifndef NETSURFY_DESKTOP_DOWNLOAD_H_
-#define NETSURFY_DESKTOP_DOWNLOAD_H_
+#ifndef TINYSURF_DESKTOP_DOWNLOAD_H_
+#define TINYSURF_DESKTOP_DOWNLOAD_H_
 
 #include "utils/errors.h"
 

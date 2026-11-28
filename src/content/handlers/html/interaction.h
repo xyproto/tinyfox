@@ -21,8 +21,8 @@
  * HTML content user interaction handling
  */
 
-#ifndef NETSURFY_HTML_INTERACTION_H
-#define NETSURFY_HTML_INTERACTION_H
+#ifndef TINYSURF_HTML_INTERACTION_H
+#define TINYSURF_HTML_INTERACTION_H
 
 #include "desktop/search.h" /* search flags enum */
 

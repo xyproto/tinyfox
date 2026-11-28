@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_QT_LAYOUT_H
-#define NETSURFY_QT_LAYOUT_H 1
+#ifndef TINYSURF_QT_LAYOUT_H
+#define TINYSURF_QT_LAYOUT_H 1
 
 /**
  * qt layout operations table

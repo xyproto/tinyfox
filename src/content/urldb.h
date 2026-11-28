@@ -21,8 +21,8 @@
  * Unified URL information database internal interface.
  */
 
-#ifndef NETSURFY_CONTENT_URLDB_H
-#define NETSURFY_CONTENT_URLDB_H
+#ifndef TINYSURF_CONTENT_URLDB_H
+#define TINYSURF_CONTENT_URLDB_H
 
 #include <libwapcaplet/libwapcaplet.h>
 

@@ -24,8 +24,8 @@
  * Core mouse and pointer states.
  */
 
-#ifndef _NETSURFY_MOUSE_H_
-#define _NETSURFY_MOUSE_H_
+#ifndef _TINYSURF_MOUSE_H_
+#define _TINYSURF_MOUSE_H_
 
 /**
  * Mouse state:

@@ -36,8 +36,8 @@
  *
  */
 
-#ifndef NETSURFY_HTML_BOX_NORMALISE_H
-#define NETSURFY_HTML_BOX_NORMALISE_H
+#ifndef TINYSURF_HTML_BOX_NORMALISE_H
+#define TINYSURF_HTML_BOX_NORMALISE_H
 
 /**
  * Ensure the box tree is correctly nested by adding and removing nodes.

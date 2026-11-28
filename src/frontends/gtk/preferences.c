@@ -857,7 +857,7 @@ G_MODULE_EXPORT void
 nsgtk_preferences_setDefaultPage_clicked(GtkButton *button, gpointer user_data)
 {
 	struct ppref *priv = &ppref;
-	const gchar *url = NETSURFY_HOMEPAGE;
+	const gchar *url = TINYSURF_HOMEPAGE;
 
 	if (priv->entryHomePageURL != NULL) {
 		gtk_editable_set_text(GTK_EDITABLE(priv->entryHomePageURL),

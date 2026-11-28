@@ -22,8 +22,8 @@
  * Helpers to simplify core use of corewindow.
  */
 
-#ifndef NETSURFY_DESKTOP_CW_HELPER_H_
-#define NETSURFY_DESKTOP_CW_HELPER_H_
+#ifndef TINYSURF_DESKTOP_CW_HELPER_H_
+#define TINYSURF_DESKTOP_CW_HELPER_H_
 
 struct rect;
 struct core_window;

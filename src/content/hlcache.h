@@ -21,8 +21,8 @@
  * High-level resource cache interface
  */
 
-#ifndef NETSURFY_CONTENT_HLCACHE_H_
-#define NETSURFY_CONTENT_HLCACHE_H_
+#ifndef TINYSURF_CONTENT_HLCACHE_H_
+#define TINYSURF_CONTENT_HLCACHE_H_
 
 #include "utils/errors.h"
 #include "utils/nsurl.h"

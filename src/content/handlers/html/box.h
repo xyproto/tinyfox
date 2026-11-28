@@ -24,8 +24,8 @@
  *
  */
 
-#ifndef NETSURFY_HTML_BOX_H
-#define NETSURFY_HTML_BOX_H
+#ifndef TINYSURF_HTML_BOX_H
+#define TINYSURF_HTML_BOX_H
 
 #include <limits.h>
 #include <stdbool.h>

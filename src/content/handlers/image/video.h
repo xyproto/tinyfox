@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_IMAGE_VIDEO_H_
-#define NETSURFY_IMAGE_VIDEO_H_
+#ifndef TINYSURF_IMAGE_VIDEO_H_
+#define TINYSURF_IMAGE_VIDEO_H_
 
 #include "utils/errors.h"
 

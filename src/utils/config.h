@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_UTILS_CONFIG_H_
-#define NETSURFY_UTILS_CONFIG_H_
+#ifndef TINYSURF_UTILS_CONFIG_H_
+#define TINYSURF_UTILS_CONFIG_H_
 
 #include <stddef.h>
 

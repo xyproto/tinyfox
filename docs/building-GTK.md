@@ -188,13 +188,13 @@ library on which GTK is based provides this functionality to
 TinySurf.
 
 Up until GLib version 2.32 only the GDK pixbuf could be integrated
-in this way and is controlled with the NETSURFY_USE_INLINE_PIXBUF
+in this way and is controlled with the TINYSURF_USE_INLINE_PIXBUF
 variable (set in makefile.config).
 
 Glib version 2.32 and later integrated support for any file to be a
 resource while depreciating the old inline pixbuf interface. TinySurf
 gtk executables can integrate many resources using this interface,
-configuration is controlled with the NETSURFY_USE_GRESOURCE variable.
+configuration is controlled with the TINYSURF_USE_GRESOURCE variable.
 
 Loading from file is the fallback if a resource has not been
 compiled in, because of this if both of these features are

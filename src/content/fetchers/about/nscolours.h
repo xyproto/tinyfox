@@ -21,8 +21,8 @@
  * about scheme nscolours handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_NSCOLOURS_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_NSCOLOURS_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_NSCOLOURS_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_NSCOLOURS_H
 
 /**
  * Handler to generate the nscolours stylesheet

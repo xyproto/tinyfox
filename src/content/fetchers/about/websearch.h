@@ -21,8 +21,8 @@
  * about scheme web search handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_WEBSEARCH_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_WEBSEARCH_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_WEBSEARCH_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_WEBSEARCH_H
 
 /**
  * Handler for about scheme websearch.

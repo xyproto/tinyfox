@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_TABS_H_
-#define NETSURFY_GTK_TABS_H_
+#ifndef TINYSURF_GTK_TABS_H_
+#define TINYSURF_GTK_TABS_H_
 
 struct gui_window;
 

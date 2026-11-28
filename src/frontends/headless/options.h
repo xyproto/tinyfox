@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_HEADLESS_OPTIONS_H_
-#define NETSURFY_HEADLESS_OPTIONS_H_
+#ifndef TINYSURF_HEADLESS_OPTIONS_H_
+#define TINYSURF_HEADLESS_OPTIONS_H_
 
 /* currently nothing here */
 

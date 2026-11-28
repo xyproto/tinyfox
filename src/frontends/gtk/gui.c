@@ -278,7 +278,7 @@ static char **nsgtk_init_resource_path(const char *config_home)
 	if (config_home != NULL) {
 		resource_path_len = snprintf(NULL,
 					     0,
-					     "%s:${NETSURFYRES}:%s",
+					     "%s:${TINYSURFRES}:%s",
 					     config_home,
 					     GTK_RESPATH);
 		resource_path = malloc(resource_path_len + 1);
@@ -287,19 +287,19 @@ static char **nsgtk_init_resource_path(const char *config_home)
 		}
 		snprintf(resource_path,
 			 resource_path_len + 1,
-			 "%s:${NETSURFYRES}:%s",
+			 "%s:${TINYSURFRES}:%s",
 			 config_home,
 			 GTK_RESPATH);
 	} else {
 		resource_path_len = snprintf(
-			NULL, 0, "${NETSURFYRES}:%s", GTK_RESPATH);
+			NULL, 0, "${TINYSURFRES}:%s", GTK_RESPATH);
 		resource_path = malloc(resource_path_len + 1);
 		if (resource_path == NULL) {
 			return NULL;
 		}
 		snprintf(resource_path,
 			 resource_path_len + 1,
-			 "${NETSURFYRES}:%s",
+			 "${TINYSURFRES}:%s",
 			 GTK_RESPATH);
 	}
 
@@ -1224,7 +1224,7 @@ static nserror nsgtk_setup(int argc, char **argv, char **respath)
 	} else if (nsoption_charp(homepage_url) != NULL) {
 		addr = strdup(nsoption_charp(homepage_url));
 	} else {
-		addr = strdup(NETSURFY_HOMEPAGE);
+		addr = strdup(TINYSURF_HOMEPAGE);
 	}
 
 	/* create an initial browser window */

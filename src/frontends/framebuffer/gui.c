@@ -495,7 +495,7 @@ static bool process_cmdline(int argc, char **argv)
 	    (nsoption_charp(homepage_url)[0] != '\0')) {
 		feurl = nsoption_charp(homepage_url);
 	} else {
-		feurl = NETSURFY_HOMEPAGE;
+		feurl = TINYSURF_HOMEPAGE;
 	}
 
 	while ((opt = getopt_long(
@@ -2215,8 +2215,8 @@ int main(int argc, char **argv)
 		die("TinySurf operation table failed registration");
 	}
 
-	respaths = fb_init_resource_path(NETSURFY_FB_RESPATH
-					 ":" NETSURFY_FB_FONTPATH);
+	respaths = fb_init_resource_path(TINYSURF_FB_RESPATH
+					 ":" TINYSURF_FB_FONTPATH);
 
 	/* initialise logging. Not fatal if it fails but not much we
 	 * can do about it either.

@@ -21,8 +21,8 @@
  * Interface to GTK layout handling using pango.
  */
 
-#ifndef _NETSURFY_GTK_LAYOUT_PANGO_H_
-#define _NETSURFY_GTK_LAYOUT_PANGO_H_
+#ifndef _TINYSURF_GTK_LAYOUT_PANGO_H_
+#define _TINYSURF_GTK_LAYOUT_PANGO_H_
 
 #include <stdbool.h>
 

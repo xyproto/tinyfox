@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_TOOLBAR_ITEMS_H
-#define NETSURFY_GTK_TOOLBAR_ITEMS_H
+#ifndef TINYSURF_GTK_TOOLBAR_ITEMS_H
+#define TINYSURF_GTK_TOOLBAR_ITEMS_H
 
 typedef enum {
 	BACK_BUTTON = 0,

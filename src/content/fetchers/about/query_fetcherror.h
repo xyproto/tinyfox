@@ -21,8 +21,8 @@
  * about scheme query fetch error handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_FETCHERROR_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_FETCHERROR_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_FETCHERROR_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_FETCHERROR_H
 
 /**
  * Handler to generate about scheme fetch error query page

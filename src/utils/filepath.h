@@ -21,8 +21,8 @@
  * @brief Utility routines to obtain paths to file resources.
  */
 
-#ifndef _NETSURFY_UTILS_FILEPATH_H_
-#define _NETSURFY_UTILS_FILEPATH_H_
+#ifndef _TINYSURF_UTILS_FILEPATH_H_
+#define _TINYSURF_UTILS_FILEPATH_H_
 
 #include <stdarg.h>
 
@@ -136,4 +136,4 @@ char **filepath_path_to_strvec(const char *path);
 void filepath_free_strvec(char **pathv);
 
 
-#endif /* _NETSURFY_UTILS_FILEPATH_H_ */
+#endif /* _TINYSURF_UTILS_FILEPATH_H_ */

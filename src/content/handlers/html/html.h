@@ -23,8 +23,8 @@
  * These functions should in general be called via the content interface.
  */
 
-#ifndef NETSURFY_HTML_HTML_H
-#define NETSURFY_HTML_HTML_H
+#ifndef TINYSURF_HTML_HTML_H
+#define TINYSURF_HTML_HTML_H
 
 #include <stdbool.h>
 

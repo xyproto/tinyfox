@@ -22,8 +22,8 @@
  * SSL related types and values
  */
 
-#ifndef NETSURFY_SSL_CERTS_H_
-#define NETSURFY_SSL_CERTS_H_
+#ifndef TINYSURF_SSL_CERTS_H_
+#define TINYSURF_SSL_CERTS_H_
 
 struct nsurl;
 
@@ -148,4 +148,4 @@ nserror cert_chain_free(struct cert_chain *chain);
  */
 size_t cert_chain_size(const struct cert_chain *chain);
 
-#endif /* NETSURFY_SSL_CERTS_H_ */
+#endif /* TINYSURF_SSL_CERTS_H_ */

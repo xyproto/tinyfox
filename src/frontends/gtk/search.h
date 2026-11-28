@@ -21,8 +21,8 @@
  * free text page search for gtk interface
  */
 
-#ifndef NETSURFY_GTK_SEARCH_H_
-#define NETSURFY_GTK_SEARCH_H_
+#ifndef TINYSURF_GTK_SEARCH_H_
+#define TINYSURF_GTK_SEARCH_H_
 
 extern struct gui_search_table *nsgtk_search_table;
 

@@ -20,8 +20,8 @@
  * Low-level resource cache (interface)
  */
 
-#ifndef NETSURFY_CONTENT_LLCACHE_H_
-#define NETSURFY_CONTENT_LLCACHE_H_
+#ifndef TINYSURF_CONTENT_LLCACHE_H_
+#define TINYSURF_CONTENT_LLCACHE_H_
 
 #include <stdbool.h>
 #include <stddef.h>

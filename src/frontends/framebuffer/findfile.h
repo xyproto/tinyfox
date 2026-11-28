@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_FINDFILE_H
-#define NETSURFY_FB_FINDFILE_H
+#ifndef TINYSURF_FB_FINDFILE_H
+#define TINYSURF_FB_FINDFILE_H
 
 extern char **respaths;
 
@@ -29,4 +29,4 @@ extern char **respaths;
  */
 char **fb_init_resource_path(const char *resource_path);
 
-#endif /* NETSURFY_FB_FINDFILE_H */
+#endif /* TINYSURF_FB_FINDFILE_H */

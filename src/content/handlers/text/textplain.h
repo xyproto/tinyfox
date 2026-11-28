@@ -23,8 +23,8 @@
  * Interface to content handler for plain text.
  */
 
-#ifndef NETSURFY_HTML_TEXTPLAIN_H
-#define NETSURFY_HTML_TEXTPLAIN_H
+#ifndef TINYSURF_HTML_TEXTPLAIN_H
+#define TINYSURF_HTML_TEXTPLAIN_H
 
 /**
  * Initialise the text content handler

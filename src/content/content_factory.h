@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_CONTENT_CONTENT_FACTORY_H_
-#define NETSURFY_CONTENT_CONTENT_FACTORY_H_
+#ifndef TINYSURF_CONTENT_CONTENT_FACTORY_H_
+#define TINYSURF_CONTENT_CONTENT_FACTORY_H_
 
 #include <stdbool.h>
 

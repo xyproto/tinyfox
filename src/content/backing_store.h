@@ -21,8 +21,8 @@
  * Low-level source data cache backing store interface.
  */
 
-#ifndef NETSURFY_CONTENT_LLCACHE_PRIVATE_H_
-#define NETSURFY_CONTENT_LLCACHE_PRIVATE_H_
+#ifndef TINYSURF_CONTENT_LLCACHE_PRIVATE_H_
+#define TINYSURF_CONTENT_LLCACHE_PRIVATE_H_
 
 #include "content/llcache.h"
 

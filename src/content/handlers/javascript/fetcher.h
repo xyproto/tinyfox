@@ -20,8 +20,8 @@
  * javascript scheme handler
  */
 
-#ifndef NETSURFY_JAVASCRIPT_FETCHER_H
-#define NETSURFY_JAVASCRIPT_FETCHER_H
+#ifndef TINYSURF_JAVASCRIPT_FETCHER_H
+#define TINYSURF_JAVASCRIPT_FETCHER_H
 
 nserror fetch_javascript_register(void);
 

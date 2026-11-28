@@ -24,8 +24,8 @@
  * \note must not be used by frontends directly.
  */
 
-#ifndef _NETSURFY_DESKTOP_GUI_INTERNAL_H_
-#define _NETSURFY_DESKTOP_GUI_INTERNAL_H_
+#ifndef _TINYSURF_DESKTOP_GUI_INTERNAL_H_
+#define _TINYSURF_DESKTOP_GUI_INTERNAL_H_
 
 #include "desktop/gui_table.h"
 

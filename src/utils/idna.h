@@ -21,8 +21,8 @@
  * interface to international domain name handling.
  */
 
-#ifndef NETSURFY_UTILS_IDNA_H_
-#define NETSURFY_UTILS_IDNA_H_
+#ifndef TINYSURF_UTILS_IDNA_H_
+#define TINYSURF_UTILS_IDNA_H_
 
 /**
  * Unicode canonical combining class for virama

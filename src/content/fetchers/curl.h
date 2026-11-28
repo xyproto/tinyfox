@@ -20,8 +20,8 @@
  * Fetching of data from a URL (Registration).
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_FETCH_CURL_H
-#define NETSURFY_CONTENT_FETCHERS_FETCH_CURL_H
+#ifndef TINYSURF_CONTENT_FETCHERS_FETCH_CURL_H
+#define TINYSURF_CONTENT_FETCHERS_FETCH_CURL_H
 
 /**
  * Register curl scheme handler.

@@ -838,7 +838,7 @@ NetworkSettings::NetworkSettings(QWidget *parent)
 
 
 /**
- * Netsurfy browser settings window.
+ * TinySurf browser settings window.
  *
  * Provides a native user interface to alter browser settings.
  *

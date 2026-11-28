@@ -28,8 +28,8 @@
  *  utils config header include.
  */
 
-#ifndef _NETSURFY_UTILS_INET_H_
-#define _NETSURFY_UTILS_INET_H_
+#ifndef _TINYSURF_UTILS_INET_H_
+#define _TINYSURF_UTILS_INET_H_
 
 #include "utils/config.h"
 

@@ -21,8 +21,8 @@
  * Frame and frameset creation and manipulation (interface).
  */
 
-#ifndef NETSURFY_DESKTOP_FRAMES_H_
-#define NETSURFY_DESKTOP_FRAMES_H_
+#ifndef TINYSURF_DESKTOP_FRAMES_H_
+#define TINYSURF_DESKTOP_FRAMES_H_
 
 struct scrollbar_msg_data;
 struct content_html_iframe;

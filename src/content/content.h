@@ -24,8 +24,8 @@
  * The content functions manipulate struct contents, which correspond to URLs.
  */
 
-#ifndef NETSURFY_CONTENT_CONTENT_H_
-#define NETSURFY_CONTENT_CONTENT_H_
+#ifndef TINYSURF_CONTENT_CONTENT_H_
+#define TINYSURF_CONTENT_CONTENT_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 

@@ -20,8 +20,8 @@
  * TinySurf URL handling (interface).
  */
 
-#ifndef _NETSURFY_UTILS_NSURL_H_
-#define _NETSURFY_UTILS_NSURL_H_
+#ifndef _TINYSURF_UTILS_NSURL_H_
+#define _TINYSURF_UTILS_NSURL_H_
 
 #include <libwapcaplet/libwapcaplet.h>
 #include "utils/errors.h"

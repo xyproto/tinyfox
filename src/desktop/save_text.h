@@ -21,8 +21,8 @@
  * Text export of HTML (interface).
  */
 
-#ifndef _NETSURFY_DESKTOP_SAVE_TEXT_H_
-#define _NETSURFY_DESKTOP_SAVE_TEXT_H_
+#ifndef _TINYSURF_DESKTOP_SAVE_TEXT_H_
+#define _TINYSURF_DESKTOP_SAVE_TEXT_H_
 
 struct box;
 struct hlcache_handle;

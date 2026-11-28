@@ -21,8 +21,8 @@
  * HTML content object interface
  */
 
-#ifndef NETSURFY_HTML_OBJECT_H
-#define NETSURFY_HTML_OBJECT_H
+#ifndef TINYSURF_HTML_OBJECT_H
+#define TINYSURF_HTML_OBJECT_H
 
 struct html_content;
 struct browser_window;

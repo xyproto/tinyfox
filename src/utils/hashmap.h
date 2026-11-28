@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_HASHMAP_H
-#define NETSURFY_HASHMAP_H
+#ifndef TINYSURF_HASHMAP_H
+#define TINYSURF_HASHMAP_H
 
 #include <stdint.h>
 #include <stdbool.h>

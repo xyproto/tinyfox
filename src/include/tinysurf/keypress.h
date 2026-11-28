@@ -22,8 +22,8 @@
  * Interface to key press operations.
  */
 
-#ifndef _NETSURFY_KEYPRESS_H_
-#define _NETSURFY_KEYPRESS_H_
+#ifndef _TINYSURF_KEYPRESS_H_
+#define _TINYSURF_KEYPRESS_H_
 
 struct browser_window;
 

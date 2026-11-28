@@ -26,8 +26,8 @@
  *
  */
 
-#ifndef NETSURFY_GTK_RESOURCES_H
-#define NETSURFY_GTK_RESOURCES_H 1
+#ifndef TINYSURF_GTK_RESOURCES_H
+#define TINYSURF_GTK_RESOURCES_H 1
 
 /**
  * Initialise GTK resources handling.

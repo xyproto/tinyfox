@@ -21,8 +21,8 @@
  * Save HTML document with dependencies (interface).
  */
 
-#ifndef NETSURFY_DESKTOP_SAVE_COMPLETE_H_
-#define NETSURFY_DESKTOP_SAVE_COMPLETE_H_
+#ifndef TINYSURF_DESKTOP_SAVE_COMPLETE_H_
+#define TINYSURF_DESKTOP_SAVE_COMPLETE_H_
 
 #include <stdbool.h>
 

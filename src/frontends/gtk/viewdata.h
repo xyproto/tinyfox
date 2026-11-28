@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _NETSURFY_GTK_VIEWDATA_H_
-#define _NETSURFY_GTK_VIEWDATA_H_
+#ifndef _TINYSURF_GTK_VIEWDATA_H_
+#define _TINYSURF_GTK_VIEWDATA_H_
 
 /**
  * Display text to a user.

@@ -21,8 +21,8 @@
  * plotter style interfaces, generic styles and style colour helpers.
  */
 
-#ifndef NETSURFY_PLOT_STYLE_H
-#define NETSURFY_PLOT_STYLE_H
+#ifndef TINYSURF_PLOT_STYLE_H
+#define TINYSURF_PLOT_STYLE_H
 
 #include <stdint.h>
 #include <stdint.h>

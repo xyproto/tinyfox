@@ -23,8 +23,8 @@
  * These functions should in general be called via the content interface.
  */
 
-#ifndef NETSURFY_CONTENT_DIRLIST_H_
-#define NETSURFY_CONTENT_DIRLIST_H_
+#ifndef TINYSURF_CONTENT_DIRLIST_H_
+#define TINYSURF_CONTENT_DIRLIST_H_
 
 #include <stdbool.h>
 

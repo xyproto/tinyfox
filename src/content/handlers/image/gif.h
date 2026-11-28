@@ -21,8 +21,8 @@
  * Content for image/gif (interface).
  */
 
-#ifndef _NETSURFY_IMAGE_GIF_H_
-#define _NETSURFY_IMAGE_GIF_H_
+#ifndef _TINYSURF_IMAGE_GIF_H_
+#define _TINYSURF_IMAGE_GIF_H_
 
 nserror nsgif_init(void);
 

@@ -22,8 +22,8 @@
  * Box tree manipulation interface.
  */
 
-#ifndef NETSURFY_HTML_BOX_MANIPULATE_H
-#define NETSURFY_HTML_BOX_MANIPULATE_H
+#ifndef TINYSURF_HTML_BOX_MANIPULATE_H
+#define TINYSURF_HTML_BOX_MANIPULATE_H
 
 
 /**

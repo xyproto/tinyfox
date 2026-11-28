@@ -24,8 +24,8 @@
  * through tinysurf.h or gui_internal.h
  */
 
-#ifndef _NETSURFY_DESKTOP_GUI_TABLE_H_
-#define _NETSURFY_DESKTOP_GUI_TABLE_H_
+#ifndef _TINYSURF_DESKTOP_GUI_TABLE_H_
+#define _TINYSURF_DESKTOP_GUI_TABLE_H_
 
 struct gui_misc_table;
 struct gui_window_table;

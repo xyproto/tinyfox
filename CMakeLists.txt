@@ -41,22 +41,22 @@ endforeach()
 
 include(GNUInstallDirs)
 
-option(NETSURFY_USE_QUICKJS "JavaScript support (QuickJS-ng)" ON)
-option(NETSURFY_FETCH_QUICKJS "Download and build QuickJS-ng if it is not installed" ON)
-set(NETSURFY_QUICKJS_VERSION "0.18.0" CACHE STRING "QuickJS-ng version to build when not installed")
-set(NETSURFY_QUICKJS_SHA256 "28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd" CACHE STRING "SHA256 of the QuickJS-ng source archive")
-option(NETSURFY_USE_WEBP "WebP image support" ON)
-option(NETSURFY_USE_JPEGXL "JPEG XL image support" OFF)
-option(NETSURFY_USE_HARU_PDF "PDF export (libharu)" OFF)
-option(NETSURFY_FS_BACKING_STORE "Disc cache backing store" ON)
-option(NETSURFY_USE_SANITIZERS "Build with ASan and UBSan" OFF)
-option(NETSURFY_RECOVER_SANITIZERS "Continue after sanitizer errors" ON)
-option(NETSURFY_BUILD_HEADLESS "Also build the headless frontend for automated testing" ON)
+option(TINYSURF_USE_QUICKJS "JavaScript support (QuickJS-ng)" ON)
+option(TINYSURF_FETCH_QUICKJS "Download and build QuickJS-ng if it is not installed" ON)
+set(TINYSURF_QUICKJS_VERSION "0.18.0" CACHE STRING "QuickJS-ng version to build when not installed")
+set(TINYSURF_QUICKJS_SHA256 "28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd" CACHE STRING "SHA256 of the QuickJS-ng source archive")
+option(TINYSURF_USE_WEBP "WebP image support" ON)
+option(TINYSURF_USE_JPEGXL "JPEG XL image support" OFF)
+option(TINYSURF_USE_HARU_PDF "PDF export (libharu)" OFF)
+option(TINYSURF_FS_BACKING_STORE "Disc cache backing store" ON)
+option(TINYSURF_USE_SANITIZERS "Build with ASan and UBSan" OFF)
+option(TINYSURF_RECOVER_SANITIZERS "Continue after sanitizer errors" ON)
+option(TINYSURF_BUILD_HEADLESS "Also build the headless frontend for automated testing" ON)
 option(BUILD_TESTING "Build the unit tests (requires check)" ON)
 
-set(NETSURFY_LOG_LEVEL "VERBOSE" CACHE STRING "Compiled-in log level")
-set(NETSURFY_BUILTIN_LOG_FILTER "(level:WARNING || cat:jserrors)" CACHE STRING "Default log filter")
-set(NETSURFY_BUILTIN_VERBOSE_FILTER "(level:VERBOSE || cat:jserrors)" CACHE STRING "Verbose log filter")
+set(TINYSURF_LOG_LEVEL "VERBOSE" CACHE STRING "Compiled-in log level")
+set(TINYSURF_BUILTIN_LOG_FILTER "(level:WARNING || cat:jserrors)" CACHE STRING "Default log filter")
+set(TINYSURF_BUILTIN_VERBOSE_FILTER "(level:VERBOSE || cat:jserrors)" CACHE STRING "Verbose log filter")
 if(WIN32)
   set(tinysurf_ua_format "Mozilla/5.0 (%s) TinySurf/%d.%d")
   set(tinysurf_res_path "${CMAKE_BINARY_DIR}/src/gen/resources/:${CMAKE_INSTALL_FULL_DATADIR}/tinysurf/")
@@ -64,11 +64,11 @@ else()
   set(tinysurf_ua_format "Mozilla/5.0 (Arch Linux; %s) TinySurf/%d.%d")
   set(tinysurf_res_path "${CMAKE_INSTALL_FULL_DATADIR}/tinysurf/:${CMAKE_BINARY_DIR}/src/gen/resources/:./src/frontends/gtk/res/")
 endif()
-set(NETSURFY_UA_FORMAT_STRING "${tinysurf_ua_format}" CACHE STRING "User agent format")
-set(NETSURFY_HOMEPAGE "https://html.duckduckgo.com/" CACHE STRING "Default homepage")
-set(NETSURFY_GTK_RES_PATH "${tinysurf_res_path}" CACHE STRING "Resource search path")
-set(NETSURFY_HOST_C_COMPILER "" CACHE FILEPATH "C compiler for build-time tools when cross compiling")
-set(NETSURFY_MESSAGES_LANGUAGES de en fr it nl zh_CN)
+set(TINYSURF_UA_FORMAT_STRING "${tinysurf_ua_format}" CACHE STRING "User agent format")
+set(TINYSURF_HOMEPAGE "https://html.duckduckgo.com/" CACHE STRING "Default homepage")
+set(TINYSURF_GTK_RES_PATH "${tinysurf_res_path}" CACHE STRING "Resource search path")
+set(TINYSURF_HOST_C_COMPILER "" CACHE FILEPATH "C compiler for build-time tools when cross compiling")
+set(TINYSURF_MESSAGES_LANGUAGES de en fr it nl zh_CN)
 
 find_package(PkgConfig REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -85,13 +85,13 @@ if(WIN32)
   find_library(REGEX_LIBRARY NAMES regex REQUIRED)
 endif()
 find_program(GLIB_COMPILE_RESOURCES glib-compile-resources REQUIRED)
-if(NETSURFY_USE_QUICKJS)
+if(TINYSURF_USE_QUICKJS)
   find_package(qjs CONFIG QUIET)
   if(NOT qjs_FOUND)
-    if(NOT NETSURFY_FETCH_QUICKJS)
-      message(FATAL_ERROR "QuickJS-ng not found: install it, set CMAKE_PREFIX_PATH, or enable NETSURFY_FETCH_QUICKJS")
+    if(NOT TINYSURF_FETCH_QUICKJS)
+      message(FATAL_ERROR "QuickJS-ng not found: install it, set CMAKE_PREFIX_PATH, or enable TINYSURF_FETCH_QUICKJS")
     endif()
-    message(STATUS "QuickJS-ng not found, building bundled v${NETSURFY_QUICKJS_VERSION}")
+    message(STATUS "QuickJS-ng not found, building bundled v${TINYSURF_QUICKJS_VERSION}")
     include(FetchContent)
     set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
     set(QJS_ENABLE_INSTALL OFF)
@@ -103,8 +103,8 @@ if(NETSURFY_USE_QUICKJS)
       set(quickjs_exclude EXCLUDE_FROM_ALL)
     endif()
     FetchContent_Declare(quickjs
-      URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v${NETSURFY_QUICKJS_VERSION}.tar.gz
-      URL_HASH SHA256=${NETSURFY_QUICKJS_SHA256}
+      URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v${TINYSURF_QUICKJS_VERSION}.tar.gz
+      URL_HASH SHA256=${TINYSURF_QUICKJS_SHA256}
       DOWNLOAD_EXTRACT_TIMESTAMP TRUE
       ${quickjs_exclude})
     FetchContent_MakeAvailable(quickjs)
@@ -113,13 +113,13 @@ if(NETSURFY_USE_QUICKJS)
 endif()
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk4 gthread-2.0 gmodule-export-2.0)
 pkg_check_modules(GLIB REQUIRED IMPORTED_TARGET gio-2.0)
-if(NETSURFY_USE_WEBP)
+if(TINYSURF_USE_WEBP)
   pkg_check_modules(WEBP REQUIRED IMPORTED_TARGET libwebp)
 endif()
-if(NETSURFY_USE_JPEGXL)
+if(TINYSURF_USE_JPEGXL)
   pkg_check_modules(JPEGXL REQUIRED IMPORTED_TARGET libjxl)
 endif()
-if(NETSURFY_USE_HARU_PDF)
+if(TINYSURF_USE_HARU_PDF)
   find_library(HPDF_LIBRARY hpdf REQUIRED)
 endif()
 
@@ -127,36 +127,36 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_definitions(STMTEXPR=1)
 endif()
 
-if(NETSURFY_USE_SANITIZERS)
+if(TINYSURF_USE_SANITIZERS)
   set(sanitizer_flags -fsanitize=address -fsanitize=undefined)
-  if(NOT NETSURFY_RECOVER_SANITIZERS)
+  if(NOT TINYSURF_RECOVER_SANITIZERS)
     list(APPEND sanitizer_flags -fno-sanitize-recover)
   endif()
   add_compile_options(${sanitizer_flags})
   add_link_options(${sanitizer_flags})
 endif()
 
-set(NETSURFY_WARNING_FLAGS
+set(TINYSURF_WARNING_FLAGS
   -W -Wall -Wundef -Wpointer-arith -Wcast-align -Wwrite-strings
   -Wmissing-declarations -Wuninitialized -Wno-unused-parameter
   -Wredundant-decls -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs)
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
-  list(APPEND NETSURFY_WARNING_FLAGS -Wimplicit-fallthrough=5)
+  list(APPEND TINYSURF_WARNING_FLAGS -Wimplicit-fallthrough=5)
 endif()
 
 set(tinysurf_config_header)
-foreach(setting NETSURFY_UA_FORMAT_STRING NETSURFY_HOMEPAGE
-    NETSURFY_BUILTIN_LOG_FILTER NETSURFY_BUILTIN_VERBOSE_FILTER)
+foreach(setting TINYSURF_UA_FORMAT_STRING TINYSURF_HOMEPAGE
+    TINYSURF_BUILTIN_LOG_FILTER TINYSURF_BUILTIN_VERBOSE_FILTER)
   string(REPLACE "\\" "\\\\" value "${${setting}}")
   string(REPLACE "\"" "\\\"" value "${value}")
   string(APPEND tinysurf_config_header "#define ${setting} \"${value}\"\n")
 endforeach()
-set(NETSURFY_CONFIG_HEADER ${CMAKE_BINARY_DIR}/tinysurf_config.h)
-file(WRITE ${NETSURFY_CONFIG_HEADER}.tmp "${tinysurf_config_header}")
-file(COPY_FILE ${NETSURFY_CONFIG_HEADER}.tmp ${NETSURFY_CONFIG_HEADER} ONLY_IF_DIFFERENT)
-file(REMOVE ${NETSURFY_CONFIG_HEADER}.tmp)
+set(TINYSURF_CONFIG_HEADER ${CMAKE_BINARY_DIR}/tinysurf_config.h)
+file(WRITE ${TINYSURF_CONFIG_HEADER}.tmp "${tinysurf_config_header}")
+file(COPY_FILE ${TINYSURF_CONFIG_HEADER}.tmp ${TINYSURF_CONFIG_HEADER} ONLY_IF_DIFFERENT)
+file(REMOVE ${TINYSURF_CONFIG_HEADER}.tmp)
 
-set(NETSURFY_CORE_DEFINES
+set(TINYSURF_CORE_DEFINES
   WITH_JPEG
   LIBICONV_PLUG
   WITH_CURL
@@ -169,12 +169,12 @@ set(NETSURFY_CORE_DEFINES
   WITH_NSSPRITE
   WITH_NSPSL
   WITH_NSLOG
-  $<$<BOOL:${NETSURFY_USE_WEBP}>:WITH_WEBP>
-  $<$<BOOL:${NETSURFY_USE_JPEGXL}>:WITH_JPEGXL>
-  $<$<BOOL:${NETSURFY_USE_HARU_PDF}>:WITH_PDF_EXPORT>
-  NETSURFY_LOG_LEVEL=${NETSURFY_LOG_LEVEL})
+  $<$<BOOL:${TINYSURF_USE_WEBP}>:WITH_WEBP>
+  $<$<BOOL:${TINYSURF_USE_JPEGXL}>:WITH_JPEGXL>
+  $<$<BOOL:${TINYSURF_USE_HARU_PDF}>:WITH_PDF_EXPORT>
+  TINYSURF_LOG_LEVEL=${TINYSURF_LOG_LEVEL})
 
-set(NETSURFY_CORE_LIBRARIES
+set(TINYSURF_CORE_LIBRARIES
   libcss
   libdom
   libhubbub
@@ -194,9 +194,9 @@ set(NETSURFY_CORE_LIBRARIES
   JPEG::JPEG
   PNG::PNG
   ZLIB::ZLIB
-  $<$<BOOL:${NETSURFY_USE_WEBP}>:PkgConfig::WEBP>
-  $<$<BOOL:${NETSURFY_USE_JPEGXL}>:PkgConfig::JPEGXL>
-  $<$<BOOL:${NETSURFY_USE_HARU_PDF}>:${HPDF_LIBRARY}>
+  $<$<BOOL:${TINYSURF_USE_WEBP}>:PkgConfig::WEBP>
+  $<$<BOOL:${TINYSURF_USE_JPEGXL}>:PkgConfig::JPEGXL>
+  $<$<BOOL:${TINYSURF_USE_HARU_PDF}>:${HPDF_LIBRARY}>
   $<$<PLATFORM_ID:Windows>:ws2_32>
   $<$<PLATFORM_ID:Windows>:${REGEX_LIBRARY}>
   m)
@@ -211,7 +211,7 @@ if(BUILD_TESTING)
   else()
     message(STATUS "check not found, unit tests disabled")
   endif()
-  if(NETSURFY_BUILD_HEADLESS)
+  if(TINYSURF_BUILD_HEADLESS)
     file(GLOB browser_tests CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/test/browser/*.html)
     foreach(page ${browser_tests})
       get_filename_component(name ${page} NAME_WE)

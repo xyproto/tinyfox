@@ -20,8 +20,8 @@
  * Text selection within browser windows (interface).
  */
 
-#ifndef NETSURFY_DESKTOP_SELECTION_H_
-#define NETSURFY_DESKTOP_SELECTION_H_
+#ifndef TINYSURF_DESKTOP_SELECTION_H_
+#define TINYSURF_DESKTOP_SELECTION_H_
 
 #include <stdbool.h>
 #include "tinysurf/mouse.h"

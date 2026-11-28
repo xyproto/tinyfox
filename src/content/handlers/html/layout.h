@@ -25,8 +25,8 @@
  * also adds boxes to the tree (eg. when formatting lines of text).
  */
 
-#ifndef NETSURFY_HTML_LAYOUT_H
-#define NETSURFY_HTML_LAYOUT_H
+#ifndef TINYSURF_HTML_LAYOUT_H
+#define TINYSURF_HTML_LAYOUT_H
 
 struct box;
 struct html_content;

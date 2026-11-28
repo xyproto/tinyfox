@@ -16,11 +16,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_GTK_CALLBACK_H
-#define NETSURFY_GTK_CALLBACK_H 1
+#ifndef TINYSURF_GTK_CALLBACK_H
+#define TINYSURF_GTK_CALLBACK_H 1
 
 nserror nsgtk_schedule(int t, void (*callback)(void *p), void *p);
 
 bool schedule_run(void);
 
-#endif /* NETSURFY_GTK_CALLBACK_H */
+#endif /* TINYSURF_GTK_CALLBACK_H */

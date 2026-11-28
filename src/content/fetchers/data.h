@@ -21,8 +21,8 @@
  * data scheme fetch handler interface.
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_FETCH_DATA_H
-#define NETSURFY_CONTENT_FETCHERS_FETCH_DATA_H
+#ifndef TINYSURF_CONTENT_FETCHERS_FETCH_DATA_H
+#define TINYSURF_CONTENT_FETCHERS_FETCH_DATA_H
 
 /**
  * Register data scheme handler.

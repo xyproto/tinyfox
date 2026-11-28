@@ -22,8 +22,8 @@
  * Interface to platform-specific search operations.
  */
 
-#ifndef _NETSURFY_SEARCH_H_
-#define _NETSURFY_SEARCH_H_
+#ifndef _TINYSURF_SEARCH_H_
+#define _TINYSURF_SEARCH_H_
 
 /**
  * function table for page text search.

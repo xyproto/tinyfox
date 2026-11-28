@@ -23,8 +23,8 @@
  * \todo Many of these functions and macros should have their own headers.
  */
 
-#ifndef NETSURFY_UTILS_UTILS_H
-#define NETSURFY_UTILS_UTILS_H
+#ifndef TINYSURF_UTILS_UTILS_H
+#define TINYSURF_UTILS_UTILS_H
 
 #include <stdbool.h>
 

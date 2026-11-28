@@ -21,8 +21,8 @@
  * Unified cookie database public interface.
  */
 
-#ifndef _NETSURFY_COOKIE_DB_H_
-#define _NETSURFY_COOKIE_DB_H_
+#ifndef _TINYSURF_COOKIE_DB_H_
+#define _TINYSURF_COOKIE_DB_H_
 
 #include <stdbool.h>
 #include <time.h>

@@ -21,8 +21,8 @@
  * Interface to content handling debug.
  */
 
-#ifndef _NETSURFY_CONTENT_CONTENT_DEBUG_H_
-#define _NETSURFY_CONTENT_CONTENT_DEBUG_H_
+#ifndef _TINYSURF_CONTENT_CONTENT_DEBUG_H_
+#define _TINYSURF_CONTENT_CONTENT_DEBUG_H_
 
 #include <stdio.h>
 

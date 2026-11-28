@@ -21,8 +21,8 @@
  * about scheme query auth handler interface
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_AUTH_H
-#define NETSURFY_CONTENT_FETCHERS_ABOUT_QUERY_AUTH_H
+#ifndef TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_AUTH_H
+#define TINYSURF_CONTENT_FETCHERS_ABOUT_QUERY_AUTH_H
 
 /**
  * Handler to generate about scheme query auth page.

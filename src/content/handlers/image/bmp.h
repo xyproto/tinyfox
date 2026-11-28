@@ -22,8 +22,8 @@
  * interface to image/bmp content handler initialisation.
  */
 
-#ifndef NETSURFY_IMAGE_BMP_H_
-#define NETSURFY_IMAGE_BMP_H_
+#ifndef TINYSURF_IMAGE_BMP_H_
+#define TINYSURF_IMAGE_BMP_H_
 
 nserror nsbmp_init(void);
 

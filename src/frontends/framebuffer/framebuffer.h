@@ -21,8 +21,8 @@
  * framebuffer interface.
  */
 
-#ifndef NETSURFY_FB_FRAMEBUFFER_H
-#define NETSURFY_FB_FRAMEBUFFER_H
+#ifndef TINYSURF_FB_FRAMEBUFFER_H
+#define TINYSURF_FB_FRAMEBUFFER_H
 
 extern const struct plotter_table fb_plotters;
 

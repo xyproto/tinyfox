@@ -21,8 +21,8 @@
  * Unified URL information database public interface
  */
 
-#ifndef _NETSURFY_URL_DB_H_
-#define _NETSURFY_URL_DB_H_
+#ifndef _TINYSURF_URL_DB_H_
+#define _TINYSURF_URL_DB_H_
 
 #include <stdbool.h>
 #include <time.h>

@@ -20,8 +20,8 @@
  * Content for image/x-riscos-sprite (librosprite interface).
  */
 
-#ifndef _NETSURFY_NS_SPRITE_H_
-#define _NETSURFY_NS_SPRITE_H_
+#ifndef _TINYSURF_NS_SPRITE_H_
+#define _TINYSURF_NS_SPRITE_H_
 
 nserror nssprite_init(void);
 

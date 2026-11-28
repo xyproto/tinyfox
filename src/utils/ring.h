@@ -30,8 +30,8 @@
  * of use to others and are thus included here.
  */
 
-#ifndef _NETSURFY_UTILS_RING_H_
-#define _NETSURFY_UTILS_RING_H_
+#ifndef _TINYSURF_UTILS_RING_H_
+#define _TINYSURF_UTILS_RING_H_
 
 
 /** Insert the given item into the specified ring.

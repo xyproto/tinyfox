@@ -22,8 +22,8 @@
  * Interface for fetchers factory.
  */
 
-#ifndef _NETSURFY_DESKTOP_FETCHERS_H_
-#define _NETSURFY_DESKTOP_FETCHERS_H_
+#ifndef _TINYSURF_DESKTOP_FETCHERS_H_
+#define _TINYSURF_DESKTOP_FETCHERS_H_
 
 #include "utils/inet.h" /* this is necessary for the fd_set definition */
 #include <libwapcaplet/libwapcaplet.h>

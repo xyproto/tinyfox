@@ -22,8 +22,8 @@
  * Version information interface.
  */
 
-#ifndef _NETSURFY_DESKTOP_VERSION_H_
-#define _NETSURFY_DESKTOP_VERSION_H_
+#ifndef _TINYSURF_DESKTOP_VERSION_H_
+#define _TINYSURF_DESKTOP_VERSION_H_
 
 /**
  * User friendly version string.

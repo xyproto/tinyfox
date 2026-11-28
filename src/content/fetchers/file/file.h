@@ -21,8 +21,8 @@
  * file scheme fetcher handler interface.
  */
 
-#ifndef NETSURFY_CONTENT_FETCHERS_FETCH_FILE_H
-#define NETSURFY_CONTENT_FETCHERS_FETCH_FILE_H
+#ifndef TINYSURF_CONTENT_FETCHERS_FETCH_FILE_H
+#define TINYSURF_CONTENT_FETCHERS_FETCH_FILE_H
 
 /**
  * Register file scheme handler.

@@ -21,8 +21,8 @@
  * Browseing window text search interface
  */
 
-#ifndef NETSURFY_DESKTOP_SEARCH_H_
-#define NETSURFY_DESKTOP_SEARCH_H_
+#ifndef TINYSURF_DESKTOP_SEARCH_H_
+#define TINYSURF_DESKTOP_SEARCH_H_
 
 struct browser_window;
 

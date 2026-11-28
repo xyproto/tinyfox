@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_UTILS_HTTP_CHALLENGE_INTERNAL_H_
-#define NETSURFY_UTILS_HTTP_CHALLENGE_INTERNAL_H_
+#ifndef TINYSURF_UTILS_HTTP_CHALLENGE_INTERNAL_H_
+#define TINYSURF_UTILS_HTTP_CHALLENGE_INTERNAL_H_
 
 #include "utils/errors.h"
 #include "utils/http/challenge.h"

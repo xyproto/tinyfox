@@ -22,8 +22,8 @@
  * Interface to HTML table processing and layout.
  */
 
-#ifndef NETSURFY_HTML_TABLE_H
-#define NETSURFY_HTML_TABLE_H
+#ifndef TINYSURF_HTML_TABLE_H
+#define TINYSURF_HTML_TABLE_H
 
 #include <stdbool.h>
 

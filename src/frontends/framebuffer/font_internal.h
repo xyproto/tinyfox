@@ -16,8 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NETSURFY_FB_FONT_INTERNAL_H
-#define NETSURFY_FB_FONT_INTERNAL_H
+#ifndef TINYSURF_FB_FONT_INTERNAL_H
+#define TINYSURF_FB_FONT_INTERNAL_H
 
 #include <stdbool.h>
 
@@ -44,4 +44,4 @@ int fb_get_font_size(const plot_font_style_t *fstyle);
 
 const uint8_t *fb_get_glyph(uint32_t ucs4, enum fb_font_style style, int scale);
 
-#endif /* NETSURFY_FB_FONT_INTERNAL_H */
+#endif /* TINYSURF_FB_FONT_INTERNAL_H */

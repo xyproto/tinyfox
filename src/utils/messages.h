@@ -31,8 +31,8 @@
  * file table.  Use the _ctx versions of the functions to do this.
  */
 
-#ifndef NETSURFY_UTILS_MESSAGES_H_
-#define NETSURFY_UTILS_MESSAGES_H_
+#ifndef TINYSURF_UTILS_MESSAGES_H_
+#define TINYSURF_UTILS_MESSAGES_H_
 
 #include <stdint.h>
 
