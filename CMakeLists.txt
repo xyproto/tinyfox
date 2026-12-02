@@ -43,8 +43,8 @@ include(GNUInstallDirs)
 
 option(TINYSURF_USE_QUICKJS "JavaScript support (QuickJS-ng)" ON)
 option(TINYSURF_FETCH_QUICKJS "Download and build QuickJS-ng if it is not installed" ON)
-set(TINYSURF_QUICKJS_VERSION "0.18.0" CACHE STRING "QuickJS-ng version to build when not installed")
-set(TINYSURF_QUICKJS_SHA256 "28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd" CACHE STRING "SHA256 of the QuickJS-ng source archive")
+set(TINYSURF_QUICKJS_COMMIT "a36054a06bd66be22fc1d138e8b9a33791d8ac7e" CACHE STRING "QuickJS-ng commit to build when not installed")
+set(TINYSURF_QUICKJS_COMMIT_SHA256 "8bf3c125700e8a8d650d7528aeddef9e656b7d03267526583dcb5e8a61270b28" CACHE STRING "SHA256 of the QuickJS-ng commit archive")
 option(TINYSURF_USE_WEBP "WebP image support" ON)
 option(TINYSURF_USE_JPEGXL "JPEG XL image support" OFF)
 option(TINYSURF_USE_HARU_PDF "PDF export (libharu)" OFF)
@@ -91,7 +91,7 @@ if(TINYSURF_USE_QUICKJS)
     if(NOT TINYSURF_FETCH_QUICKJS)
       message(FATAL_ERROR "QuickJS-ng not found: install it, set CMAKE_PREFIX_PATH, or enable TINYSURF_FETCH_QUICKJS")
     endif()
-    message(STATUS "QuickJS-ng not found, building bundled v${TINYSURF_QUICKJS_VERSION}")
+    message(STATUS "QuickJS-ng not found, building bundled commit ${TINYSURF_QUICKJS_COMMIT}")
     include(FetchContent)
     set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
     set(QJS_ENABLE_INSTALL OFF)
@@ -103,8 +103,8 @@ if(TINYSURF_USE_QUICKJS)
       set(quickjs_exclude EXCLUDE_FROM_ALL)
     endif()
     FetchContent_Declare(quickjs
-      URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v${TINYSURF_QUICKJS_VERSION}.tar.gz
-      URL_HASH SHA256=${TINYSURF_QUICKJS_SHA256}
+      URL https://github.com/quickjs-ng/quickjs/archive/${TINYSURF_QUICKJS_COMMIT}.tar.gz
+      URL_HASH SHA256=${TINYSURF_QUICKJS_COMMIT_SHA256}
       DOWNLOAD_EXTRACT_TIMESTAMP TRUE
       ${quickjs_exclude})
     FetchContent_MakeAvailable(quickjs)
