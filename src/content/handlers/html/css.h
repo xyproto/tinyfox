@@ -121,5 +121,13 @@ bool html_css_update_style(struct html_content *htmlc, dom_node *node);
 void html_css_styles_changed(struct html_content *c);
 void html_css_refresh_detached(struct html_content *c);
 
+/**
+ * Process inline stylesheets in a shadow tree after DOM mutations.
+ *
+ * \param c HTML content containing the shadow tree
+ * \param root Shadow root to inspect
+ */
+unsigned int html_css_process_shadow_styles(struct html_content *c,
+					   struct dom_node *root);
 
 #endif

@@ -782,11 +782,11 @@ layout_flex__resolve_line(struct flex_ctx *ctx, struct flex_line_data *line)
 
 	NSLOG(flex,
 	      DEEPDEBUG,
-	      "box %p: line %zu: first: %zu, count: %zu",
+	      "box %p: line %llu: first: %llu, count: %llu",
 	      ctx->flex,
-	      line - ctx->line.data,
-	      line->first,
-	      line->count);
+	      (unsigned long long)(line - ctx->line.data),
+	      (unsigned long long)line->first,
+	      (unsigned long long)line->count);
 	NSLOG(flex,
 	      DEEPDEBUG,
 	      "Line main_size: %i, available_main: %i",
@@ -1042,11 +1042,11 @@ static bool layout_flex__collect_items_into_lines(struct flex_ctx *ctx)
 		NSLOG(flex,
 		      DEEPDEBUG,
 		      "flex-container: %p: "
-		      "fitted: %zu (total: %zu/%zu)",
+		      "fitted: %llu (total: %llu/%llu)",
 		      ctx->flex,
-		      line->count,
-		      pos,
-		      ctx->item.count);
+		      (unsigned long long)line->count,
+		      (unsigned long long)pos,
+		      (unsigned long long)ctx->item.count);
 
 		if (!layout_flex__resolve_line(ctx, line)) {
 			return false;

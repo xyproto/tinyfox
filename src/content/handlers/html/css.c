@@ -30,6 +30,9 @@
 #include <strings.h>
 #include <stdlib.h>
 
+#include <dom/dom.h>
+#include <dom/walk.h>
+
 #include "utils/nsoption.h"
 #include "utils/corestrings.h"
 #include "utils/log.h"
@@ -410,6 +413,48 @@ void html_css_refresh_detached(html_content *c)
 			return;
 		}
 	}
+}
+
+struct html_css_shadow_styles_ctx {
+	html_content *content;
+	unsigned int count;
+};
+
+static enum dom_walk_cmd
+html_css_process_shadow_style_cb(enum dom_walk_stage stage,
+				dom_node_type type,
+				dom_node *node,
+				void *pw)
+{
+	struct html_css_shadow_styles_ctx *ctx = pw;
+	dom_html_element_type tag_type;
+
+	if (stage == DOM_WALK_STAGE_ENTER && type == DOM_ELEMENT_NODE &&
+	    dom_html_element_get_tag_type(node, &tag_type) == DOM_NO_ERR &&
+	    tag_type == DOM_HTML_ELEMENT_TYPE_STYLE) {
+		ctx->count++;
+		if (!html_css_update_style(ctx->content, node)) {
+			NSLOG(tinysurf,
+			      WARNING,
+			      "Failed to process shadow tree stylesheet");
+		}
+	}
+
+	return DOM_WALK_CMD_CONTINUE;
+}
+
+/* exported function documented in html/css.h */
+unsigned int html_css_process_shadow_styles(html_content *c, dom_node *root)
+{
+	struct html_css_shadow_styles_ctx ctx = { .content = c };
+
+	if (nsoption_bool(author_level_css)) {
+		libdom_treewalk(DOM_WALK_ENABLE_ENTER,
+				html_css_process_shadow_style_cb,
+				root,
+				&ctx);
+	}
+	return ctx.count;
 }
 
 static css_stylesheet *html_css_parse_inline(html_content *c, dom_node *node)
