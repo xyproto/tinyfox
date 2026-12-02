@@ -15,14 +15,14 @@
 #include "select/properties/helpers.h"
 
 css_error css__cascade_grid_column(uint32_t opv,
-					css_style *style,
-					css_select_state *state)
+				   css_style *style,
+				   css_select_state *state)
 {
 	return css__cascade_uri_none(opv, style, state, set_grid_column);
 }
 
-css_error css__set_grid_column_from_hint(const css_hint *hint,
-					      css_computed_style *style)
+css_error
+css__set_grid_column_from_hint(const css_hint *hint, css_computed_style *style)
 {
 	css_error error;
 
@@ -35,13 +35,11 @@ css_error css__set_grid_column_from_hint(const css_hint *hint,
 
 css_error css__initial_grid_column(css_select_state *state)
 {
-	return set_grid_column(state->computed,
-				    CSS_GRID_COLUMN_NONE,
-				    NULL);
+	return set_grid_column(state->computed, CSS_GRID_COLUMN_NONE, NULL);
 }
 
-css_error css__copy_grid_column(const css_computed_style *from,
-				     css_computed_style *to)
+css_error
+css__copy_grid_column(const css_computed_style *from, css_computed_style *to)
 {
 	lwc_string *url;
 	uint8_t type = get_grid_column(from, &url);
@@ -54,8 +52,8 @@ css_error css__copy_grid_column(const css_computed_style *from,
 }
 
 css_error css__compose_grid_column(const css_computed_style *parent,
-					const css_computed_style *child,
-					css_computed_style *result)
+				   const css_computed_style *child,
+				   css_computed_style *result)
 {
 	lwc_string *url;
 	uint8_t type = get_grid_column(child, &url);

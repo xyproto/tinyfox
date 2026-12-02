@@ -1409,8 +1409,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	datasize -= use;
 
 	/* object size */
-	use = snprintf(op, datasize, "%llu",
-		       (unsigned long long)object->source_len);
+	use = snprintf(
+		op, datasize, "%llu", (unsigned long long)object->source_len);
 	if (use < 0) {
 		goto operror;
 	}
@@ -1445,8 +1445,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	datasize -= use;
 
 	/* number of headers */
-	use = snprintf(op, datasize, "%llu",
-		       (unsigned long long)object->num_headers);
+	use = snprintf(
+		op, datasize, "%llu", (unsigned long long)object->num_headers);
 	if (use < 0) {
 		goto operror;
 	}
@@ -1474,8 +1474,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	}
 
 	/* number of DER formatted ssl certificates */
-	use = snprintf(op, datasize, "%llu",
-		       (unsigned long long)cert_chain_depth);
+	use = snprintf(
+		op, datasize, "%llu", (unsigned long long)cert_chain_depth);
 	if (use < 0) {
 		goto operror;
 	}

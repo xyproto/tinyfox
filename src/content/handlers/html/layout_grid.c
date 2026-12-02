@@ -76,12 +76,7 @@ struct grid_placement {
 	char name[GRID_NAME_LEN];
 };
 
-enum {
-	GP_AUTO,
-	GP_LINE,
-	GP_SPAN,
-	GP_NAME
-};
+enum { GP_AUTO, GP_LINE, GP_SPAN, GP_NAME };
 
 struct grid_ctx {
 	html_content *content;
@@ -176,8 +171,8 @@ static const char *parse_breadth(struct grid_ctx *ctx,
 	v = strtof(p, &end);
 	if (end == p) {
 		const char *q = p;
-		while (*q != '\0' && !isspace((unsigned char)*q) &&
-		       *q != ',' && *q != ')' && *q != '[') {
+		while (*q != '\0' && !isspace((unsigned char)*q) && *q != ',' &&
+		       *q != ')' && *q != '[') {
 			if (*q == '(') {
 				q = skip_group(q + 1);
 				if (*q == ')') {
@@ -208,11 +203,11 @@ static const char *parse_breadth(struct grid_ctx *ctx,
 		size_t len = strlen(grid_units[i].name);
 		if (strncasecmp(p, grid_units[i].name, len) == 0 &&
 		    !isalpha((unsigned char)p[len])) {
-			*value = FIXTOFLT(css_unit_len2device_px(
-				ctx->grid->style,
-				ctx->unit_ctx,
-				FLTTOFIX(v),
-				grid_units[i].unit));
+			*value = FIXTOFLT(
+				css_unit_len2device_px(ctx->grid->style,
+						       ctx->unit_ctx,
+						       FLTTOFIX(v),
+						       grid_units[i].unit));
 			return p + len;
 		}
 	}
@@ -261,8 +256,8 @@ static const char *parse_track_size(struct grid_ctx *ctx,
 	return p;
 }
 
-static bool axis_add_track(struct grid_axis *axis,
-			   const struct grid_track_def *def)
+static bool
+axis_add_track(struct grid_axis *axis, const struct grid_track_def *def)
 {
 	if (axis->count >= GRID_MAX_TRACKS) {
 		return true;
@@ -292,8 +287,7 @@ static bool axis_add_name(struct grid_axis *axis, const char *name, size_t len)
 	}
 	memcpy(copy, name, len);
 	if (axis->n_names == axis->names_alloc) {
-		int alloc = axis->names_alloc == 0 ? 16
-						   : axis->names_alloc * 2;
+		int alloc = axis->names_alloc == 0 ? 16 : axis->names_alloc * 2;
 		struct grid_line_name *names = realloc(axis->names,
 						       alloc * sizeof(*names));
 		if (names == NULL) {
@@ -417,7 +411,8 @@ static bool parse_track_list(struct grid_ctx *ctx,
 					    axis->names[i].line <
 						    first + n_inner) {
 						int line = axis->names[i].line;
-						axis->count = first + r * n_inner +
+						axis->count = first +
+							      r * n_inner +
 							      (line - first);
 						if (!axis_add_name(
 							    axis,
@@ -440,7 +435,7 @@ static bool parse_track_list(struct grid_ctx *ctx,
 			p = *end == ')' ? end + 1 : end;
 		} else if (word_is(p, "none") || word_is(p, "subgrid") ||
 			   word_is(p, "masonry")) {
-			p += strlen(word_is(p, "none")      ? "none"
+			p += strlen(word_is(p, "none")	    ? "none"
 				    : word_is(p, "subgrid") ? "subgrid"
 							    : "masonry");
 		} else {
@@ -625,7 +620,8 @@ static int resolve_name(struct grid_ctx *ctx,
 		size_t nl = strlen(axis->names[i].name);
 		const char *suffix = start ? "-start" : "-end";
 		size_t sl = strlen(suffix);
-		if (nl == len + sl && strncmp(axis->names[i].name, name, len) == 0 &&
+		if (nl == len + sl &&
+		    strncmp(axis->names[i].name, name, len) == 0 &&
 		    strcmp(axis->names[i].name + len, suffix) == 0) {
 			return axis->names[i].line;
 		}
@@ -709,9 +705,9 @@ static void resolve_axis(struct grid_ctx *ctx,
 	*e = b;
 }
 
-static const char *style_string(uint8_t (*get)(const css_computed_style *,
-					       lwc_string **),
-				const css_computed_style *style)
+static const char *
+style_string(uint8_t (*get)(const css_computed_style *, lwc_string **),
+	     const css_computed_style *style)
 {
 	lwc_string *value = NULL;
 
@@ -731,21 +727,21 @@ static void item_placement(struct grid_ctx *ctx, struct grid_item *item)
 	const char *ce = style_string(css_computed_grid_column_end, style);
 	struct grid_placement p_rs, p_re, p_cs, p_ce;
 
-	parse_placement(rs != NULL	  ? rs
-			: row != NULL	  ? row
-					  : split_part(area, 0),
+	parse_placement(rs != NULL    ? rs
+			: row != NULL ? row
+				      : split_part(area, 0),
 			&p_rs);
-	parse_placement(cs != NULL	  ? cs
-			: col != NULL	  ? col
-					  : split_part(area, 1),
+	parse_placement(cs != NULL    ? cs
+			: col != NULL ? col
+				      : split_part(area, 1),
 			&p_cs);
-	parse_placement(re != NULL	  ? re
-			: row != NULL	  ? split_part(row, 1)
-					  : split_part(area, 2),
+	parse_placement(re != NULL    ? re
+			: row != NULL ? split_part(row, 1)
+				      : split_part(area, 2),
 			&p_re);
-	parse_placement(ce != NULL	  ? ce
-			: col != NULL	  ? split_part(col, 1)
-					  : split_part(area, 3),
+	parse_placement(ce != NULL    ? ce
+			: col != NULL ? split_part(col, 1)
+				      : split_part(area, 3),
 			&p_ce);
 	if (area != NULL && row == NULL && rs == NULL && re == NULL &&
 	    strchr(area, '/') == NULL && p_rs.kind == GP_NAME) {
@@ -1027,8 +1023,9 @@ static void size_tracks(struct grid_axis *axis,
 			limit[i] = (int)d->max_value;
 			break;
 		case GS_PCT:
-			limit[i] = avail >= 0 ? (int)(d->max_value * avail / 100)
-					      : mx;
+			limit[i] = avail >= 0
+					   ? (int)(d->max_value * avail / 100)
+					   : mx;
 			break;
 		case GS_MIN_CONTENT:
 			limit[i] = mn;
@@ -1125,8 +1122,9 @@ static void size_tracks(struct grid_axis *axis,
 						if (frozen[i]) {
 							rest -= base[i];
 						} else {
-							denom += axis->defs[i]
-									 .max_value;
+							denom +=
+								axis->defs[i]
+									.max_value;
 						}
 					}
 				}
@@ -1157,7 +1155,8 @@ static void size_tracks(struct grid_axis *axis,
 							       axis->defs[i]
 								       .max_value /
 							       denom;
-							base[i] = (int)(acc + 0.5f) -
+							base[i] = (int)(acc +
+									0.5f) -
 								  used;
 							used += base[i];
 						}
@@ -1236,9 +1235,8 @@ static int grid_gap(struct grid_ctx *ctx, bool columns, int avail)
 		css_unit_len2device_px(style, ctx->unit_ctx, length, unit));
 }
 
-static void axis_init_auto(struct grid_ctx *ctx,
-			   struct grid_axis *axis,
-			   const char *text)
+static void
+axis_init_auto(struct grid_ctx *ctx, struct grid_axis *axis, const char *text)
 {
 	axis->auto_def.min_type = GS_AUTO;
 	axis->auto_def.max_type = GS_AUTO;
@@ -1299,19 +1297,19 @@ static bool grid_ctx_setup(struct grid_ctx *ctx,
 		return false;
 	}
 	if (style_string(css_computed_grid_template_columns, style) != NULL &&
-	    !parse_track_list(
-		    ctx,
-		    &ctx->cols,
-		    style_string(css_computed_grid_template_columns, style),
-		    avail)) {
+	    !parse_track_list(ctx,
+			      &ctx->cols,
+			      style_string(css_computed_grid_template_columns,
+					   style),
+			      avail)) {
 		return false;
 	}
 	if (style_string(css_computed_grid_template_rows, style) != NULL &&
-	    !parse_track_list(
-		    ctx,
-		    &ctx->rows,
-		    style_string(css_computed_grid_template_rows, style),
-		    -1)) {
+	    !parse_track_list(ctx,
+			      &ctx->rows,
+			      style_string(css_computed_grid_template_rows,
+					   style),
+			      -1)) {
 		return false;
 	}
 	while (ctx->cols.count < ctx->area_cols) {
@@ -1369,7 +1367,8 @@ bool layout_grid_is_grid(const struct box *box)
 		return false;
 	}
 	display = css_computed_display(box->style, false);
-	return display == CSS_DISPLAY_GRID || display == CSS_DISPLAY_INLINE_GRID;
+	return display == CSS_DISPLAY_GRID ||
+	       display == CSS_DISPLAY_INLINE_GRID;
 }
 
 void layout_grid_minmax(struct box *grid,
@@ -1411,22 +1410,20 @@ static bool layout_grid_item(struct grid_ctx *ctx, struct box *b, int width)
 	switch (b->type) {
 	case BOX_BLOCK:
 		return layout_block_context(b, -1, ctx->content);
-	case BOX_TABLE:
-		{
-			bool ok;
-			b->float_container = b->parent;
-			ok = layout_table(b, width, ctx->content);
-			b->float_container = NULL;
-			return ok;
-		}
-	case BOX_FLEX:
-		{
-			bool ok;
-			b->float_container = b->parent;
-			ok = layout_flex(b, width, ctx->content);
-			b->float_container = NULL;
-			return ok;
-		}
+	case BOX_TABLE: {
+		bool ok;
+		b->float_container = b->parent;
+		ok = layout_table(b, width, ctx->content);
+		b->float_container = NULL;
+		return ok;
+	}
+	case BOX_FLEX: {
+		bool ok;
+		b->float_container = b->parent;
+		ok = layout_flex(b, width, ctx->content);
+		b->float_container = NULL;
+		return ok;
+	}
 	default:
 		return true;
 	}
@@ -1555,9 +1552,8 @@ bool layout_grid(struct box *grid, int available_width, html_content *content)
 	}
 
 	if (grid->height == AUTO) {
-		grid->height = ctx.rows.count > 0
-				       ? ctx.rows.pos[ctx.rows.count]
-				       : 0;
+		grid->height = ctx.rows.count > 0 ? ctx.rows.pos[ctx.rows.count]
+						  : 0;
 	}
 	if (max_height >= 0 && grid->height > max_height) {
 		grid->height = max_height;

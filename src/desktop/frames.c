@@ -246,7 +246,8 @@ nserror browser_window_navigate_iframe(struct browser_window *bw,
 	}
 	return browser_window_navigate(window,
 				       cur->url,
-				       hlcache_handle_get_url(bw->current_content),
+				       hlcache_handle_get_url(
+					       bw->current_content),
 				       BW_NAVIGATE_UNVERIFIABLE,
 				       NULL,
 				       NULL,

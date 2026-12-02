@@ -34,8 +34,9 @@ static bool append_token(parserutils_buffer *buf, const css_token *token)
 	case CSS_TOKEN_FUNCTION:
 		err = parserutils_buffer_append(buf, data, len);
 		if (err == PARSERUTILS_OK) {
-			err = parserutils_buffer_append(
-				buf, (const uint8_t *)"(", 1);
+			err = parserutils_buffer_append(buf,
+							(const uint8_t *)"(",
+							1);
 		}
 		break;
 	case CSS_TOKEN_STRING:
@@ -44,15 +45,17 @@ static bool append_token(parserutils_buffer *buf, const css_token *token)
 			err = parserutils_buffer_append(buf, data, len);
 		}
 		if (err == PARSERUTILS_OK) {
-			err = parserutils_buffer_append(
-				buf, (const uint8_t *)"\"", 1);
+			err = parserutils_buffer_append(buf,
+							(const uint8_t *)"\"",
+							1);
 		}
 		break;
 	case CSS_TOKEN_PERCENTAGE:
 		err = parserutils_buffer_append(buf, data, len);
 		if (err == PARSERUTILS_OK) {
-			err = parserutils_buffer_append(
-				buf, (const uint8_t *)"%", 1);
+			err = parserutils_buffer_append(buf,
+							(const uint8_t *)"%",
+							1);
 		}
 		break;
 	case CSS_TOKEN_HASH:
@@ -90,7 +93,9 @@ static css_error parse_raw(css_language *c,
 	flag_value = get_css_flag_value(c, token);
 	if (flag_value != FLAG_VALUE__NONE) {
 		parserutils_vector_iterate(vector, ctx);
-		return css_stylesheet_style_flag_value(result, flag_value, prop);
+		return css_stylesheet_style_flag_value(result,
+						       flag_value,
+						       prop);
 	}
 
 	if (parserutils_buffer_create(&buf) != PARSERUTILS_OK) {
@@ -128,7 +133,8 @@ static css_error parse_raw(css_language *c,
 
 	error = css__stylesheet_string_add(c->sheet, str, &snum);
 	if (error == CSS_OK) {
-		error = css__stylesheet_style_appendOPV(result, prop, 0, 0x0080);
+		error = css__stylesheet_style_appendOPV(
+			result, prop, 0, 0x0080);
 	}
 	if (error == CSS_OK) {
 		error = css__stylesheet_style_append(result, snum);

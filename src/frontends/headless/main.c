@@ -405,10 +405,17 @@ static void headless_run(void)
 			bool input_ready;
 
 			if (type == FILE_TYPE_PIPE) {
-				if (!PeekNamedPipe(input, NULL, 0, NULL, &available, NULL)) {
+				if (!PeekNamedPipe(input,
+						   NULL,
+						   0,
+						   NULL,
+						   &available,
+						   NULL)) {
 					DWORD error = GetLastError();
 					if (error != ERROR_BROKEN_PIPE) {
-						NSLOG(tinysurf, CRITICAL, "Unable to inspect stdin: %lu",
+						NSLOG(tinysurf,
+						      CRITICAL,
+						      "Unable to inspect stdin: %lu",
 						      (unsigned long)error);
 						headless_done = true;
 						continue;
@@ -420,7 +427,9 @@ static void headless_run(void)
 			} else {
 				DWORD status = WaitForSingleObject(input, 0);
 				if (status == WAIT_FAILED) {
-					NSLOG(tinysurf, CRITICAL, "Unable to wait for stdin: %lu",
+					NSLOG(tinysurf,
+					      CRITICAL,
+					      "Unable to wait for stdin: %lu",
 					      (unsigned long)GetLastError());
 					headless_done = true;
 					continue;
@@ -434,7 +443,8 @@ static void headless_run(void)
 				}
 			}
 		}
-		if (timeout == NULL || timeout->tv_sec > 0 || timeout->tv_usec > 25000) {
+		if (timeout == NULL || timeout->tv_sec > 0 ||
+		    timeout->tv_usec > 25000) {
 			tv.tv_sec = 0;
 			tv.tv_usec = 25000;
 			timeout = &tv;
@@ -451,7 +461,10 @@ static void headless_run(void)
 				timeout);
 		if (rdy_fd < 0) {
 #ifdef _WIN32
-			NSLOG(tinysurf, CRITICAL, "Unable to select: %d", WSAGetLastError());
+			NSLOG(tinysurf,
+			      CRITICAL,
+			      "Unable to select: %d",
+			      WSAGetLastError());
 #else
 			NSLOG(tinysurf,
 			      CRITICAL,
@@ -589,7 +602,9 @@ int main(int argc, char **argv)
 	if (messages_file != NULL) {
 		ret = messages_add_from_file(messages_file);
 		if (ret != NSERROR_OK) {
-			NSLOG(tinysurf, WARNING, "Unable to load messages from %s; using embedded messages",
+			NSLOG(tinysurf,
+			      WARNING,
+			      "Unable to load messages from %s; using embedded messages",
 			      messages_file);
 		}
 		free(messages_file);
@@ -597,7 +612,9 @@ int main(int argc, char **argv)
 		ret = NSERROR_NOT_FOUND;
 	}
 	if (ret != NSERROR_OK) {
-		ret = headless_resource_data("Messages", &messages, &messages_size);
+		ret = headless_resource_data("Messages",
+					     &messages,
+					     &messages_size);
 		if (ret == NSERROR_OK) {
 			ret = messages_add_from_inline(messages, messages_size);
 			free((void *)messages);

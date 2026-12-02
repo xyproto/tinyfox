@@ -34,8 +34,8 @@
 
 extern char **respaths;
 
-nserror headless_resource_data(const char *path, const uint8_t **data,
-			       size_t *data_len)
+nserror
+headless_resource_data(const char *path, const uint8_t **data, size_t *data_len)
 {
 	const gchar *const *languages = g_get_language_names();
 	GBytes *bytes = NULL;
@@ -44,13 +44,19 @@ nserror headless_resource_data(const char *path, const uint8_t **data,
 	char *name;
 
 	for (size_t i = 0; languages[i] != NULL && bytes == NULL; i++) {
-		name = g_strdup_printf("/org/tinysurf/%s/%s", languages[i], path);
-		bytes = g_resources_lookup_data(name, G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
+		name = g_strdup_printf("/org/tinysurf/%s/%s",
+				       languages[i],
+				       path);
+		bytes = g_resources_lookup_data(name,
+						G_RESOURCE_LOOKUP_FLAGS_NONE,
+						NULL);
 		g_free(name);
 	}
 	if (bytes == NULL) {
 		name = g_strdup_printf("/org/tinysurf/%s", path);
-		bytes = g_resources_lookup_data(name, G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
+		bytes = g_resources_lookup_data(name,
+						G_RESOURCE_LOOKUP_FLAGS_NONE,
+						NULL);
 		g_free(name);
 	}
 	if (bytes == NULL) {
@@ -74,8 +80,8 @@ static nserror headless_release_resource_data(const uint8_t *data)
 	return NSERROR_OK;
 }
 
-static nserror gui_get_resource_data(const char *path, const uint8_t **data,
-				    size_t *data_len)
+static nserror
+gui_get_resource_data(const char *path, const uint8_t **data, size_t *data_len)
 {
 	char *file = filepath_find(respaths, path);
 

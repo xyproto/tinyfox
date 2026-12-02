@@ -422,9 +422,9 @@ struct html_css_shadow_styles_ctx {
 
 static enum dom_walk_cmd
 html_css_process_shadow_style_cb(enum dom_walk_stage stage,
-				dom_node_type type,
-				dom_node *node,
-				void *pw)
+				 dom_node_type type,
+				 dom_node *node,
+				 void *pw)
 {
 	struct html_css_shadow_styles_ctx *ctx = pw;
 	dom_html_element_type tag_type;
@@ -446,7 +446,7 @@ html_css_process_shadow_style_cb(enum dom_walk_stage stage,
 /* exported function documented in html/css.h */
 unsigned int html_css_process_shadow_styles(html_content *c, dom_node *root)
 {
-	struct html_css_shadow_styles_ctx ctx = { .content = c };
+	struct html_css_shadow_styles_ctx ctx = {.content = c};
 
 	if (nsoption_bool(author_level_css)) {
 		libdom_treewalk(DOM_WALK_ENABLE_ENTER,

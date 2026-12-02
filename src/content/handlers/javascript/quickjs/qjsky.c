@@ -4446,8 +4446,7 @@ static JSValue qjsky_native_shadow_styles(JSContext *ctx,
 	htmlc = qjsky_node_htmlc(root->node);
 	if (htmlc != NULL) {
 		return JS_NewUint32(
-			ctx,
-			html_css_process_shadow_styles(htmlc, root->node));
+			ctx, html_css_process_shadow_styles(htmlc, root->node));
 	}
 	return JS_NewUint32(ctx, 0);
 }
@@ -4991,7 +4990,9 @@ static JSValue qjsky_native_window_id(JSContext *ctx,
 		}
 		break;
 	case 3: {
-		node_private_t *el = qjsky_private(ctx, argv[1], QJSKY_IFACE_NODE);
+		node_private_t *el = qjsky_private(ctx,
+						   argv[1],
+						   QJSKY_IFACE_NODE);
 		struct box *box = el != NULL ? box_for_node(el->node) : NULL;
 
 		if (el != NULL && (box == NULL || box->iframe == NULL) &&

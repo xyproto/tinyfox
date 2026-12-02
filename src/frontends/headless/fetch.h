@@ -23,7 +23,8 @@
 #include <stdint.h>
 #include "utils/errors.h"
 
-nserror headless_resource_data(const char *path, const uint8_t **data,
+nserror headless_resource_data(const char *path,
+			       const uint8_t **data,
 			       size_t *data_len);
 extern struct gui_fetch_table *headless_fetch_table;
 

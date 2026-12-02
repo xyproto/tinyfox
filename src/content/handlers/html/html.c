@@ -1451,7 +1451,9 @@ html_attach_iframes(html_content *htmlc, dom_node **nodes, int count)
 			windows[j]->box = cur->box;
 			cur->box->iframe = windows[j];
 			box_bounds(cur->box, &rect);
-			browser_window_set_position(windows[j], rect.x0, rect.y0);
+			browser_window_set_position(windows[j],
+						    rect.x0,
+						    rect.y0);
 			browser_window_set_dimensions(windows[j],
 						      rect.x1 - rect.x0,
 						      rect.y1 - rect.y0);

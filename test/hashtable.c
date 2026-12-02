@@ -158,11 +158,13 @@ END_TEST
 
 START_TEST(hashtable_inline_crlf_test)
 {
-	static const uint8_t input[] = "\r\n# comment\r\none:first\r\ntwo:second\r\n";
+	static const uint8_t input[] =
+		"\r\n# comment\r\none:first\r\ntwo:second\r\n";
 	struct hash_table *ht = hash_create(42);
 
 	ck_assert_ptr_nonnull(ht);
-	ck_assert_int_eq(hash_add_inline(ht, input, sizeof(input) - 1), NSERROR_OK);
+	ck_assert_int_eq(hash_add_inline(ht, input, sizeof(input) - 1),
+			 NSERROR_OK);
 	ck_assert_str_eq(hash_get(ht, "one"), "first");
 	ck_assert_str_eq(hash_get(ht, "two"), "second");
 	hash_destroy(ht);

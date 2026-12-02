@@ -838,11 +838,12 @@ int image_cache_snentryf(char *string,
 
 			case 's':
 				if (centry->bitmap != NULL) {
-					slen += snprintf(string + slen,
-							 size - slen,
-							 "%llu",
-							 (unsigned long long)
-								 centry->bitmap_size);
+					slen += snprintf(
+						string + slen,
+						size - slen,
+						"%llu",
+						(unsigned long long)
+							centry->bitmap_size);
 				} else {
 					slen += snprintf(string + slen,
 							 size - slen,

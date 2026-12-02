@@ -1122,7 +1122,9 @@ static nserror nsgtk_setup(int argc, char **argv, char **respath)
 	resource_filename = filepath_find(respath, "SearchEngines");
 	res = search_web_init(resource_filename);
 	if (res != NSERROR_OK) {
-		NSLOG(tinysurf, WARNING, "Unable to initialise search providers: %s",
+		NSLOG(tinysurf,
+		      WARNING,
+		      "Unable to initialise search providers: %s",
 		      messages_get_errorcode(res));
 	}
 	if (resource_filename != NULL) {
@@ -1230,9 +1232,12 @@ static nserror nsgtk_setup(int argc, char **argv, char **respath)
 	/* create an initial browser window */
 	res = nsurl_create(addr, &url);
 	if (res == NSERROR_OK) {
-		res = browser_window_create(
-			BW_CREATE_HISTORY | BW_CREATE_FOCUS_LOCATION,
-			url, NULL, NULL, NULL);
+		res = browser_window_create(BW_CREATE_HISTORY |
+						    BW_CREATE_FOCUS_LOCATION,
+					    url,
+					    NULL,
+					    NULL,
+					    NULL);
 		nsurl_unref(url);
 	}
 

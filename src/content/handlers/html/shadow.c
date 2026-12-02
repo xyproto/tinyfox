@@ -126,7 +126,9 @@ static dom_node *assigned_slot(dom_node *host, dom_node *node)
 
 	switch (node_type(node)) {
 	case DOM_ELEMENT_NODE:
-		(void)dom_element_get_attribute(node, corestring_dom_slot, &name);
+		(void)dom_element_get_attribute(node,
+						corestring_dom_slot,
+						&name);
 		if (name != NULL && dom_string_byte_length(name) == 0) {
 			dom_string_unref(name);
 			name = NULL;
@@ -314,9 +316,8 @@ dom_node *html_flat_next_sibling(dom_node *node)
 }
 
 /* exported interface documented in html/shadow.h */
-css_select_ctx *html_shadow_select_ctx(html_content *c,
-				       dom_node *node,
-				       dom_node **scope_host)
+css_select_ctx *
+html_shadow_select_ctx(html_content *c, dom_node *node, dom_node **scope_host)
 {
 	dom_node *scope = NULL;
 	dom_node *host_scope = shadow_root(node);
@@ -348,11 +349,9 @@ css_select_ctx *html_shadow_select_ctx(html_content *c,
 	}
 	if (s == NULL) {
 		s = calloc(1, sizeof(*s));
-		if (s != NULL && html_css_new_scope_context(c,
-							    scope,
-							    host_scope,
-							    &s->ctx) ==
-					 NSERROR_OK) {
+		if (s != NULL &&
+		    html_css_new_scope_context(c, scope, host_scope, &s->ctx) ==
+			    NSERROR_OK) {
 			s->scope = scope != NULL ? dom_node_ref(scope) : NULL;
 			s->host_scope = host_scope != NULL
 						? dom_node_ref(host_scope)
