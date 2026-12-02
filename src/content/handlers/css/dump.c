@@ -820,6 +820,63 @@ void nscss_dump_computed_style(FILE *stream, const css_computed_style *style)
 	case CSS_CURSOR_PROGRESS:
 		fprintf(stream, " progress ");
 		break;
+	case CSS_CURSOR_NONE:
+		fprintf(stream, " none ");
+		break;
+	case CSS_CURSOR_CONTEXT_MENU:
+		fprintf(stream, " context-menu ");
+		break;
+	case CSS_CURSOR_NOT_ALLOWED:
+		fprintf(stream, " not-allowed ");
+		break;
+	case CSS_CURSOR_NO_DROP:
+		fprintf(stream, " no-drop ");
+		break;
+	case CSS_CURSOR_ALIAS:
+		fprintf(stream, " alias ");
+		break;
+	case CSS_CURSOR_COPY:
+		fprintf(stream, " copy ");
+		break;
+	case CSS_CURSOR_ZOOM_IN:
+		fprintf(stream, " zoom-in ");
+		break;
+	case CSS_CURSOR_CELL:
+		fprintf(stream, " cell ");
+		break;
+	case CSS_CURSOR_ZOOM_OUT:
+		fprintf(stream, " zoom-out ");
+		break;
+	case CSS_CURSOR_VERTICAL_TEXT:
+		fprintf(stream, " vertical-text ");
+		break;
+	case CSS_CURSOR_GRAB:
+		fprintf(stream, " grab ");
+		break;
+	case CSS_CURSOR_GRABBING:
+		fprintf(stream, " grabbing ");
+		break;
+	case CSS_CURSOR_ALL_SCROLL:
+		fprintf(stream, " all-scroll ");
+		break;
+	case CSS_CURSOR_COL_RESIZE:
+		fprintf(stream, " col-resize ");
+		break;
+	case CSS_CURSOR_EW_RESIZE:
+		fprintf(stream, " ew-resize ");
+		break;
+	case CSS_CURSOR_ROW_RESIZE:
+		fprintf(stream, " row-resize ");
+		break;
+	case CSS_CURSOR_NS_RESIZE:
+		fprintf(stream, " ns-resize ");
+		break;
+	case CSS_CURSOR_NESW_RESIZE:
+		fprintf(stream, " nesw-resize ");
+		break;
+	case CSS_CURSOR_NWSE_RESIZE:
+		fprintf(stream, " nwse-resize ");
+		break;
 	default:
 		break;
 	}

@@ -292,6 +292,57 @@ gui_window_set_pointer(struct gui_window *g, gui_pointer_shape shape)
 	case GUI_POINTER_NOT_ALLOWED:
 		ptr_name = "NOT_ALLOWED";
 		break;
+	case GUI_POINTER_NONE:
+		ptr_name = "NONE";
+		break;
+	case GUI_POINTER_CONTEXT_MENU:
+		ptr_name = "CONTEXT_MENU";
+		break;
+	case GUI_POINTER_ALIAS:
+		ptr_name = "ALIAS";
+		break;
+	case GUI_POINTER_COPY:
+		ptr_name = "COPY";
+		break;
+	case GUI_POINTER_ZOOM_IN:
+		ptr_name = "ZOOM_IN";
+		break;
+	case GUI_POINTER_ZOOM_OUT:
+		ptr_name = "ZOOM_OUT";
+		break;
+	case GUI_POINTER_CELL:
+		ptr_name = "CELL";
+		break;
+	case GUI_POINTER_VERTICAL_TEXT:
+		ptr_name = "VERTICAL_TEXT";
+		break;
+	case GUI_POINTER_GRAB:
+		ptr_name = "GRAB";
+		break;
+	case GUI_POINTER_GRABBING:
+		ptr_name = "GRABBING";
+		break;
+	case GUI_POINTER_ALL_SCROLL:
+		ptr_name = "ALL_SCROLL";
+		break;
+	case GUI_POINTER_COL_RESIZE:
+		ptr_name = "COL_RESIZE";
+		break;
+	case GUI_POINTER_EW_RESIZE:
+		ptr_name = "EW_RESIZE";
+		break;
+	case GUI_POINTER_ROW_RESIZE:
+		ptr_name = "ROW_RESIZE";
+		break;
+	case GUI_POINTER_NS_RESIZE:
+		ptr_name = "NS_RESIZE";
+		break;
+	case GUI_POINTER_NESW_RESIZE:
+		ptr_name = "NESW_RESIZE";
+		break;
+	case GUI_POINTER_NWSE_RESIZE:
+		ptr_name = "NWSE_RESIZE";
+		break;
 	case GUI_POINTER_DEFAULT:
 		ptr_name = "DEFAULT";
 		break;

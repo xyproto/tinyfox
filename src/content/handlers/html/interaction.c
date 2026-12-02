@@ -148,6 +148,63 @@ static browser_pointer_shape get_pointer_shape(struct box *box, bool imagemap)
 	case CSS_CURSOR_HELP:
 		pointer = BROWSER_POINTER_HELP;
 		break;
+	case CSS_CURSOR_NONE:
+		pointer = BROWSER_POINTER_NONE;
+		break;
+	case CSS_CURSOR_CONTEXT_MENU:
+		pointer = BROWSER_POINTER_CONTEXT_MENU;
+		break;
+	case CSS_CURSOR_NOT_ALLOWED:
+		pointer = BROWSER_POINTER_NOT_ALLOWED;
+		break;
+	case CSS_CURSOR_NO_DROP:
+		pointer = BROWSER_POINTER_NO_DROP;
+		break;
+	case CSS_CURSOR_ALIAS:
+		pointer = BROWSER_POINTER_ALIAS;
+		break;
+	case CSS_CURSOR_COPY:
+		pointer = BROWSER_POINTER_COPY;
+		break;
+	case CSS_CURSOR_ZOOM_IN:
+		pointer = BROWSER_POINTER_ZOOM_IN;
+		break;
+	case CSS_CURSOR_ZOOM_OUT:
+		pointer = BROWSER_POINTER_ZOOM_OUT;
+		break;
+	case CSS_CURSOR_CELL:
+		pointer = BROWSER_POINTER_CELL;
+		break;
+	case CSS_CURSOR_VERTICAL_TEXT:
+		pointer = BROWSER_POINTER_VERTICAL_TEXT;
+		break;
+	case CSS_CURSOR_GRAB:
+		pointer = BROWSER_POINTER_GRAB;
+		break;
+	case CSS_CURSOR_GRABBING:
+		pointer = BROWSER_POINTER_GRABBING;
+		break;
+	case CSS_CURSOR_ALL_SCROLL:
+		pointer = BROWSER_POINTER_ALL_SCROLL;
+		break;
+	case CSS_CURSOR_COL_RESIZE:
+		pointer = BROWSER_POINTER_COL_RESIZE;
+		break;
+	case CSS_CURSOR_EW_RESIZE:
+		pointer = BROWSER_POINTER_EW_RESIZE;
+		break;
+	case CSS_CURSOR_ROW_RESIZE:
+		pointer = BROWSER_POINTER_ROW_RESIZE;
+		break;
+	case CSS_CURSOR_NS_RESIZE:
+		pointer = BROWSER_POINTER_NS_RESIZE;
+		break;
+	case CSS_CURSOR_NESW_RESIZE:
+		pointer = BROWSER_POINTER_NESW_RESIZE;
+		break;
+	case CSS_CURSOR_NWSE_RESIZE:
+		pointer = BROWSER_POINTER_NWSE_RESIZE;
+		break;
 	default:
 		pointer = BROWSER_POINTER_DEFAULT;
 		break;

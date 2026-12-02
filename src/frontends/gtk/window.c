@@ -1235,6 +1235,57 @@ gui_window_set_pointer(struct gui_window *g, gui_pointer_shape shape)
 	case GUI_POINTER_NOT_ALLOWED:
 		name = "not-allowed";
 		break;
+	case GUI_POINTER_NONE:
+		name = "none";
+		break;
+	case GUI_POINTER_CONTEXT_MENU:
+		name = "context-menu";
+		break;
+	case GUI_POINTER_ALIAS:
+		name = "alias";
+		break;
+	case GUI_POINTER_COPY:
+		name = "copy";
+		break;
+	case GUI_POINTER_ZOOM_IN:
+		name = "zoom-in";
+		break;
+	case GUI_POINTER_ZOOM_OUT:
+		name = "zoom-out";
+		break;
+	case GUI_POINTER_CELL:
+		name = "cell";
+		break;
+	case GUI_POINTER_VERTICAL_TEXT:
+		name = "vertical-text";
+		break;
+	case GUI_POINTER_GRAB:
+		name = "grab";
+		break;
+	case GUI_POINTER_GRABBING:
+		name = "grabbing";
+		break;
+	case GUI_POINTER_ALL_SCROLL:
+		name = "all-scroll";
+		break;
+	case GUI_POINTER_COL_RESIZE:
+		name = "col-resize";
+		break;
+	case GUI_POINTER_EW_RESIZE:
+		name = "ew-resize";
+		break;
+	case GUI_POINTER_ROW_RESIZE:
+		name = "row-resize";
+		break;
+	case GUI_POINTER_NS_RESIZE:
+		name = "ns-resize";
+		break;
+	case GUI_POINTER_NESW_RESIZE:
+		name = "nesw-resize";
+		break;
+	case GUI_POINTER_NWSE_RESIZE:
+		name = "nwse-resize";
+		break;
 	case GUI_POINTER_DEFAULT:
 	default:
 		name = NULL;

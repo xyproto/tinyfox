@@ -156,7 +156,7 @@ struct css_computed_style_i {
 	 * Encode cursor uri(s) as an array of string objects, terminated with a
 	 * blank entry
 	 *
-	 * cursor                           5             sizeof(ptr)
+	 * cursor                           6             sizeof(ptr)
 	 *
 	 * Encode font family as an array of string objects, terminated with a
 	 * blank entry.
@@ -169,7 +169,7 @@ struct css_computed_style_i {
 	 * quotes                           1             sizeof(ptr)
 	 *
 	 * ---                            ---             ---
-	 *                                487 bits        240 + 22sizeof(ptr)
+	 *                                488 bits        240 + 22sizeof(ptr)
 	 * bytes
 	 *                                ===================
 	 *                                301 + 22sizeof(ptr) bytes
@@ -197,47 +197,47 @@ struct css_computed_style_i {
 	 * 6  hhhhhhhfffffffcccccccbbbbbbboooo
 	 * height; flex_basis; column_width; bottom; column_rule_style
 	 *
-	 * 7  bbbbbbbboooooooowwwwwwwtttttttzz
+	 * 7  cccccctttttdddddbbbbrrrreeeeoooo
+	 * cursor; text_decoration; display; break_inside; break_before;
+	 * break_after; border_top_style
+	 *
+	 * 8  bbbbbbbboooooooowwwwwwwtttttttzz
 	 * border_left_width; border_bottom_width; width; top; z_index
 	 *
-	 * 8  ppppppaaaaaaddddddiiiiiillllllww
+	 * 9  ppppppaaaaaaddddddiiiiiillllllww
 	 * padding_top; padding_right; padding_left; padding_bottom;
 	 * list_style_type; writing_mode
 	 *
-	 * 9  bbbboooorrrrwwwtttpppaaagggvvvii
+	 * 10 bbbboooorrrrwwwtttpppaaagggvvvii
 	 * border_right_style; border_left_style; border_bottom_style;
 	 * white_space; text_transform; position; page_break_before;
 	 * page_break_after; overflow_y; visibility
 	 *
-	 * 10 ppoollffnnaaeemmddccuurriittssbb
+	 * 11 ppoollffnnaaeemmddccuurriittssbb
 	 * page_break_inside; outline_color; list_style_position; font_variant;
 	 * font_style; float; flex_wrap; empty_cells; direction; content;
 	 * column_span; column_rule_color; column_fill; column_count;
 	 * caption_side; box_sizing
 	 *
-	 * 11 bbbbbbbbbbbaaaaaaaaaaavvvvvvvvvw
+	 * 12 bbbbbbbbbbbaaaaaaaaaaavvvvvvvvvw
 	 * border_spacing; background_position; vertical_align; widows
 	 *
-	 * 12 tttttdddddcccccbbbbrrrreeeeoooos
-	 * text_decoration; display; cursor; break_inside; break_before;
-	 * break_after; border_top_style; stroke_opacity
-	 *
-	 * 13 ooojjjffflllcccbbbaaaiiiggguuttq
+	 * 13 ooojjjffflllcccbbbaaaiiiggguutts
 	 * overflow_x; justify_content; font_family; flex_direction; clear;
 	 * background_repeat; align_self; align_items; align_content;
-	 * unicode_bidi; table_layout; quotes
+	 * unicode_bidi; table_layout; stroke_opacity
 	 *
-	 * 14 bboorrddeeaaccpOimlgtswnGuRIDfAE
+	 * 14 bboorrddeeaaccqpOimlgtswnGuRIDfA
 	 * border_top_color; border_right_color; border_left_color;
 	 * border_collapse; border_bottom_color; background_color;
-	 * background_attachment; orphans; order; opacity; mask_image;
+	 * background_attachment; quotes; orphans; order; opacity; mask_image;
 	 * list_style_image; grid_template_rows; grid_template_columns;
 	 * grid_template_areas; grid_row_start; grid_row_end; grid_row;
 	 * grid_column_start; grid_column_end; grid_column; grid_auto_rows;
-	 * grid_auto_flow; grid_auto_columns; grid_area
+	 * grid_auto_flow; grid_auto_columns
 	 *
-	 * 15 flicorb.........................
-	 * flex_shrink; flex_grow; fill_opacity; counter_reset;
+	 * 15 gflicorb........................
+	 * grid_area; flex_shrink; flex_grow; fill_opacity; counter_reset;
 	 * counter_increment; color; background_image
 	 */
 	uint32_t bits[16];

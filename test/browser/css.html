@@ -79,6 +79,30 @@ test("getComputedStyle reports keyword and length properties", function () {
     assertEquals(cs.letterSpacing, "1px");
     assertEquals(cs.fontFamily, "\"Times New Roman\", serif");
 });
+test("cursor keywords retain their computed values", function () {
+    var element = document.getElementById("a");
+    var keywords = [
+        "auto", "default", "none", "context-menu", "help", "pointer",
+        "progress", "wait", "cell", "crosshair", "text", "vertical-text",
+        "alias", "copy", "move", "no-drop", "not-allowed", "e-resize",
+        "n-resize", "ne-resize", "nw-resize", "s-resize", "se-resize",
+        "sw-resize", "w-resize", "ew-resize", "ns-resize", "nesw-resize",
+        "nwse-resize", "col-resize", "row-resize", "all-scroll",
+        "zoom-in", "zoom-out", "grab", "grabbing"
+    ];
+    keywords.forEach(function (keyword) {
+        st.textContent = "#a { cursor: " + keyword + "; }";
+        assertEquals(getComputedStyle(element).cursor, keyword, keyword);
+    });
+    st.textContent = "#a { cursor: pointer; cursor: bogus; }";
+    assertEquals(getComputedStyle(element).cursor, "pointer", "invalid value");
+    st.textContent = "#p { cursor: ew-resize; } #n { cursor: inherit; }";
+    assertEquals(getComputedStyle(document.getElementById("n")).cursor,
+                 "ew-resize", "inherited cursor");
+    element.style.cursor = "GRAB";
+    assertEquals(getComputedStyle(element).cursor, "grab", "inline case");
+    element.style.removeProperty("cursor");
+});
 test("custom properties with UA defaults do not crash", function () {
     st.textContent = "#a { color: var(--missing); font-family: var(--missing), monospace; quotes: var(--missing); }";
     getComputedStyle(document.getElementById("a")).color;

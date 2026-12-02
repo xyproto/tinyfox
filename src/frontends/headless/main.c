@@ -389,7 +389,6 @@ static void headless_run(void)
 
 		default:
 			NSLOG(tinysurf, INFO, "Iterate non-blocking");
-			moutf(MOUT_GENERIC, "POLL TIMED %d", schedtm);
 			tv.tv_sec = schedtm / 1000; /* miliseconds to seconds */
 			tv.tv_usec = (schedtm % 1000) *
 				     1000; /* remainder to microseconds */

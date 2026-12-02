@@ -217,13 +217,10 @@ Responses
     a window.
 
 *   `GENERIC POLL BLOCKING`
-*   `GENERIC POLL TIMED` _%n%_
 
-    Headless reached a point where it could sleep waiting for
-    commands or scheduled timeouts.  No fetches nor redraws
-    were pending.  If there are no timeouts or other pending
-    jobs then this will be a BLOCKING poll, otherwise the number
-    given is in milliseconds.
+    Headless reached a point where it could sleep indefinitely waiting
+    for commands, with no pending timeouts or other jobs. Timed polls
+    are not currently reported.
 
 ### Window messages
 
