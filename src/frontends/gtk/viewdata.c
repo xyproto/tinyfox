@@ -658,9 +658,9 @@ static char *xdg_get_default_app(const char *path, const char *mimetype)
 
 			NSLOG(tinysurf,
 			      INFO,
-			      "Found line match for %s length %zu\n",
+			      "Found line match for %s length %llu\n",
 			      mimetype,
-			      rd);
+			      (unsigned long long)rd);
 			NSLOG(tinysurf, INFO, "Result %s", ret);
 
 			break;
@@ -722,7 +722,10 @@ static char *xdg_get_exec_cmd(const char *path, const char *desktop)
 
 			ret = strdup(line + SLEN("Exec="));
 
-			NSLOG(tinysurf, INFO, "Found Exec length %zu", rd);
+			NSLOG(tinysurf,
+			      INFO,
+			      "Found Exec length %llu",
+			      (unsigned long long)rd);
 			NSLOG(tinysurf, INFO, "Result %s", ret);
 
 			break;

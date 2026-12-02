@@ -638,6 +638,14 @@ int image_cache_snsummaryf(char *string, size_t size, const char *fmt)
 				 image_cache->var);                            \
 		break
 
+#define FMTSIZET(chr, var)                                                     \
+	case chr:                                                              \
+		slen += snprintf(string + slen,                                \
+				 size - slen,                                  \
+				 "%llu",                                       \
+				 (unsigned long long)image_cache->var);        \
+		break
+
 #define FMTPCHR(chr, fmt, var, div)                                            \
 	case chr:                                                              \
 		if (pct) {                                                     \
@@ -668,15 +676,15 @@ int image_cache_snsummaryf(char *string, size_t size, const char *fmt)
 				slen++;
 				break;
 
-				FMTCHR('a', PRIsizet, params.limit);
-				FMTCHR('b', PRIsizet, params.hysteresis);
-				FMTCHR('c', PRIsizet, total_bitmap_size);
+				FMTSIZET('a', params.limit);
+				FMTSIZET('b', params.hysteresis);
+				FMTSIZET('c', total_bitmap_size);
 				FMTCHR('d', "d", bitmap_count);
 				FMTCHR('e', "u", current_age / 1000);
-				FMTCHR('f', PRIsizet, max_bitmap_size);
+				FMTSIZET('f', max_bitmap_size);
 				FMTCHR('g', "d", max_bitmap_size_count);
 				FMTCHR('h', "d", max_bitmap_count);
-				FMTCHR('i', PRIsizet, max_bitmap_count_size);
+				FMTSIZET('i', max_bitmap_count_size);
 
 
 			case 'j':
@@ -832,8 +840,9 @@ int image_cache_snentryf(char *string,
 				if (centry->bitmap != NULL) {
 					slen += snprintf(string + slen,
 							 size - slen,
-							 "%" PRIsizet,
-							 centry->bitmap_size);
+							 "%llu",
+							 (unsigned long long)
+								 centry->bitmap_size);
 				} else {
 					slen += snprintf(string + slen,
 							 size - slen,

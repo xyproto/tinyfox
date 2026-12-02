@@ -210,7 +210,7 @@ hotlist_create_treeview_field_visits_data(struct hotlist_entry *e,
 			if (last_visited != NULL) {
 				len = strftime(last_visited,
 					       lvsize,
-					       "%a %b %e %H:%M:%S %Y",
+					       "%a %b %d %H:%M:%S %Y",
 					       lvtime);
 			}
 		}

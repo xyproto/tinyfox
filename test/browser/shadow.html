@@ -7,7 +7,7 @@ body { margin: 0; width: 600px; }
 #dsd { width: 999px; }
 </style></head>
 <body>
-<div id="dsd"><template shadowrootmode="open"><style>:host { display: block; width: 300px; } .box { width: 120px; } slot[name=hidden] { display: none; }</style><div class="box" id="inner"></div><slot name="first"></slot><slot></slot><slot name="hidden"></slot></template><span class="light" id="second">b</span><span class="light" id="first" slot="first">a</span><span class="light" id="hidden" slot="hidden">h</span></div>
+<div id="dsd"><template shadowrootmode="open"><style>:host { display: block; width: 300px; } .box { width: 120px; height: 10px; } slot[name=hidden] { display: none; }</style><div class="box" id="inner"></div><slot name="first"></slot><slot></slot><slot name="hidden"></slot></template><span class="light" id="second">b</span><span class="light" id="first" slot="first">a</span><span class="light" id="hidden" slot="hidden">h</span></div>
 <div class="box" id="outside"></div>
 <div id="cond"><template shadowrootmode="open"><style>:host(:not([loaded])) slot { display: none; } :host(.wide) { display: block; width: 200px; }</style><slot></slot></template><span class="light" id="condchild">c</span></div>
 <div id="fallback"><template shadowrootmode="open"><slot><span class="light" id="fb">fallback</span></slot></template></div>

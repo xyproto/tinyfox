@@ -1177,6 +1177,7 @@ static TCase *urldb_cookie_case_create(void)
 /**
  * Test urldb_add_url asserting on NULL.
  */
+#ifndef _WIN32
 START_TEST(urldb_api_add_url_assert_test)
 {
 	bool res;
@@ -1184,6 +1185,7 @@ START_TEST(urldb_api_add_url_assert_test)
 	ck_assert(res == true);
 }
 END_TEST
+#endif
 
 
 /**

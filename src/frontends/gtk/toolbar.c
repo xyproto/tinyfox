@@ -53,6 +53,8 @@
 #include "gtk/throbber.h"
 #include "gtk/scaffolding.h"
 #include "gtk/window.h"
+
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 #include "gtk/compat.h"
 #include "gtk/resources.h"
 #include "gtk/schedule.h"
@@ -1161,6 +1163,7 @@ toolbar_navigate_to_url(struct nsgtk_toolbar *tb, const char *urltxt)
 
 	return res;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 /**

@@ -1409,7 +1409,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	datasize -= use;
 
 	/* object size */
-	use = snprintf(op, datasize, "%" PRIsizet, object->source_len);
+	use = snprintf(op, datasize, "%llu",
+		       (unsigned long long)object->source_len);
 	if (use < 0) {
 		goto operror;
 	}
@@ -1444,7 +1445,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	datasize -= use;
 
 	/* number of headers */
-	use = snprintf(op, datasize, "%" PRIsizet, object->num_headers);
+	use = snprintf(op, datasize, "%llu",
+		       (unsigned long long)object->num_headers);
 	if (use < 0) {
 		goto operror;
 	}
@@ -1472,7 +1474,8 @@ static nserror llcache_serialise_metadata(llcache_object *object,
 	}
 
 	/* number of DER formatted ssl certificates */
-	use = snprintf(op, datasize, "%" PRIsizet, cert_chain_depth);
+	use = snprintf(op, datasize, "%llu",
+		       (unsigned long long)cert_chain_depth);
 	if (use < 0) {
 		goto operror;
 	}
@@ -1569,6 +1572,7 @@ static nserror llcache_process_metadata(llcache_object *object)
 	int lnsize;
 
 	size_t source_length;
+	unsigned long long parsed_size;
 	time_t request_time;
 	time_t response_time;
 	time_t completion_time;
@@ -1640,10 +1644,12 @@ static nserror llcache_process_metadata(llcache_object *object)
 	lnsize = strlen(ln);
 	remaining -= lnsize + 1;
 
-	if ((lnsize < 1) || (sscanf(ln, "%" PRIsizet, &source_length) != 1)) {
+	if ((lnsize < 1) || (sscanf(ln, "%llu", &parsed_size) != 1) ||
+	    (parsed_size > SIZE_MAX)) {
 		res = NSERROR_INVALID;
 		goto format_error;
 	}
+	source_length = (size_t)parsed_size;
 
 
 	/* metadata line 3 is the time of request */
@@ -1685,10 +1691,12 @@ static nserror llcache_process_metadata(llcache_object *object)
 	lnsize = strlen(ln);
 	remaining -= lnsize + 1;
 
-	if ((lnsize < 1) || (sscanf(ln, "%" PRIsizet, &num_headers) != 1)) {
+	if ((lnsize < 1) || (sscanf(ln, "%llu", &parsed_size) != 1) ||
+	    (parsed_size > SIZE_MAX)) {
 		res = NSERROR_INVALID;
 		goto format_error;
 	}
+	num_headers = (size_t)parsed_size;
 
 	/* read headers */
 	for (hloop = 0; hloop < num_headers; hloop++) {
@@ -1714,10 +1722,12 @@ static nserror llcache_process_metadata(llcache_object *object)
 	lnsize = strlen(ln);
 	remaining -= lnsize + 1;
 
-	if ((lnsize < 1) || (sscanf(ln, "%" PRIsizet, &ssl_cert_count) != 1)) {
+	if ((lnsize < 1) || (sscanf(ln, "%llu", &parsed_size) != 1) ||
+	    (parsed_size > SIZE_MAX)) {
 		res = NSERROR_INVALID;
 		goto format_error;
 	}
+	ssl_cert_count = (size_t)parsed_size;
 
 	if (ssl_cert_count == 0) {
 		goto skip_ssl_certificates;
@@ -3087,10 +3097,10 @@ static void llcache_persist(void *p)
 
 		NSLOG(llcache,
 		      DEBUG,
-		      "Wrote %" PRIsizet " bytes in %lums bw:%lu %s",
-		      written,
+		      "Wrote %llu bytes in %lums bw:%llu %s",
+		      (unsigned long long)written,
 		      elapsed,
-		      (written * 1000) / elapsed,
+		      (unsigned long long)((written * 1000) / elapsed),
 		      nsurl_access(lst[idx]->url));
 
 		/* check to for the time quantum or the size

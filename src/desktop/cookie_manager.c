@@ -261,7 +261,7 @@ cookie_manager_field_builder_time(enum cookie_manager_field field,
 		if (value != NULL) {
 			fdata->value = value;
 			fdata->value_len = strftime(
-				value, vsize, "%a %b %e %H:%M:%S %Y", ftime);
+				value, vsize, "%a %b %d %H:%M:%S %Y", ftime);
 		}
 	}
 

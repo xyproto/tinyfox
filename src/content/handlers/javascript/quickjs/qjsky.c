@@ -49,6 +49,7 @@
 #include "html/box.h"
 #include "html/box_construct.h"
 #include "html/box_inspect.h"
+#include "html/css.h"
 #include "html/form_internal.h"
 #include "tinysurf/browser_window.h"
 #include "tinysurf/window.h"
@@ -4428,6 +4429,29 @@ static JSValue qjsky_native_shadow_host(JSContext *ctx,
 	return qjsky_native_node_result(ctx, (struct dom_node *)host);
 }
 
+static JSValue qjsky_native_shadow_styles(JSContext *ctx,
+					  JSValueConst this_val,
+					  int argc,
+					  JSValueConst *argv)
+{
+	node_private_t *root = qjsky_private(ctx, argv[0], QJSKY_IFACE_NODE);
+	html_content *htmlc;
+	dom_node_type type;
+
+	if (root == NULL ||
+	    dom_node_get_node_type(root->node, &type) != DOM_NO_ERR ||
+	    type != DOM_DOCUMENT_FRAGMENT_NODE) {
+		return JS_ThrowTypeError(ctx, "not a shadow root");
+	}
+	htmlc = qjsky_node_htmlc(root->node);
+	if (htmlc != NULL) {
+		return JS_NewUint32(
+			ctx,
+			html_css_process_shadow_styles(htmlc, root->node));
+	}
+	return JS_NewUint32(ctx, 0);
+}
+
 static JSValue qjsky_native_compare_points(JSContext *ctx,
 					   JSValueConst this_val,
 					   int argc,
@@ -5066,6 +5090,7 @@ static JSValue qjsky_native_object(JSContext *ctx)
 		{"shadowAttach", qjsky_native_shadow_attach, 1},
 		{"shadowRoot", qjsky_native_shadow_root, 1},
 		{"shadowHost", qjsky_native_shadow_host, 1},
+		{"shadowStyles", qjsky_native_shadow_styles, 1},
 		{"language", qjsky_native_language, 0},
 		{"random", qjsky_native_random, 1},
 		{"storageRead", qjsky_native_storage_read, 1},

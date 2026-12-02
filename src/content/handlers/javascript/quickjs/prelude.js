@@ -4754,6 +4754,12 @@
         return state;
     }
 
+    function observeShadowStyles(root) {
+        root.addEventListener("DOMSubtreeModified", function () {
+            native.shadowStyles(root);
+        });
+    }
+
     define(Element.prototype, "attachShadow", function (init) {
         var mode = init === undefined || init === null ? undefined : init.mode;
         if (mode !== "open" && mode !== "closed") {
@@ -4773,6 +4779,7 @@
                 existing.removeChild(existing.firstChild);
             }
             state.declarative = false;
+            observeShadowStyles(existing);
             return asShadowRoot(existing);
         }
         var root = native.shadowAttach(this);
@@ -4780,6 +4787,7 @@
             throw new DOMException("Shadow root cannot be created", "NotSupportedError");
         }
         shadowModes.set(root, { mode: mode, declarative: false, delegatesFocus: !!init.delegatesFocus });
+        observeShadowStyles(root);
         return asShadowRoot(root);
     });
     defineGetter(Element.prototype, "shadowRoot", function () {
@@ -4824,6 +4832,7 @@
             this.removeChild(this.firstChild);
         }
         this.appendChild(t.content);
+        native.shadowStyles(this);
     });
     define(ShadowRoot.prototype, "setHTMLUnsafe", function (html) {
         this.innerHTML = html;

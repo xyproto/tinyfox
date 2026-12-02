@@ -56,7 +56,14 @@ struct download_context {
  */
 static char *download_parse_filename(const char *filename)
 {
-	const char *slash = strrchr(filename, '/');
+	const char *slash;
+
+	if (filename == NULL)
+		return NULL;
+	if (filename[0] == '\0')
+		return strdup(filename);
+
+	slash = strrchr(filename, '/');
 
 	if (slash != NULL)
 		slash++;

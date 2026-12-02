@@ -147,6 +147,7 @@ START_TEST(squash_whitespace_test)
 }
 END_TEST
 
+#ifndef _WIN32
 START_TEST(squash_whitespace_api_test)
 {
 	char *res_str;
@@ -157,6 +158,7 @@ START_TEST(squash_whitespace_api_test)
 	free(res_str);
 }
 END_TEST
+#endif
 
 static TCase *squash_whitespace_case_create(void)
 {

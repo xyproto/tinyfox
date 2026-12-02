@@ -357,8 +357,8 @@ setter Element::innerHTML()
 	struct dom_document *doc = NULL;
 	struct dom_document_fragment *fragment = NULL;
 	dom_exception exc;
-	struct dom_node *child = NULL, *html = NULL, *body = NULL;
-	struct dom_nodelist *bodies = NULL;
+	struct dom_node *child = NULL, *html = NULL, *head = NULL, *body = NULL;
+	struct dom_nodelist *heads = NULL, *bodies = NULL;
 
 	s = JS_ToCStringLen(ctx, &size, argv[0]);
 	if (s == NULL) return JS_EXCEPTION;
@@ -416,6 +416,28 @@ setter Element::innerHTML()
 	exc = dom_nodelist_item(bodies, 0, &body);
 	if (exc != DOM_NO_ERR) goto out;
 
+	exc = dom_element_get_elements_by_tag_name(html, corestring_dom_HEAD, &heads);
+	if (exc != DOM_NO_ERR) goto out;
+
+	exc = dom_nodelist_item(heads, 0, &head);
+	if (exc != DOM_NO_ERR) goto out;
+
+	exc = dom_node_get_first_child(head, &child);
+	if (exc != DOM_NO_ERR) goto out;
+	while (child != NULL) {
+		struct dom_node *cref;
+		exc = dom_node_remove_child(head, child, &cref);
+		if (exc != DOM_NO_ERR) goto out;
+		dom_node_unref(cref);
+		exc = dom_node_append_child(priv->parent.node, child, &cref);
+		if (exc != DOM_NO_ERR) goto out;
+		dom_node_unref(cref);
+		dom_node_unref(child);
+		child = NULL;
+		exc = dom_node_get_first_child(head, &child);
+		if (exc != DOM_NO_ERR) goto out;
+	}
+
 	exc = dom_node_get_first_child(body, &child);
 	if (exc != DOM_NO_ERR) goto out;
 	while (child != NULL) {
@@ -450,6 +472,12 @@ out:
 	}
 	if (bodies != NULL) {
 		dom_nodelist_unref(bodies);
+	}
+	if (heads != NULL) {
+		dom_nodelist_unref(heads);
+	}
+	if (head != NULL) {
+		dom_node_unref(head);
 	}
 	if (body != NULL) {
 		dom_node_unref(body);

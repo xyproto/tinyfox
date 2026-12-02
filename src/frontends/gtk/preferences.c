@@ -37,6 +37,8 @@
 #include "gtk/resources.h"
 #include "gtk/preferences.h"
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+
 /* private prefs */
 struct ppref {
 	/** dialog handle created when window first accessed */
@@ -1111,3 +1113,4 @@ GtkWidget *nsgtk_preferences(struct browser_window *bw, GtkWindow *parent)
 
 	return GTK_WIDGET(priv->dialog);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS

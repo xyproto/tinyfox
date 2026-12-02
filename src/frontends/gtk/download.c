@@ -40,6 +40,8 @@
 #include "gtk/resources.h"
 #include "gtk/download.h"
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+
 #define UPDATE_RATE 500 /* In milliseconds */
 
 struct download_context;
@@ -1049,3 +1051,4 @@ void nsgtk_download_show(GtkWindow *parent)
 	gtk_window_set_transient_for(dl_ctx.window, dl_ctx.parent);
 	gtk_window_present(dl_ctx.window);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS

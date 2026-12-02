@@ -38,6 +38,8 @@
 #include "gtk/window.h"
 #include "gtk/completion.h"
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+
 GtkListStore *nsgtk_completion_list;
 
 struct nsgtk_completion_ctx {
@@ -219,3 +221,4 @@ nsgtk_completion_connect_signals(GtkEntry *entry,
 
 	return NSERROR_OK;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS

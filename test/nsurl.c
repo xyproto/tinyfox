@@ -827,6 +827,8 @@ START_TEST(nsurl_ref_test)
 END_TEST
 
 
+/* These death tests are unavailable on Windows because Check needs fork. */
+#ifndef _WIN32
 /**
  * check creation asserts on NULL parameter
  */
@@ -1187,6 +1189,7 @@ START_TEST(nsurl_api_assert_parent_test)
 }
 END_TEST
 
+#endif
 
 /* parent test case */
 
