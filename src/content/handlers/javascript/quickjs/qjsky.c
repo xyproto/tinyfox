@@ -1719,6 +1719,24 @@ struct html_content *qjsky_node_htmlc(struct dom_node *node)
 	return htmlc;
 }
 
+static struct html_content *qjsky_flush_node_layout(struct dom_node *node)
+{
+	struct html_content *htmlc = qjsky_node_htmlc(node);
+
+	if (htmlc != NULL && htmlc->bw != NULL && htmlc->bw->parent != NULL &&
+	    htmlc->bw->box != NULL && htmlc->bw->box->node != NULL) {
+		dom_node *frame = dom_node_ref(htmlc->bw->box->node);
+
+		qjsky_flush_node_layout(frame);
+		dom_node_unref(frame);
+		htmlc = qjsky_node_htmlc(node);
+	}
+	if (htmlc != NULL) {
+		html_flush_layout(htmlc);
+	}
+	return htmlc;
+}
+
 void qjsky_node_state_changed(struct dom_node *node)
 {
 	struct html_content *htmlc = qjsky_node_htmlc(node);
@@ -1736,7 +1754,7 @@ bool qjsky_node_boxes(struct dom_node *node,
 	int x, y;
 
 	if (node != NULL) {
-		html_flush_layout(qjsky_node_htmlc(node));
+		qjsky_flush_node_layout(node);
 	}
 	if (node == NULL || (box = box_for_node(node)) == NULL) {
 		return false;
@@ -2761,15 +2779,13 @@ JSValue qjsky_computed_style(JSContext *ctx, struct dom_node *node)
 	struct box *box;
 	const css_computed_style *style;
 	css_select_results *selected = NULL;
-	struct html_content *htmlc = qjsky_node_htmlc(node);
+	struct html_content *htmlc;
 	char buf[64];
 
 	if (JS_IsException(values)) {
 		return values;
 	}
-	if (htmlc != NULL) {
-		html_flush_layout(htmlc);
-	}
+	htmlc = qjsky_flush_node_layout(node);
 	box = node != NULL ? box_for_node(node) : NULL;
 	style = box != NULL ? box->style : NULL;
 	if (style == NULL && node != NULL && htmlc != NULL) {

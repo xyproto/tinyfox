@@ -1,0 +1,54 @@
+<!doctype html>
+<script src="harness.js"></script>
+<style id="frame-style"></style>
+<iframe id="frame" src="fixtures/media-viewport.htm"
+        style="width: 0; height: 0"></iframe>
+<script>
+var frame = document.getElementById("frame");
+function checkFrame() {
+    if (!frame.contentDocument ||
+        !frame.contentDocument.getElementById("target")) {
+        setTimeout(checkFrame, 50);
+        return;
+    }
+    test("iframe media queries follow synchronous viewport changes", function () {
+        var doc = frame.contentDocument;
+        var target = doc.getElementById("target");
+        function transform() {
+            return doc.defaultView.getComputedStyle(target).textTransform;
+        }
+        assertEquals(transform(), "none", "initial viewport");
+        frame.style.width = "100px";
+        frame.style.height = "100px";
+        assertEquals(transform(), "uppercase", "expanded viewport");
+        frame.style.height = "0px";
+        assertEquals(transform(), "none", "height-only resize");
+        frame.style.height = "100px";
+        assertEquals(transform(), "uppercase", "height restored");
+        frame.style.width = "0px";
+        assertEquals(transform(), "none", "width-only resize");
+        frame.removeAttribute("style");
+        document.getElementById("frame-style").textContent =
+            "#frame { width: 400px; height: 150px; }";
+        assertEquals(getComputedStyle(frame).width, "400px", "frame stylesheet width");
+        assertEquals(getComputedStyle(frame).height, "150px", "frame stylesheet height");
+        assertEquals(transform(), "uppercase", "stylesheet resize");
+        assertEquals(doc.defaultView.getComputedStyle(
+            doc.getElementById("aspect")).textTransform,
+            "uppercase", "orientation and aspect ratio");
+        document.getElementById("frame-style").textContent =
+            "#frame { width: 150px; height: 400px; }";
+        assertEquals(doc.defaultView.getComputedStyle(
+            doc.getElementById("aspect")).textTransform,
+            "none", "portrait orientation");
+    });
+    test("removing an iframe during a pending parent rebuild is safe", function () {
+        var target = frame.contentDocument.getElementById("target");
+        frame.parentNode.removeChild(frame);
+        getComputedStyle(target).display;
+        assertEquals(frame.isConnected, false);
+    });
+    done();
+}
+setTimeout(checkFrame, 50);
+</script>

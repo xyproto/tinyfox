@@ -1200,6 +1200,8 @@ static void html_reformat(struct content *c, int width, int height)
 {
 	html_content *htmlc = (html_content *)c;
 	struct box *layout;
+	css_fixed viewport_width, viewport_height;
+	bool viewport_changed;
 	uint64_t ms_before;
 	uint64_t ms_after;
 	uint64_t ms_interval;
@@ -1208,10 +1210,26 @@ static void html_reformat(struct content *c, int width, int height)
 
 	htmlc->reflowing = true;
 
-	htmlc->unit_len_ctx.viewport_width = css_unit_device2css_px(
-		INTTOFIX(width), htmlc->unit_len_ctx.device_dpi);
-	htmlc->unit_len_ctx.viewport_height = css_unit_device2css_px(
+	viewport_width = css_unit_device2css_px(INTTOFIX(width),
+						htmlc->unit_len_ctx.device_dpi);
+	viewport_height = css_unit_device2css_px(
 		INTTOFIX(height), htmlc->unit_len_ctx.device_dpi);
+	viewport_changed = htmlc->media.width != viewport_width ||
+			   htmlc->media.height != viewport_height;
+	if (viewport_changed) {
+		htmlc->media.width = viewport_width;
+		htmlc->media.height = viewport_height;
+		htmlc->media.aspect_ratio = viewport_height > 0
+						    ? FDIV(viewport_width,
+							   viewport_height)
+						    : 0;
+		htmlc->media.orientation =
+			viewport_width > viewport_height
+				? CSS_MEDIA_ORIENTATION_LANDSCAPE
+				: CSS_MEDIA_ORIENTATION_PORTRAIT;
+	}
+	htmlc->unit_len_ctx.viewport_width = viewport_width;
+	htmlc->unit_len_ctx.viewport_height = viewport_height;
 	htmlc->unit_len_ctx.root_style = htmlc->layout->style;
 
 	layout_document(htmlc, width, height);
@@ -1235,6 +1253,9 @@ static void html_reformat(struct content *c, int width, int height)
 
 	htmlc->reflowing = false;
 	htmlc->had_initial_layout = true;
+	if (viewport_changed) {
+		html_schedule_rebuild(htmlc);
+	}
 
 	/* The layout is now valid, so a text control that requested
 	 * autofocus can be given the input focus.  Placing the caret at
@@ -1480,6 +1501,11 @@ html_attach_iframes(html_content *htmlc, dom_node **nodes, int count)
 	for (cur = htmlc->iframe; cur != NULL; cur = cur->next, j++) {
 		if (fresh[j]) {
 			browser_window_navigate_iframe(bw, windows[j], cur);
+		} else if (windows[j]->current_content != NULL) {
+			browser_window_reformat(windows[j],
+						true,
+						cur->box->width,
+						cur->box->height);
 		}
 	}
 	free(fresh);
@@ -1692,6 +1718,17 @@ static void html_destroy(struct content *c)
 	}
 
 	if (html->document != NULL) {
+		void *old_data = NULL;
+		if (dom_node_set_user_data(
+			    html->document,
+			    corestring_dom___ns_key_html_content_data,
+			    NULL,
+			    NULL,
+			    &old_data) != DOM_NO_ERR) {
+			NSLOG(tinysurf,
+			      ERROR,
+			      "Unable to clear HTML content data");
+		}
 		dom_node_unref(html->document);
 		html->document = NULL;
 	}
