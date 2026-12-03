@@ -17,6 +17,9 @@ set(NSURL_SOURCES
   ${SRC}/utils/punycode.c)
 
 set(nsurl_SRCS ${NSURL_SOURCES} ${SRC}/utils/corestrings.c log.c nsurl.c)
+set(searchweb_SRCS ${NSURL_SOURCES} ${SRC}/utils/corestrings.c
+  ${SRC}/utils/nsoption.c ${SRC}/utils/url.c ${SRC}/desktop/searchweb.c
+  log.c searchweb.c)
 set(urldbtest_SRCS ${NSURL_SOURCES}
   ${SRC}/utils/bloom.c ${SRC}/utils/nsoption.c ${SRC}/utils/corestrings.c
   ${SRC}/utils/time.c ${SRC}/utils/hashtable.c ${SRC}/utils/messages.c
@@ -45,7 +48,7 @@ endif()
 target_include_directories(malloc_fig PRIVATE ${PROJECT_SOURCE_DIR})
 target_link_libraries(malloc_fig PRIVATE ${CMAKE_DL_LIBS})
 
-set(TESTS nsurl urldbtest bloom hashtable hashmap urlescape utils time
+set(TESTS nsurl searchweb urldbtest bloom hashtable hashmap urlescape utils time
   mimesniff)
 foreach(test ${TESTS})
   add_executable(test_${test} ${${test}_SRCS})
@@ -74,6 +77,8 @@ foreach(test ${TESTS})
     ZLIB::ZLIB PkgConfig::CHECK $<$<PLATFORM_ID:Windows>:ws2_32>)
   add_test(NAME ${test} COMMAND test_${test} WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 endforeach()
+target_include_directories(test_searchweb PRIVATE ${PROJECT_BINARY_DIR}/src/gen)
+target_sources(test_searchweb PRIVATE ${PROJECT_BINARY_DIR}/src/gen/search_engines.inc)
 target_link_libraries(test_hashmap PRIVATE malloc_fig)
 if(WIN32)
   target_link_options(test_hashmap PRIVATE -Wl,--wrap=malloc)

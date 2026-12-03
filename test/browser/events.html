@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Events</title><script src="harness.js"></script></head>
 <body><script>
+test("navigator identifies as desktop Firefox on Linux", function () {
+    assertEquals(navigator.userAgent,
+        "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0");
+    assertEquals(navigator.appVersion, "5.0 (X11)");
+    assertEquals(navigator.platform, "Linux x86_64");
+    assertEquals(navigator.appName, "Netscape");
+    assertEquals(navigator.product, "Gecko");
+    assertEquals(navigator.vendor, "");
+});
 test("event constructors", function () {
     ["FocusEvent", "ErrorEvent", "MessageEvent", "PopStateEvent", "InputEvent", "WheelEvent",
      "HashChangeEvent", "ProgressEvent", "SubmitEvent", "CloseEvent"].forEach(function (name) {

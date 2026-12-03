@@ -51,6 +51,10 @@ struct search_context;
 struct selection;
 struct nsurl;
 struct plot_font_style;
+struct dom_node;
+
+/** Dispatch an iframe's load event in its parent document. */
+void html_fire_iframe_load(struct hlcache_handle *h, struct dom_node *node);
 
 /**
  * Container for stylesheets used by an HTML document

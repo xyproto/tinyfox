@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Run self-checking HTML test pages in the headless headless frontend.
+# Run self-checking HTML test pages in the headless frontend.
+# A page can log "TEST CLICK x y" to request a native left-button click.
 
 import argparse
 import os
@@ -53,6 +54,10 @@ def run_page(headless, page, timeout):
             message = line.split(LOG_MARKER, 1)[1]
             if message.startswith("TEST DONE"):
                 done = True
+            elif message.startswith("TEST CLICK "):
+                x, y = map(int, message[11:].split())
+                send("WINDOW CLICK WIN 0 X %d Y %d BUTTON LEFT KIND SINGLE" %
+                     (x, y))
             elif message.startswith("TEST "):
                 results.append(message[5:])
         elif "Uncaught" in line or "scripting-error" in line or "AddressSanitizer" in line or "runtime error" in line:

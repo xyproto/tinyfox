@@ -4057,6 +4057,7 @@ static void qjsky_fetch_cb(const fetch_msg *msg, void *p)
 		break;
 	case FETCH_TIMEDOUT:
 	case FETCH_ERROR:
+	case FETCH_DNS_ERROR:
 	case FETCH_CERT_ERR:
 	case FETCH_SSL_ERR:
 		f->fetch = NULL;
@@ -5004,9 +5005,18 @@ static JSValue qjsky_native_window_id(JSContext *ctx,
 				      JSValueConst *argv)
 {
 	struct browser_window *bw = qjsky_thread(ctx)->window_priv->win;
-	int kind, index;
+	int kind, index, relative_id;
 
-	if (bw == NULL || JS_ToInt32(ctx, &kind, argv[0]) < 0) {
+	if (JS_ToInt32(ctx, &kind, argv[0]) < 0) {
+		return JS_EXCEPTION;
+	}
+	if (argc > 2) {
+		if (JS_ToInt32(ctx, &relative_id, argv[2]) < 0) {
+			return JS_EXCEPTION;
+		}
+		bw = qjsky_frame_window_bw(relative_id);
+	}
+	if (bw == NULL) {
 		return JS_NewInt32(ctx, -1);
 	}
 	switch (kind) {
@@ -5043,11 +5053,29 @@ static JSValue qjsky_native_window_id(JSContext *ctx,
 		    index >= bw->iframe_count) {
 			bw = NULL;
 		} else {
-			bw = bw->iframes[index];
+			bw = bw->iframes[bw->iframe_count - index - 1];
 		}
 		break;
 	case 5:
 		return JS_NewInt32(ctx, bw->iframe_count);
+	case 6: {
+		const char *name = JS_ToCString(ctx, argv[1]);
+		struct browser_window *child = NULL;
+
+		if (name == NULL) {
+			return JS_EXCEPTION;
+		}
+		for (int i = bw->iframe_count - 1; i >= 0; i--) {
+			if (bw->iframes[i]->name != NULL &&
+			    strcmp(bw->iframes[i]->name, name) == 0) {
+				child = bw->iframes[i];
+				break;
+			}
+		}
+		JS_FreeCString(ctx, name);
+		bw = child;
+		break;
+	}
 	default:
 		bw = NULL;
 		break;
@@ -5133,7 +5161,7 @@ static JSValue qjsky_native_object(JSContext *ctx)
 		{"storageWrite", qjsky_native_storage_write, 2},
 		{"sessionRead", qjsky_native_session_read, 1},
 		{"sessionWrite", qjsky_native_session_write, 2},
-		{"windowId", qjsky_native_window_id, 2},
+		{"windowId", qjsky_native_window_id, 3},
 		{"postFrame", qjsky_native_post_frame, 6},
 	};
 	JSValue obj = JS_NewObject(ctx);
@@ -5500,10 +5528,32 @@ out:
 void js_event_cleanup(jsthread *thread, struct dom_event *evt)
 {
 	JSValue obj;
+	dom_string *type = NULL;
+	bool trusted = false, prevented = false;
 
 	assert(thread);
 	if (thread->ctx == NULL) {
 		return;
+	}
+	/* Native label clicks must activate their associated control even
+	 * when the control has no layout box (for example display:none). */
+	if (!thread->pending_destroy &&
+	    dom_event_get_type(evt, &type) == DOM_NO_ERR && type != NULL) {
+		if (dom_string_isequal(type, corestring_dom_click) &&
+		    dom_event_get_is_trusted(evt, &trusted) == DOM_NO_ERR &&
+		    trusted &&
+		    dom_event_is_default_prevented(evt, &prevented) == DOM_NO_ERR &&
+		    !prevented) {
+			JSValue activate = JS_GetPropertyStr(thread->ctx,
+				thread->generics, "activateLabel");
+			JSValue event = qjsky_event(thread->ctx, evt);
+			JS_FreeValue(thread->ctx,
+				qjsky_call(thread->ctx, activate, JS_UNDEFINED,
+					   1, &event, false));
+			JS_FreeValue(thread->ctx, event);
+			JS_FreeValue(thread->ctx, activate);
+		}
+		dom_string_unref(type);
 	}
 	obj = qjsky_map_take(&thread->events, evt);
 	JS_FreeValue(thread->ctx, obj);

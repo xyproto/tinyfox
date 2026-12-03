@@ -30,12 +30,12 @@ getter Navigator::appName()
 
 getter Navigator::appVersion()
 %{
-	return JS_NewString(ctx, "3.4");
+	return JS_NewString(ctx, "5.0 (X11)");
 %}
 
 getter Navigator::platform()
 %{
-	return JS_NewString(ctx, "");
+	return JS_NewString(ctx, "Linux x86_64");
 %}
 
 getter Navigator::product()

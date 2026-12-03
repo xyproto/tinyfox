@@ -1402,6 +1402,17 @@ static nserror mouse_action_drag_none(html_content *html,
 		return res;
 	}
 
+	/* Embedded documents dispatch their own events after forwarding. */
+	if (mas.iframe == NULL && mas.html_object.box == NULL) {
+		if (mouse & BROWSER_MOUSE_PRESS_1) {
+			fire_dom_mouse_event(corestring_dom_mousedown,
+					     mas.node, bw, x, y, 0);
+		} else if (mouse & BROWSER_MOUSE_CLICK_1) {
+			fire_dom_mouse_event(corestring_dom_mouseup,
+					     mas.node, bw, x, y, 0);
+		}
+	}
+
 	if (mouse & BROWSER_MOUSE_CLICK_4) {
 		mas.result.action = ACTION_BACK;
 	} else if (mouse & BROWSER_MOUSE_CLICK_5) {
@@ -1458,7 +1469,8 @@ static nserror mouse_action_drag_none(html_content *html,
 	}
 
 	/* fire dom click event */
-	if (mouse & BROWSER_MOUSE_CLICK_1) {
+	if ((mouse & BROWSER_MOUSE_CLICK_1) &&
+	    mas.result.action != ACTION_NOSEND) {
 		fire_dom_mouse_event(
 			corestring_dom_click, mas.node, bw, x, y, 0);
 	}

@@ -134,9 +134,9 @@ int genb_fclose_tmp(FILE *filef_tmp, const char *fname)
 	} else {
 		rewind(filef_tmp);
 
-		frd = fread(fbuf, 1, 1024, filef);
-		while (frd != 0) {
-			trd = fread(tbuf, 1, frd, filef_tmp);
+		do {
+			frd = fread(fbuf, 1, sizeof(fbuf), filef);
+			trd = fread(tbuf, 1, sizeof(tbuf), filef_tmp);
 			if ((trd != frd) || (memcmp(tbuf, fbuf, trd) != 0)) {
 				/* file doesnt match */
 				fclose(filef_tmp);
@@ -147,9 +147,7 @@ int genb_fclose_tmp(FILE *filef_tmp, const char *fname)
 
 				goto close_done;
 			}
-
-			frd = fread(fbuf, 1, 1024, filef);
-		}
+		} while (frd != 0);
 
 		/* was the same kill temporary file */
 		fclose(filef_tmp);

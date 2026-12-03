@@ -49,6 +49,7 @@
 #include "content/content_debug.h"
 
 #include "html/html.h"
+#include "html/box.h"
 #include "html/form_internal.h"
 #include "javascript/js.h"
 
@@ -921,6 +922,9 @@ static nserror browser_window_content_ready(struct browser_window *bw)
  */
 static bool browser_window_loaded(struct browser_window *bw)
 {
+	if (bw->iframe_load_pending) {
+		return false;
+	}
 	if (bw->loading_content != NULL) {
 		return false;
 	}
@@ -939,6 +943,51 @@ static bool browser_window_loaded(struct browser_window *bw)
 	       html_load_fired(bw->current_content);
 }
 
+static void browser_window_check_load(struct browser_window *bw);
+
+static void browser_window_check_load_scheduled(void *p)
+{
+	browser_window_check_load(p);
+}
+
+static void browser_window_iframe_load(void *p)
+{
+	struct browser_window *bw = p;
+	struct browser_window *parent = bw->parent;
+	nserror error;
+
+	bw->iframe_load_pending = false;
+	if (parent != NULL) {
+		error = guit->misc->schedule(
+			0, browser_window_check_load_scheduled, parent);
+		if (error != NSERROR_OK) {
+			NSLOG(tinysurf, ERROR,
+			      "Unable to schedule parent load check: %d", error);
+		}
+	}
+	if (parent != NULL && parent->current_content != NULL &&
+	    bw->box != NULL && bw->box->node != NULL &&
+	    content_get_type(parent->current_content) == CONTENT_HTML) {
+		html_fire_iframe_load(parent->current_content, bw->box->node);
+	}
+}
+
+static void browser_window_queue_iframe_load(struct browser_window *bw)
+{
+	nserror error;
+
+	if (bw->browser_window_type != BROWSER_WINDOW_IFRAME ||
+	    bw->iframe_load_queued || bw->current_content == NULL)
+		return;
+	error = guit->misc->schedule(0, browser_window_iframe_load, bw);
+	if (error == NSERROR_OK) {
+		bw->iframe_load_queued = true;
+		bw->iframe_load_pending = true;
+	} else {
+		NSLOG(tinysurf, ERROR, "Unable to schedule iframe load: %d", error);
+	}
+}
+
 static void browser_window_check_load(struct browser_window *bw)
 {
 	for (; bw != NULL; bw = bw->parent) {
@@ -947,6 +996,9 @@ static void browser_window_check_load(struct browser_window *bw)
 			if (!browser_window_loaded(bw)) {
 				return;
 			}
+			browser_window_queue_iframe_load(bw);
+			if (bw->iframe_load_pending)
+				return;
 			continue;
 		}
 		if (content_get_status(bw->current_content) !=
@@ -966,6 +1018,9 @@ static void browser_window_check_load(struct browser_window *bw)
 			}
 		}
 		html_fire_load(bw->current_content);
+		browser_window_queue_iframe_load(bw);
+		if (bw->iframe_load_pending)
+			return;
 	}
 }
 
@@ -1443,6 +1498,70 @@ static nserror browser_window__handle_error(struct browser_window *bw,
 	nserror code = event->data.errordata.errorcode;
 	nserror res;
 	nsurl *url = hlcache_handle_get_url(c);
+	nsurl *retry = NULL;
+
+	if (c == bw->loading_content && bw->parent == NULL &&
+	    code == NSERROR_HOST_NOT_FOUND &&
+	    (bw->loading_parameters.flags & BW_NAVIGATE_TRY_WWW) != 0 &&
+	    bw->loading_parameters.url != NULL &&
+	    nsurl_compare(url,
+			  bw->loading_parameters.url,
+			  NSURL_COMPLETE & ~NSURL_FRAGMENT)) {
+		lwc_string *host = nsurl_get_component(url, NSURL_HOST);
+		lwc_string *user = nsurl_get_component(url, NSURL_USERNAME);
+		const char *address = nsurl_access(bw->loading_parameters.url);
+		const char *authority = strstr(address, "://");
+		bool numeric_host = true;
+		size_t i;
+		if (host != NULL) {
+			for (i = 0; i < lwc_string_length(host); i++) {
+				char ch = lwc_string_data(host)[i];
+				if ((ch < '0' || ch > '9') && ch != '.') {
+					numeric_host = false;
+					break;
+				}
+			}
+		}
+		if (host != NULL && user == NULL && authority != NULL &&
+		    !numeric_host &&
+		    memchr(lwc_string_data(host), ':', lwc_string_length(host)) ==
+			    NULL &&
+		    (strncmp(address, "http://", 7) == 0 ||
+		     strncmp(address, "https://", 8) == 0) &&
+		    (lwc_string_length(host) < 4 ||
+		     strncmp(lwc_string_data(host), "www.", 4) != 0) &&
+		    memchr(lwc_string_data(host),
+			   '.',
+			   lwc_string_length(host)) != NULL) {
+			size_t prefix = (size_t)(authority + 3 - address);
+			size_t length = strlen(address) + 5;
+			char *text = malloc(length);
+			if (text == NULL) {
+				NSLOG(tinysurf,
+				      ERROR,
+				      "Unable to allocate www retry URL");
+			} else {
+				snprintf(text,
+					 length,
+					 "%.*swww.%s",
+					 (int)prefix,
+					 address,
+					 address + prefix);
+				res = nsurl_create(text, &retry);
+				if (res != NSERROR_OK) {
+					NSLOG(tinysurf,
+					      ERROR,
+					      "Unable to create www retry URL");
+				}
+				free(text);
+			}
+		}
+		if (host != NULL)
+			lwc_string_unref(host);
+		if (user != NULL)
+			lwc_string_unref(user);
+	}
+	url = nsurl_ref(url);
 
 	/* Unexpected OK? */
 	assert(code != NSERROR_OK);
@@ -1461,6 +1580,18 @@ static nserror browser_window__handle_error(struct browser_window *bw,
 	}
 
 	hlcache_handle_release(c);
+	if (retry != NULL) {
+		enum browser_window_nav_flags flags =
+			bw->loading_parameters.flags & ~BW_NAVIGATE_TRY_WWW;
+		res = browser_window_navigate(
+			bw, retry, NULL, flags, NULL, NULL, NULL);
+		nsurl_unref(retry);
+		if (res == NSERROR_OK) {
+			nsurl_unref(url);
+			return res;
+		}
+		NSLOG(tinysurf, ERROR, "Unable to navigate to www retry: %d", res);
+	}
 
 	switch (code) {
 	case NSERROR_BAD_AUTH:
@@ -1481,6 +1612,7 @@ static nserror browser_window__handle_error(struct browser_window *bw,
 	}
 
 	browser_window_check_load(bw);
+	nsurl_unref(url);
 
 	return res;
 }
@@ -1575,6 +1707,9 @@ browser_window_callback(hlcache_handle *c, const hlcache_event *event, void *pw)
 		break;
 
 	case CONTENT_MSG_REDIRECT:
+		if (c == bw->loading_content) {
+			bw->loading_parameters.flags &= ~BW_NAVIGATE_TRY_WWW;
+		}
 		if (urldb_add_url(event->data.redirect.from)) {
 			urldb_update_url_visit_data(event->data.redirect.from);
 		}
@@ -1902,6 +2037,8 @@ nserror browser_window_destroy_internal(struct browser_window *bw)
 
 	/* clear any pending callbacks */
 	guit->misc->schedule(-1, browser_window_refresh, bw);
+	guit->misc->schedule(-1, browser_window_iframe_load, bw);
+	guit->misc->schedule(-1, browser_window_check_load_scheduled, bw);
 	NSLOG(tinysurf,
 	      INFO,
 	      "Clearing reformat schedule for browser window %p",
@@ -3473,6 +3610,10 @@ nserror browser_window_navigate(struct browser_window *bw,
 	}
 
 	browser_window_stop(bw);
+	guit->misc->schedule(-1, browser_window_iframe_load, bw);
+	guit->misc->schedule(-1, browser_window_check_load_scheduled, bw);
+	bw->iframe_load_queued = false;
+	bw->iframe_load_pending = false;
 	browser_window_remove_caret(bw, false);
 	browser_window_destroy_children(bw);
 	browser_window_destroy_iframes(bw);
@@ -4132,6 +4273,11 @@ browser_window_invalidate_rect(struct browser_window *bw, struct rect *rect)
 void browser_window_stop(struct browser_window *bw)
 {
 	int children, index;
+
+	if (bw->iframe_load_pending) {
+		guit->misc->schedule(-1, browser_window_iframe_load, bw);
+		bw->iframe_load_pending = false;
+	}
 
 	if (bw->loading_content != NULL) {
 		hlcache_handle_abort(bw->loading_content);

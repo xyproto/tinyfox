@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Native mouse input</title>
+<script src="harness.js"></script>
+<style>
+body { margin: 0; }
+label { display: block; width: 100px; height: 60px; background: silver; }
+.hidden { display: none; }
+iframe { position: absolute; top: 0; left: 200px; width: 100px; height: 100px; border: 0; }
+</style></head><body>
+<label for="choice" id="picture"><input class="hidden" type="checkbox" id="choice"><span id="tile">image tile</span></label>
+<label for="cancelled" id="cancel"><input class="hidden" type="checkbox" id="cancelled">cancelled</label>
+<label for="disabled" id="disabled-label"><input class="hidden" type="checkbox" id="disabled" disabled>disabled</label>
+<label for="link-choice" id="link-label"><input class="hidden" type="checkbox" id="link-choice"><a id="link" href="#target">link</a></label>
+<label id="direct-label"><input type="checkbox" id="direct">direct checkbox</label>
+<label id="implicit-label"><input class="hidden" type="checkbox" id="implicit"><span id="implicit-text">implicit control</span></label>
+<label id="prevented-label" for="prevented"><input class="hidden" type="checkbox" id="prevented">prevented control</label>
+<iframe src="fixtures/mouse-frame.htm" id="frame"></iframe>
+<script>
+var sequence = [], inputs = 0, changes = 0, parentClicks = 0;
+var choice = document.getElementById("choice");
+["mousedown", "mouseup", "click"].forEach(function (name) {
+    document.getElementById("tile").addEventListener(name, function (e) {
+        sequence.push(e.type);
+        assert(e.isTrusted);
+    });
+});
+choice.addEventListener("input", function () { inputs++; });
+choice.addEventListener("change", function () { changes++; });
+document.getElementById("cancel").addEventListener("click", function (e) { e.preventDefault(); });
+document.getElementById("prevented").addEventListener("click", function (e) { e.preventDefault(); });
+document.addEventListener("click", function (e) { if (e.isTrusted) parentClicks++; });
+var steps = [
+    ["tile", function () {
+        assertEquals(sequence.join(","), "mousedown,mouseup,click");
+        assert(choice.checked);
+        assertEquals(inputs, 1);
+        assertEquals(changes, 1);
+    }],
+    ["tile", function () {
+        assert(!choice.checked);
+        assertEquals(inputs, 2);
+        assertEquals(changes, 2);
+    }],
+    ["cancel", function () { assert(!document.getElementById("cancelled").checked); }],
+    ["disabled-label", function () { assert(!document.getElementById("disabled").checked); }],
+    ["link", function () { assert(!document.getElementById("link-choice").checked); }],
+    ["direct", function () { assert(document.getElementById("direct").checked); }],
+    ["implicit-text", function () { assert(document.getElementById("implicit").checked); }],
+    ["prevented-label", function () { assert(!document.getElementById("prevented").checked); }]
+];
+var index = 0;
+function clickAt(element) {
+    var r = element.getBoundingClientRect();
+    console.log("TEST CLICK " + Math.floor(r.left + r.width / 2) + " " +
+        Math.floor(r.top + r.height / 2));
+}
+function next() {
+    if (index === steps.length) {
+        var before = parentClicks;
+        window.addEventListener("message", function (e) {
+            test("iframe receives native press, release and click without parent duplicates", function () {
+                assertEquals(e.data, "mousedown,mouseup,click");
+                assertEquals(parentClicks, before);
+            });
+            done();
+        }, { once: true });
+        clickAt(document.getElementById("frame"));
+        return;
+    }
+    var step = steps[index++];
+    clickAt(document.getElementById(step[0]));
+    setTimeout(function () {
+        test("native click " + index + ": " + step[0], step[1]);
+        next();
+    }, 100);
+}
+window.addEventListener("load", next);
+</script></body></html>

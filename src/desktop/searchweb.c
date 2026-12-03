@@ -23,6 +23,8 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#include <ctype.h>
 
 #include "utils/utils.h"
 #include "utils/log.h"
@@ -313,8 +315,7 @@ static nserror search_web_ico_callback(hlcache_handle *ico,
 	return NSERROR_OK;
 }
 
-/* exported interface documented in desktop/searchweb.h */
-nserror search_web_omni(const char *term,
+static nserror search_web_omni_trimmed(const char *term,
 			enum search_web_omni_flags flags,
 			struct nsurl **url_out)
 {
@@ -324,23 +325,68 @@ nserror search_web_omni(const char *term,
 	char *eterm; /* encoded/altered search term */
 
 	if ((flags & SEARCH_WEB_OMNI_SEARCHONLY) == 0) {
+		const char *colon = strchr(term, ':');
+		const char *separator = strpbrk(term, "/?#");
+		const char *host_end = term + strcspn(term, ":/?#");
+		bool explicit_scheme = false;
+		bool address = false;
+		bool whitespace = false;
+		const char *p;
 
-		/* first check to see if the term is a url */
-		ret = nsurl_create(term, &url);
-		if (ret == NSERROR_OK) {
-			*url_out = url;
-			return NSERROR_OK;
+		for (p = term; *p != '\0'; p++) {
+			if (isspace((unsigned char)*p)) {
+				whitespace = true;
+				break;
+			}
 		}
 
-		/* try with adding default scheme */
-		etermsize = strlen(term) + SLEN("https://") + 1;
-		eterm = malloc(etermsize);
-		if (eterm == NULL) {
-			return NSERROR_NOMEM;
+		if (colon != NULL && (separator == NULL || colon < separator) &&
+		    colon != term && isalpha((unsigned char)term[0])) {
+			explicit_scheme = true;
+			for (p = term + 1; p < colon; p++) {
+				if (!isalnum((unsigned char)*p) && *p != '+' &&
+				    *p != '-' && *p != '.') {
+					explicit_scheme = false;
+					break;
+				}
+			}
+			if ((memchr(term, '.', colon - term) != NULL ||
+			     (colon - term == 9 &&
+			      strncasecmp(term, "localhost", 9) == 0)) &&
+			    isdigit((unsigned char)colon[1])) {
+				const char *port = colon + 1;
+				while (isdigit((unsigned char)*port)) {
+					port++;
+				}
+				if (*port == '\0' || *port == '/' ||
+				    *port == '?' || *port == '#') {
+					explicit_scheme = false;
+				}
+			}
 		}
-		snprintf(eterm, etermsize, "https://%s", term);
-		ret = nsurl_create(eterm, &url);
-		free(eterm);
+		address = !whitespace &&
+			  (memchr(term, '.', host_end - term) != NULL ||
+			   (host_end - term == 9 &&
+			    strncasecmp(term, "localhost", 9) == 0) ||
+			   term[0] == '[' || strncmp(term, "//", 2) == 0);
+		if (explicit_scheme) {
+			ret = nsurl_create(term, &url);
+		} else if (address) {
+			etermsize = strlen(term) + SLEN("https://") + 1;
+			eterm = malloc(etermsize);
+			if (eterm == NULL) {
+				return NSERROR_NOMEM;
+			}
+			snprintf(eterm,
+				 etermsize,
+				 strncmp(term, "//", 2) == 0 ? "https:%s"
+							      : "https://%s",
+				 term);
+			ret = nsurl_create(eterm, &url);
+			free(eterm);
+		} else {
+			ret = NSERROR_BAD_URL;
+		}
 		if (ret == NSERROR_OK) {
 			*url_out = url;
 			return NSERROR_OK;
@@ -372,6 +418,34 @@ nserror search_web_omni(const char *term,
 
 	*url_out = url;
 	return NSERROR_OK;
+}
+
+/* exported interface documented in desktop/searchweb.h */
+nserror search_web_omni(const char *term,
+		      enum search_web_omni_flags flags,
+		      struct nsurl **url_out)
+{
+	size_t length;
+	char *trimmed;
+	nserror ret;
+
+	while (isspace((unsigned char)*term))
+		term++;
+	length = strlen(term);
+	while (length > 0 && isspace((unsigned char)term[length - 1]))
+		length--;
+	if (length == 0)
+		return NSERROR_BAD_URL;
+	if (term[length] == '\0')
+		return search_web_omni_trimmed(term, flags, url_out);
+	trimmed = malloc(length + 1);
+	if (trimmed == NULL)
+		return NSERROR_NOMEM;
+	memcpy(trimmed, term, length);
+	trimmed[length] = '\0';
+	ret = search_web_omni_trimmed(trimmed, flags, url_out);
+	free(trimmed);
+	return ret;
 }
 
 /* exported interface documented in desktop/searchweb.h */

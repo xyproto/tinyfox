@@ -29,6 +29,7 @@
 #include <dom/dom.h>
 
 #include "utils/errors.h"
+#include "utils/log.h"
 #include "utils/nsoption.h"
 #include "utils/corestrings.h"
 #include "utils/talloc.h"
@@ -434,7 +435,39 @@ static void box_construct_generate(dom_node *n,
 		/* set box type from computed display */
 		gen->type = box_map[ns_computed_display(style, box_is_root(n))];
 
-		box_add_child(box, gen);
+		if (css_computed_float(style) == CSS_FLOAT_LEFT ||
+		    css_computed_float(style) == CSS_FLOAT_RIGHT) {
+			struct box *container = box->last;
+			struct box *flt;
+
+			/* Generated floats need the same inline-container and
+			 * float wrapper as floats originating from DOM nodes. */
+			if (container == NULL ||
+			    container->type != BOX_INLINE_CONTAINER) {
+				container = box_create(NULL, NULL, false,
+					NULL, NULL, NULL, NULL, content->bctx);
+				if (container == NULL) {
+					NSLOG(tinysurf, ERROR,
+					      "Unable to allocate generated float container");
+					return;
+				}
+				container->type = BOX_INLINE_CONTAINER;
+				box_add_child(box, container);
+			}
+			flt = box_create(NULL, NULL, false,
+				NULL, NULL, NULL, NULL, content->bctx);
+			if (flt == NULL) {
+				NSLOG(tinysurf, ERROR,
+				      "Unable to allocate generated float wrapper");
+				return;
+			}
+			flt->type = css_computed_float(style) == CSS_FLOAT_LEFT ?
+				BOX_FLOAT_LEFT : BOX_FLOAT_RIGHT;
+			box_add_child(container, flt);
+			box_add_child(flt, gen);
+		} else {
+			box_add_child(box, gen);
+		}
 	}
 }
 
@@ -1163,6 +1196,11 @@ static bool box_construct_text(struct box_construct_ctx *ctx)
 		}
 
 		box->type = BOX_TEXT;
+		err = dom_node_get_parent_node(ctx->n, &box->node);
+		if (err != DOM_NO_ERR) {
+			free(text);
+			return false;
+		}
 
 		box->text = talloc_strdup(ctx->bctx, text);
 		free(text);
@@ -1312,6 +1350,11 @@ static bool box_construct_text(struct box_construct_ctx *ctx)
 			}
 
 			box->type = BOX_TEXT;
+			err = dom_node_get_parent_node(ctx->n, &box->node);
+			if (err != DOM_NO_ERR) {
+				free(text);
+				return false;
+			}
 
 			box->text = talloc_strdup(ctx->bctx, current);
 			if (box->text == NULL) {

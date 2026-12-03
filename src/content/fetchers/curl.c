@@ -1672,6 +1672,10 @@ static void fetch_curl_done(CURL *curl_handle, CURLcode result)
 	} else if (error) {
 		fetch_msg msg;
 		switch (result) {
+		case CURLE_COULDNT_RESOLVE_HOST:
+			msg.type = FETCH_DNS_ERROR;
+			msg.data.error = curl_easy_strerror(result);
+			break;
 		case CURLE_SSL_CONNECT_ERROR:
 			msg.type = FETCH_SSL_ERR;
 			break;

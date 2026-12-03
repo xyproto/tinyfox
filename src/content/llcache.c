@@ -3288,6 +3288,7 @@ static void llcache_fetch_callback(const fetch_msg *msg, void *p)
 		break;
 
 	case FETCH_ERROR:
+	case FETCH_DNS_ERROR:
 		/* An error occurred while fetching */
 		/* The fetch has has already been cleaned up by the fetcher */
 		object->fetch.state = LLCACHE_FETCH_COMPLETE;
@@ -3305,8 +3306,12 @@ static void llcache_fetch_callback(const fetch_msg *msg, void *p)
 		/** \todo Consider using errorcode for something */
 
 		event.type = LLCACHE_EVENT_ERROR;
-		event.data.error.code = NSERROR_UNKNOWN;
-		event.data.error.msg = msg->data.error;
+		event.data.error.code = msg->type == FETCH_DNS_ERROR
+						? NSERROR_HOST_NOT_FOUND
+						: NSERROR_UNKNOWN;
+		event.data.error.msg = msg->type == FETCH_DNS_ERROR
+					       ? NULL
+					       : msg->data.error;
 
 		error = llcache_send_event_to_users(object, &event);
 

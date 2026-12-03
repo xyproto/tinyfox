@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html, body { margin: 0; }
+#box { width: 100px; height: 100px; background: green; }
+</style></head><body><div id="box" role="checkbox" tabindex="0">checkbox</div>
+<script>
+var seen = [];
+["mousedown", "mouseup", "click"].forEach(function (name) {
+    document.getElementById("box").addEventListener(name, function (e) {
+        seen.push(e.type);
+        if (e.type === "click") parent.postMessage(seen.join(","), "*");
+    });
+});
+</script></body></html>

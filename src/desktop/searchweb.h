@@ -62,9 +62,10 @@ enum search_web_omni_flags {
  * This interface obtains a url appropriate for the given search
  * term. The flags allow control over the operation. By default the
  * operations are:
- *  - interpret the \a term as a url
- *  - if missing a scheme as a https: url
- *  - combined with the search providers url into a url for that provider.
+ *  - trim surrounding whitespace
+ *  - preserve explicit URL schemes
+ *  - interpret domains, IP addresses and localhost as HTTPS URLs
+ *  - send other input (including bare words) to the selected search provider.
  *
  * \param term The search term.
  * \param flags Flags to control operation.

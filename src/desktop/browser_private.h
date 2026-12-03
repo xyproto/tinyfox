@@ -162,6 +162,8 @@ struct browser_window {
 	bool history_add;
 	/** Internal navigation, do not update URL etc */
 	bool internal_nav;
+	bool iframe_load_queued;
+	bool iframe_load_pending;
 
 	/** Fragment identifier for current_content. */
 	lwc_string *frag_id;

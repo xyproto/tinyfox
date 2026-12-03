@@ -1746,8 +1746,14 @@ static gboolean url_entry_activate_cb(GtkWidget *widget, gpointer data)
 			      &url);
 	if (res == NSERROR_OK) {
 		bw = tb->get_bw(tb->get_ctx);
-		res = browser_window_navigate(
-			bw, url, NULL, BW_NAVIGATE_HISTORY, NULL, NULL, NULL);
+		res = browser_window_navigate(bw,
+					      url,
+					      NULL,
+					      BW_NAVIGATE_HISTORY |
+						      BW_NAVIGATE_TRY_WWW,
+					      NULL,
+					      NULL,
+					      NULL);
 		nsurl_unref(url);
 	}
 	if (res != NSERROR_OK) {

@@ -67,13 +67,10 @@
   name of your distribution.  The user agent string is built by a function
   kept in utils/useragent.c - you'll want to change the macro called
   TINYSURF_UA_FORMAT_STRING.  It's processed via sprintf, so keep that in
-  mind when changing it.  The first format parameter is the OS name (uname -s)
-  and the remainder are major and minor version numbers.  You might want
-  to change this to something like:
-
-      "Mozilla/5.0 (%s; Debian GNU/Linux) TinySurf/%d.%d"
-
-  or similar.
+  mind when changing it. TinySurf identifies as Firefox 140 on Linux on all
+  supported platforms for website compatibility. The first format parameter
+  is "X11; Linux x86_64" and the remainder are the emulated Firefox major and
+  minor version numbers, not TinySurf's version.
 
   Note that the "Mozilla/5.0" prefix is a requirement to enable modern
   web standards on many websites. It should not be removed or modified.
@@ -90,4 +87,3 @@
   users to report bugs to your bug tracker, not ours.  We'd also be interested
   in seeing the diffs for these changes - we may be able to integrate them
   to make your job easier in future.
-

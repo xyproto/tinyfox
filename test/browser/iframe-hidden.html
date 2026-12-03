@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hidden iframe lifecycle</title>
+<script src="harness.js"></script></head><body>
+<div id="container" style="visibility: hidden; position: absolute; top: -10000px">
+<iframe id="frame" frameborder="0" style="width: 200px; height: 80px; border: 0" src="fixtures/hidden-frame.htm?first"></iframe>
+</div>
+<script>
+var frame = document.getElementById("frame");
+var container = document.getElementById("container");
+var loads = 0, messages = 0;
+frame.addEventListener("load", function () { loads++; });
+window.addEventListener("message", function (e) {
+    if (e.data.kind !== "hidden-ready") return;
+    messages++;
+    setTimeout(function () {
+        test("hidden iframe loads and runs scripts: " + e.data.search, function () {
+            assert(frame.contentDocument !== null);
+            assertEquals(frame.contentDocument.getElementById("content").textContent, "loaded");
+            assertEquals(getComputedStyle(frame).visibility, "hidden");
+            assertEquals(loads, messages);
+        });
+        if (e.data.search === "?first") {
+            frame.src = "fixtures/hidden-frame.htm?second";
+        } else {
+            var doc = frame.contentDocument;
+            container.style.visibility = "visible";
+            container.style.top = "0px";
+            setTimeout(function () {
+                test("revealing an initialized iframe retains its document", function () {
+                    assertEquals(frame.contentDocument, doc);
+                    assertEquals(loads, 2);
+                    assertEquals(messages, 2);
+                    assertEquals(getComputedStyle(frame).visibility, "visible");
+                    assertEquals(frame.getBoundingClientRect().width, 200);
+                });
+                done();
+            }, 100);
+        }
+    }, 100);
+});
+</script></body></html>

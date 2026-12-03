@@ -31,6 +31,12 @@ The options are as follows:
 .Bl -tag -width Ds
 .It Fl v
 Enable verbose logging.
+.It Fl -screenshotquit Ar image
+Capture the browser window after ten seconds and quit.
+The image filename must end in .png, .jpg, or .jpeg.
+An optional URL or local file may be supplied as usual; otherwise the homepage
+is used.
+The exit status is nonzero if the image cannot be captured or saved.
 .It Fl -http_proxy
 Boolean indicating if the http proxy is being used.
 .It Fl -http_proxy_host

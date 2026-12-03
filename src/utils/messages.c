@@ -414,6 +414,9 @@ const char *messages_get_errorcode(nserror code)
 	case NSERROR_TIMEOUT:
 		/* Operation timed out */
 		return messages_get_ctx("Timeout", messages_hash);
+
+	case NSERROR_HOST_NOT_FOUND:
+		return messages_get_ctx("HostNotFound", messages_hash);
 	}
 
 	/* The switch has no default, so the compiler should tell us when we

@@ -1,0 +1,62 @@
+<!doctype html>
+<script src="harness.js"></script>
+<iframe id="frame" src="fixtures/media-viewport.htm"></iframe>
+<iframe id="inline" src="fixtures/media-viewport.htm"></iframe>
+<script>
+var frame = document.getElementById("frame");
+var inline = document.getElementById("inline");
+var loads = 0;
+var completed = false;
+var initialFrameLoads = 0;
+var removedFrameLoaded = false;
+var removable = document.createElement("iframe");
+removable.onload = function () {
+    removable.parentNode.removeChild(removable);
+    removedFrameLoaded = true;
+};
+removable.src = "fixtures/media-viewport.htm?remove";
+document.body.appendChild(removable);
+inline.setAttribute("onload", "window.attributeLoads = (window.attributeLoads || 0) + 1");
+inline.addEventListener("load", function () { initialFrameLoads++; });
+window.addEventListener("load", function () {
+    test("iframe load precedes parent window load", function () {
+        assert(initialFrameLoads > 0);
+        assert(loads > 0);
+    });
+});
+frame.onload = function () {
+    loads++;
+    if (loads === 1) {
+        test("iframe load exposes the loaded document", function () {
+            assert(frame.contentDocument.getElementById("target"));
+        });
+        frame.src = "fixtures/media-viewport.htm?second";
+    }
+};
+setTimeout(function verify() {
+    if (!window.attributeLoads || loads < 2 || !removedFrameLoaded) {
+        setTimeout(verify, 50);
+        return;
+    }
+    test("changed iframe src reloads and fires its load handler", function () {
+        assertEquals(loads, 2);
+        assert(frame.contentDocument.getElementById("target"));
+    });
+    test("inline load handler set after insertion fires", function () {
+        assertEquals(window.attributeLoads, 1);
+    });
+    test("iframe may remove itself during its load handler", function () {
+        assertEquals(removable.isConnected, false);
+    });
+    completed = true;
+    done();
+}, 50);
+setTimeout(function () {
+    if (!completed) {
+        test("iframe load completes promptly", function () {
+            throw new Error("iframe load timed out");
+        });
+        done();
+    }
+}, 3000);
+</script>

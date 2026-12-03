@@ -5798,6 +5798,25 @@
         return label.querySelector("button, input:not([type=hidden]), meter, output, progress, select, textarea");
     }
 
+    function activateLabel(event) {
+        var element = event.target;
+        if (element && element.nodeType !== 1) {
+            element = element.parentElement;
+        }
+        for (; element; element = element.parentElement) {
+            if (element.tagName === "LABEL") {
+                var control = labelControl(element);
+                if (control !== null) {
+                    control.click();
+                }
+                return;
+            }
+            if (element.matches("a[href], button, input, select, textarea, audio[controls], video[controls]")) {
+                return;
+            }
+        }
+    }
+
     define(HTMLElement.prototype, "click", function () {
         var tag = this.tagName;
         if (clicking.has(this) || (/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(tag) && this.disabled)) {
@@ -6778,17 +6797,31 @@
         Object.defineProperty(proxy, "self", { get: function () { return proxy; }, enumerable: true });
         Object.defineProperty(proxy, "frames", { get: function () { return proxy; }, enumerable: true });
         define(proxy, Symbol.toStringTag, "Window");
-        return new Proxy(proxy, {
+        proxy = new Proxy(proxy, {
             get: function (target, key) {
                 if (key in target) {
                     return target[key];
                 }
+                if (key === "parent" || key === "top") {
+                    return windowForId(native.windowId(key === "parent" ? 1 : 2, null, resolve()));
+                }
+                if (key === "length") {
+                    return native.windowId(5, null, resolve());
+                }
+                var index = listIndex(key);
+                if (index >= 0) {
+                    return windowForId(native.windowId(4, index, resolve())) || undefined;
+                }
                 if (typeof key === "string" && windowBuiltins.test(key)) {
                     return global[key];
+                }
+                if (typeof key === "string" && key !== "") {
+                    return windowForId(native.windowId(6, key, resolve())) || undefined;
                 }
                 return undefined;
             }
         });
+        return proxy;
     }
     var windowBuiltins = /^(JSON|Math|Reflect|Atomics|Intl|Object|Function|Array|String|Number|Boolean|Symbol|BigInt|Date|RegExp|Error|EvalError|RangeError|ReferenceError|SyntaxError|TypeError|URIError|AggregateError|Promise|Proxy|Map|Set|WeakMap|WeakSet|WeakRef|ArrayBuffer|SharedArrayBuffer|DataView|(Ui|I)nt(8|16|32)Array|Uint8ClampedArray|Float(32|64)Array|Big(Ui|I)nt64Array|parseInt|parseFloat|isNaN|isFinite|encodeURI|encodeURIComponent|decodeURI|decodeURIComponent|escape|unescape|NaN|Infinity|undefined|TextEncoder|TextDecoder|URL|URLSearchParams|atob|btoa)$/;
 
@@ -7635,6 +7668,7 @@
     }
 
     return {
+        activateLabel: activateLabel,
         flushReactions: flushReactions,
         noteTemplate: noteTemplate,
         makeSlot: function (el) {

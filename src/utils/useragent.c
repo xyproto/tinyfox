@@ -22,15 +22,14 @@
 #include <string.h>
 
 #include "utils/config.h"
-#include "utils/utsname.h"
-#include "desktop/version.h"
 #include "utils/log.h"
 #include "utils/useragent.h"
 
 static const char *core_user_agent_string = NULL;
 
 #ifndef TINYSURF_UA_FORMAT_STRING
-#define TINYSURF_UA_FORMAT_STRING "Mozilla/5.0 (%s) TinySurf/%d.%d"
+#define TINYSURF_UA_FORMAT_STRING \
+	"Mozilla/5.0 (%s; rv:140.0) Gecko/20100101 Firefox/%d.%d"
 #endif
 
 /**
@@ -39,25 +38,16 @@ static const char *core_user_agent_string = NULL;
  */
 static void user_agent_build_string(void)
 {
-	struct utsname un;
-	const char *sysname = "Unknown";
+	const char *sysname = "X11; Linux x86_64";
 	char *ua_string;
 	int len;
-
-	if (uname(&un) >= 0) {
-		sysname = un.sysname;
-		if (strcmp(sysname, "Linux") == 0) {
-			/* Force desktop, not mobile */
-			sysname = "X11; Linux";
-		}
-	}
 
 	len = snprintf(NULL,
 		       0,
 		       TINYSURF_UA_FORMAT_STRING,
 		       sysname,
-		       tinysurf_version_major,
-		       tinysurf_version_minor);
+		       140,
+		       0);
 	ua_string = malloc(len + 1);
 	if (!ua_string) {
 		/** \todo this needs handling better */
@@ -67,8 +57,8 @@ static void user_agent_build_string(void)
 		 len + 1,
 		 TINYSURF_UA_FORMAT_STRING,
 		 sysname,
-		 tinysurf_version_major,
-		 tinysurf_version_minor);
+		 140,
+		 0);
 
 	core_user_agent_string = ua_string;
 

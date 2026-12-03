@@ -392,6 +392,20 @@ bool html_load_fired(struct hlcache_handle *h)
 	return htmlc == NULL || htmlc->load_fired;
 }
 
+void html_fire_iframe_load(struct hlcache_handle *h, dom_node *node)
+{
+	html_content *htmlc = (html_content *)hlcache_handle_get_content(h);
+
+	if (htmlc == NULL || htmlc->jsthread == NULL)
+		return;
+	dom_node_ref(node);
+	js_handle_new_element(htmlc->jsthread, (dom_element *)node);
+	if (!fire_generic_dom_event(corestring_dom_load, node, false, false)) {
+		NSLOG(tinysurf, WARNING, "Unable to dispatch iframe load event");
+	}
+	dom_node_unref(node);
+}
+
 /* Documented in html_internal.h */
 nserror html_proceed_to_done(html_content *html)
 {
@@ -1500,6 +1514,18 @@ html_attach_iframes(html_content *htmlc, dom_node **nodes, int count)
 	j = 0;
 	for (cur = htmlc->iframe; cur != NULL; cur = cur->next, j++) {
 		if (fresh[j]) {
+			browser_window_navigate_iframe(bw, windows[j], cur);
+		} else if (cur->url != NULL &&
+			   ((windows[j]->loading_content != NULL &&
+			     windows[j]->loading_parameters.url != NULL &&
+			     !nsurl_compare(cur->url,
+					    windows[j]->loading_parameters.url,
+					    NSURL_COMPLETE)) ||
+			    (windows[j]->loading_content == NULL &&
+			     windows[j]->current_parameters.url != NULL &&
+			     !nsurl_compare(cur->url,
+					    windows[j]->current_parameters.url,
+					    NSURL_COMPLETE)))) {
 			browser_window_navigate_iframe(bw, windows[j], cur);
 		} else if (windows[j]->current_content != NULL) {
 			browser_window_reformat(windows[j],
