@@ -50,5 +50,5 @@ working.
 
 ### General info
 
-* Version: 1.1.12
+* Version: 1.1.13
 * License: MIT and GPL2, see the `LICENSE` file for more information.
