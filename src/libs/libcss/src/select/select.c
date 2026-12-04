@@ -15,6 +15,7 @@
 #include "bytecode/bytecode.h"
 #include "bytecode/opcodes.h"
 #include "stylesheet.h"
+#include "parse/propstrings.h"
 #include "select/arena.h"
 #include "select/calc.h"
 #include "select/computed.h"
@@ -65,6 +66,36 @@ struct css_select_ctx {
 	/* Interned default style */
 	css_computed_style *default_style;
 };
+
+css_error css_select_ctx_match_media(css_select_ctx *ctx,
+		const char *query, size_t length, const css_unit_ctx *unit_ctx,
+		const css_media *media, bool *match)
+{
+	lwc_string **strings;
+	css_mq_query *mq = NULL;
+	css_error error;
+
+	if (ctx == NULL || unit_ctx == NULL || media == NULL ||
+			match == NULL || (query == NULL && length != 0))
+		return CSS_BADPARM;
+	*match = false;
+	if (length == 0) {
+		*match = true;
+		return CSS_OK;
+	}
+	error = css__propstrings_get(&strings);
+	if (error != CSS_OK)
+		return error;
+	error = css_parse_media_query(strings, (const uint8_t *)query,
+			length, &mq);
+	if (error == CSS_OK && mq != NULL)
+		*match = mq__list_match(mq, unit_ctx, media, &ctx->str);
+	else if (error == CSS_OK)
+		error = CSS_INVALID;
+	css__mq_query_destroy(mq);
+	css__propstrings_unref();
+	return error;
+}
 
 /**
  * Container for selected font faces

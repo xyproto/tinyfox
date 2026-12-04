@@ -67,6 +67,7 @@ typedef enum {
 	PLOT_OP_TYPE_SOLID, /**< Solid colour */
 	PLOT_OP_TYPE_DOT, /**< Dotted plot */
 	PLOT_OP_TYPE_DASH, /**< Dashed plot */
+	PLOT_OP_TYPE_EVENODD, /**< Solid path fill using the even-odd rule */
 } plot_operation_type_t;
 
 

@@ -59,6 +59,7 @@ struct svgtiny_parse_state {
 	svgtiny_colour fill;
 	svgtiny_colour stroke;
 	int stroke_width;
+	svgtiny_fill_rule fill_rule;
 
 	/* gradients */
 	struct svgtiny_parse_state_gradient fill_grad;
@@ -84,6 +85,7 @@ struct svgtiny_parse_internal_operation {
 		SVGTIOP_LENGTH,
 		SVGTIOP_INTLENGTH,
 		SVGTIOP_OFFSET,
+		SVGTIOP_FILLRULE,
 	} operation;
 	void *param;
 	void *value;
@@ -123,6 +125,8 @@ svgtiny_code
 svgtiny_parse_color(const char *text, size_t textlen, svgtiny_colour *c);
 svgtiny_code svgtiny_parse_viewbox(const char *text,
 				   size_t textlen,
+				   const char *aspect,
+				   size_t aspectlen,
 				   float viewport_width,
 				   float viewport_height,
 				   struct svgtiny_transformation_matrix *tm);

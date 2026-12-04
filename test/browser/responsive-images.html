@@ -1,0 +1,150 @@
+<!doctype html>
+<script src="harness.js"></script>
+<style>
+body { margin: 0; }
+.viewport-units { width: 10vw; height: 10vh; }
+</style>
+<img id="sized" sizes="32px" src="fixtures/image-16.svg"
+     srcset="fixtures/image-16.svg 16w, fixtures/image-32.svg 32w, fixtures/image-64.svg 64w">
+<picture>
+  <source media="(min-width: 100000px)" srcset="fixtures/image-16.svg">
+  <source media="(min-width: 1px)" sizes="32px"
+          srcset="fixtures/image-32.svg 32w, fixtures/image-64.svg 64w">
+  <img id="picture" src="fixtures/image-16.svg">
+</picture>
+<picture>
+  <source type="image/not-supported" srcset="fixtures/image-64.svg">
+  <source media="(min-width: 1px)" srcset="invalid 0w">
+  <img id="fallback" src="fixtures/image-32.svg">
+</picture>
+<img id="lazy" class="photo lazyload" sizes="64px"
+     src="fixtures/image-16.svg" srcset="fixtures/image-16.svg 16w"
+     data-srcset="fixtures/image-16.svg 16w, fixtures/image-64.svg 64w">
+<picture>
+  <source media="(min-width: 1px)" sizes="64px"
+          srcset="fixtures/image-16.svg 16w"
+          data-srcset="fixtures/image-16.svg 16w, fixtures/image-64.svg 64w">
+  <img id="lazy-picture" class="lazyload" src="fixtures/image-16.svg">
+</picture>
+<img id="standard-lazy" loading="lazy" sizes="64px"
+     src="fixtures/image-16.svg" srcset="fixtures/image-16.svg 16w"
+     data-srcset="fixtures/image-64.svg 64w">
+<img id="ordinary" sizes="64px" src="fixtures/image-16.svg"
+     srcset="fixtures/image-16.svg 16w" data-srcset="fixtures/image-64.svg 64w">
+<img id="deferred-only" sizes="64px" data-srcset="fixtures/image-64.svg 64w">
+<img id="deferred-placeholder" sizes="64px" src="fixtures/image-16.svg"
+     data-srcset="fixtures/image-64.svg 64w">
+<img id="dynamic" src="fixtures/image-16.svg">
+<img id="density" src="fixtures/image-32.svg"
+     srcset="fixtures/image-64.svg 2x">
+<picture>
+  <source media="(min-resolution: 1.5dppx)" srcset="fixtures/image-64.svg">
+  <img id="resolution" src="fixtures/image-16.svg">
+</picture>
+<iframe id="resize-frame" src="fixtures/responsive-frame.htm"
+        style="width: 100px; height: 100px"></iframe>
+<div id="viewport" class="viewport-units"></div>
+<div id="reference32" style="width: 32px; height: 1px"></div>
+<div id="reference64" style="width: 64px; height: 1px"></div>
+<script>
+function imageWidth(id) {
+    return document.getElementById(id).getBoundingClientRect().width;
+}
+function imageSource(id) {
+    return document.getElementById(id).currentSrc.split("/").pop();
+}
+var expectedSized = devicePixelRatio > 1 ? 64 : 32;
+var tries = 0;
+function verifyImages() {
+    var pending = ["sized", "picture", "fallback", "lazy", "lazy-picture",
+                   "standard-lazy", "ordinary", "deferred-only",
+                   "deferred-placeholder", "dynamic", "density", "resolution"].some(function (id) {
+        return imageWidth(id) === 0 || !imageSource(id);
+    });
+    if (pending && ++tries < 300) {
+        setTimeout(verifyImages, 50);
+        return;
+    }
+    test("sizes and pixel density select a sufficiently wide image", function () {
+        assertEquals(imageSource("sized"), "image-" + expectedSized + ".svg");
+        assertEquals(imageWidth("sized"), imageWidth("reference32"));
+    });
+    test("picture source media conditions and sizes are evaluated", function () {
+        assertEquals(imageSource("picture"), "image-" + expectedSized + ".svg");
+        assertEquals(imageWidth("picture"), imageWidth("reference32"));
+    });
+    test("unsupported or invalid picture sources use the img fallback", function () {
+        assertEquals(imageWidth("fallback"), 32);
+    });
+    test("lazyload thumbnails use the deferred full-resolution candidates", function () {
+        assertEquals(imageWidth("lazy"), imageWidth("reference64"));
+        assertEquals(imageWidth("lazy-picture"), imageWidth("reference64"));
+        assertEquals(imageWidth("standard-lazy"), imageWidth("reference64"));
+        assertEquals(imageSource("lazy"), "image-64.svg");
+        assertEquals(imageSource("lazy-picture"), "image-64.svg");
+        assertEquals(imageSource("standard-lazy"), "image-64.svg");
+    });
+    test("ordinary srcset is not overridden by unrelated data attributes", function () {
+        assertEquals(imageSource("ordinary"), "image-16.svg");
+    });
+    test("data-srcset works without a placeholder URL", function () {
+        assertEquals(imageWidth("deferred-only"), imageWidth("reference64"));
+        assertEquals(imageWidth("deferred-placeholder"), imageWidth("reference64"));
+    });
+    test("density descriptors and implicit 1x source keep intrinsic CSS size", function () {
+        assertEquals(imageSource("density"),
+                     devicePixelRatio > 1 ? "image-64.svg" : "image-32.svg");
+        assertEquals(imageWidth("density"), 32);
+    });
+    test("picture resolution media agrees with devicePixelRatio", function () {
+        assertEquals(imageSource("resolution"),
+                     devicePixelRatio >= 1.5 ? "image-64.svg" : "image-16.svg");
+    });
+    test("vw and vh use the corresponding viewport dimension", function () {
+        var rect = document.getElementById("viewport").getBoundingClientRect();
+        assert(Math.abs(rect.width - innerWidth / 10) < 1);
+        assert(Math.abs(rect.height - innerHeight / 10) < 1);
+    });
+    var dynamic = document.getElementById("dynamic");
+    dynamic.setAttribute("sizes", "64px");
+    dynamic.setAttribute("srcset", "fixtures/image-64.svg 64w");
+    tries = 0;
+    verifyUpdate();
+}
+function verifyUpdate() {
+    if (imageSource("dynamic") !== "image-64.svg" && ++tries < 100) {
+        setTimeout(verifyUpdate, 50);
+        return;
+    }
+    test("script changes to srcset refresh the loaded image", function () {
+        assertEquals(imageSource("dynamic"), "image-64.svg");
+        assertEquals(imageWidth("dynamic"), imageWidth("reference64"));
+    });
+    tries = 0;
+    verifyFrame(false);
+}
+function verifyFrame(expanded) {
+    var frame = document.getElementById("resize-frame");
+    var doc = frame.contentDocument;
+    var image = doc && doc.getElementById("responsive");
+    var expected = expanded ? "image-64.svg" : "image-16.svg";
+    if ((!image || image.currentSrc.split("/").pop() !== expected) &&
+        ++tries < 100) {
+        setTimeout(function () { verifyFrame(expanded); }, 50);
+        return;
+    }
+    test(expanded ? "viewport resize reselects picture source" :
+                   "picture uses the iframe viewport", function () {
+        assert(image, "frame image exists");
+        assertEquals(image.currentSrc.split("/").pop(), expected);
+    });
+    if (!expanded) {
+        frame.style.width = "400px";
+        tries = 0;
+        verifyFrame(true);
+    } else {
+        done();
+    }
+}
+setTimeout(verifyImages, 100);
+</script>

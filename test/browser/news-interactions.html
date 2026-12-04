@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>News discussion interactions</title>
+<script src="harness.js"></script>
+<style>
+body { margin: 0; }
+.hidden { display: none; }
+a, button { display: block; width: 180px; height: 40px; }
+</style></head><body>
+<a href="#comment" class="toggle" id="toggle"><span id="toggle-text">collapse replies</span></a>
+<table><tbody><tr id="comment"><td>Parent comment</td></tr>
+<tr id="reply"><td>Nested reply</td></tr></tbody></table>
+<a href="#removed" id="remove-link">remove this row</a>
+<form action="fixtures/mouse-frame.htm"><button id="submit">cancel submission</button></form>
+<a href="fixtures/native-navigation.htm" id="plain">ordinary link</a>
+<script>
+var submissions = 0;
+document.querySelector("form").addEventListener("submit", function (e) {
+    submissions++;
+    e.preventDefault();
+});
+document.addEventListener("click", function (e) {
+    var link = e.target.closest("a, button");
+    if (!link || link.id === "plain") return;
+    e.preventDefault();
+    if (link.id === "toggle") {
+        document.getElementById("reply").classList.toggle("hidden");
+        document.getElementById("reply").getBoundingClientRect();
+    } else if (link.id === "remove-link") {
+        link.remove();
+        document.body.getBoundingClientRect();
+    }
+});
+var steps = [
+    ["toggle-text", function () {
+        assertEquals(document.getElementById("reply").getBoundingClientRect().height, 0);
+        assertEquals(location.hash, "");
+    }],
+    ["toggle-text", function () {
+        assert(document.getElementById("reply").getBoundingClientRect().height > 0);
+        assertEquals(location.hash, "");
+    }],
+    ["remove-link", function () {
+        assertEquals(document.getElementById("remove-link"), null);
+        assertEquals(location.hash, "");
+    }],
+    ["submit", function () {
+        assertEquals(submissions, 0);
+        assertEquals(location.hash, "");
+    }]
+];
+var index = 0;
+function next() {
+    var step = index < steps.length ? steps[index++] : null;
+    var r = document.getElementById(step ? step[0] : "plain").getBoundingClientRect();
+    console.log("TEST CLICK " + Math.floor(r.left + r.width / 2) + " " +
+        Math.floor(r.top + r.height / 2));
+    if (!step) return;
+    setTimeout(function () {
+        test("discussion native click " + index + ": " + step[0], step[1]);
+        next();
+    }, 150);
+}
+window.addEventListener("load", next);
+</script></body></html>

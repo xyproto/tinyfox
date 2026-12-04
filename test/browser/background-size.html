@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Background sizing</title>
+<script src="harness.js"></script>
+<style>
+body { margin: 0; }
+.sample { display: inline-block; vertical-align: top; width: 40px; height: 40px; background: #eee url("fixtures/upvote.svg") no-repeat; }
+#small { background-size: 10px; }
+#percent { background-size: 50% 25%; }
+#height { background-size: auto 20px; }
+#cover { width: 40px; height: 20px; background-size: cover; background-position: center; }
+#contain { width: 40px; height: 20px; background-size: contain; background-position: center; }
+#zero { background-size: 0 20px; }
+#inline { display: inline; padding: 10px 20px; background-size: 10px; }
+#parent { background-size: 12px 14px; }
+#inherited { background-size: inherit; }
+#initial { background-size: initial; }
+#unset { background-size: unset; }
+#important { background-size: 13px 15px !important; color: red !important; background-size: 99px; }
+</style></head><body>
+<div class="sample" id="small"></div><div class="sample" id="percent"></div><div class="sample" id="height"></div><div class="sample" id="cover"></div><div class="sample" id="contain"></div><div class="sample" id="zero"></div>
+<span class="sample" id="inline"> </span>
+<div id="parent"><div id="inherited"></div><div id="initial"></div><div id="unset"></div><div id="not-inherited"></div></div>
+<div id="important"></div><div id="dynamic"></div>
+<script>
+function size(id) { return getComputedStyle(document.getElementById(id)).backgroundSize; }
+test("background-size computed lengths, percentages, auto and keywords", function () {
+    assertEquals(size("small"), "10px auto");
+    assertEquals(size("percent"), "50% 25%");
+    assertEquals(size("height"), "auto 20px");
+    assertEquals(size("cover"), "cover");
+    assertEquals(size("contain"), "contain");
+    assertEquals(size("zero"), "0px 20px");
+});
+test("background-size inherits only when requested", function () {
+    assertEquals(size("inherited"), "12px 14px");
+    ["initial", "unset", "not-inherited"].forEach(function (id) {
+        assertEquals(size(id), "auto auto", id);
+    });
+});
+test("background-size important bytecode preserves following declarations", function () {
+    assertEquals(size("important"), "13px 15px");
+    assertEquals(getComputedStyle(document.getElementById("important")).color, "rgb(255, 0, 0)");
+});
+test("invalid background sizes do not override the cascade", function () {
+    var node = document.getElementById("dynamic");
+    ["-1px", "10px -2px", "10deg", "10px 2s", "cover auto", "10px 20px 30px",
+     "auto cover", "10px, 20px", "banana", "10px inherit"].forEach(function (value) {
+        node.setAttribute("style", "background-size: 7px 9px; background-size: " + value);
+        assertEquals(size("dynamic"), "7px 9px", value);
+    });
+});
+test("background shorthand resets and accepts position slash size", function () {
+    var node = document.getElementById("dynamic");
+    node.setAttribute("style", "background-size: 7px; background: red;");
+    assertEquals(size("dynamic"), "auto auto");
+    node.setAttribute("style", "background: url('fixtures/upvote.svg') center / 10px 12px no-repeat;");
+    assertEquals(size("dynamic"), "10px 12px");
+    node.setAttribute("style", "background: center / cover no-repeat;");
+    assertEquals(size("dynamic"), "cover");
+    node.setAttribute("style", "background-size: 7px; background: center / inherit;");
+    assertEquals(size("dynamic"), "7px auto");
+});
+test("font-relative background-size resolves in computed styles", function () {
+    document.getElementById("dynamic").setAttribute("style", "font-size: 10px; background-size: 2em 3em;");
+    assertEquals(size("dynamic"), "20px 30px");
+});
+done();
+</script></body></html>

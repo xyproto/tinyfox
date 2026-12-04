@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Transparent background underlays</title>
+<script src="harness.js"></script>
+<style>
+.arrow { display: inline-block; width: 10px; height: 10px; margin: 10px; }
+.sample { background: red no-repeat; }
+#single { background: url("fixtures/upvote.svg"); }
+#layered { background: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent) no-repeat; }
+#tinted { background: url("fixtures/upvote.svg") no-repeat, linear-gradient(rgba(255,0,0,0), rgba(0,0,255,0)) repeat #eee; }
+#important { background: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent) no-repeat !important; }
+#multi { background: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent), linear-gradient(transparent, transparent) no-repeat; }
+#longhand { background-image: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent); }
+#visible { background: url("fixtures/upvote.svg"), linear-gradient(transparent, red); }
+#malformed { background: url("fixtures/upvote.svg"), linear-gradient(transparent); }
+#trailing { background: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent),; }
+#garbage { background: url("fixtures/upvote.svg"), linear-gradient(transparent, transparent) nonsense; }
+#bad-color { background: url("fixtures/upvote.svg") red, linear-gradient(transparent, transparent); }
+.arrow { background-size: 10px; }
+</style></head><body>
+<div id="single" class="arrow"></div><div id="layered" class="arrow sample"></div>
+<div id="tinted" class="arrow sample"></div><div id="important" class="arrow sample"></div>
+<div id="multi" class="arrow sample"></div>
+<div id="longhand" class="arrow sample"></div>
+<div id="visible" class="arrow sample"></div><div id="malformed" class="arrow sample"></div>
+<div id="trailing" class="arrow sample"></div><div id="garbage" class="arrow sample"></div>
+<div id="bad-color" class="arrow sample"></div>
+<script>
+window.addEventListener("load", function () {
+    ["layered", "important", "multi"].forEach(function (id) {
+        test("transparent underlay preserves image-layer defaults: " + id, function () {
+            var style = getComputedStyle(document.getElementById(id));
+            assertEquals(style.backgroundColor, "rgba(0, 0, 0, 0)");
+            assertEquals(style.backgroundRepeat, "repeat");
+        });
+    });
+    test("last layer supplies colour without overriding first-layer repeat", function () {
+        var style = getComputedStyle(document.getElementById("tinted"));
+        assertEquals(style.backgroundColor, "rgb(238, 238, 238)");
+        assertEquals(style.backgroundRepeat, "no-repeat");
+    });
+    ["visible", "malformed", "trailing", "garbage", "bad-color"].forEach(function (id) {
+        test("unsupported or invalid layers leave previous declaration intact: " + id, function () {
+            var style = getComputedStyle(document.getElementById(id));
+            assertEquals(style.backgroundColor, "rgb(255, 0, 0)");
+            assertEquals(style.backgroundRepeat, "no-repeat");
+        });
+    });
+    done();
+});
+</script></body></html>

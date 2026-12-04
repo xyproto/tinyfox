@@ -1746,6 +1746,17 @@ void qjsky_node_state_changed(struct dom_node *node)
 	}
 }
 
+JSValue qjsky_image_current_src(JSContext *ctx, struct dom_node *element)
+{
+	struct box *box;
+
+	qjsky_flush_node_layout(element);
+	box = box_for_node(element);
+	return JS_NewString(ctx, box != NULL && box->object != NULL ?
+			nsurl_access(content_get_url(
+					hlcache_handle_get_content(box->object))) : "");
+}
+
 bool qjsky_node_boxes(struct dom_node *node,
 		      double border[4],
 		      double content[4])
@@ -1978,31 +1989,34 @@ qjsky_css_set_px(JSContext *ctx, JSValueConst obj, const char *name, double px)
 	qjsky_css_set(ctx, obj, name, buf);
 }
 
-static void qjsky_css_set_len(JSContext *ctx,
-			      JSValueConst obj,
-			      const char *name,
+static void qjsky_css_length(char *buf, size_t size,
 			      const css_computed_style *style,
 			      const css_unit_ctx *unit_ctx,
 			      bool set,
 			      css_fixed len,
 			      css_unit unit)
 {
-	char buf[32];
-
 	if (!set) {
-		qjsky_css_set(ctx, obj, name, "auto");
+		snprintf(buf, size, "auto");
 	} else if (unit == CSS_UNIT_PCT) {
-		qjsky_css_number(buf, sizeof(buf), FIXTOFLT(len), "%");
-		qjsky_css_set(ctx, obj, name, buf);
+		qjsky_css_number(buf, size, FIXTOFLT(len), "%");
 	} else if (unit == CSS_UNIT_PX) {
-		qjsky_css_set_px(ctx, obj, name, FIXTOFLT(len));
+		qjsky_css_number(buf, size, FIXTOFLT(len), "px");
 	} else {
-		qjsky_css_set_px(ctx,
-				 obj,
-				 name,
-				 FIXTOFLT(css_unit_len2css_px(
-					 style, unit_ctx, len, unit)));
+		qjsky_css_number(buf, size,
+			FIXTOFLT(css_unit_len2css_px(style, unit_ctx, len, unit)),
+			"px");
 	}
+}
+
+static void qjsky_css_set_len(JSContext *ctx,
+		JSValueConst obj, const char *name,
+		const css_computed_style *style, const css_unit_ctx *unit_ctx,
+		bool set, css_fixed len, css_unit unit)
+{
+	char buf[32];
+	qjsky_css_length(buf, sizeof(buf), style, unit_ctx, set, len, unit);
+	qjsky_css_set(ctx, obj, name, buf);
 }
 
 static void qjsky_css_set_colour(JSContext *ctx,
@@ -2867,6 +2881,27 @@ JSValue qjsky_computed_style(JSContext *ctx, struct dom_node *node)
 		qjsky_css_set_colour(ctx, values, "color", colour);
 		css_computed_background_color(style, &colour);
 		qjsky_css_set_colour(ctx, values, "background-color", colour);
+		{
+			css_fixed w = -1, h = -1;
+			css_unit wu = CSS_UNIT_PX, hu = CSS_UNIT_PX;
+			uint8_t size_type = css_computed_background_size(
+				style, &w, &wu, &h, &hu);
+			if (size_type == CSS_BACKGROUND_SIZE_COVER ||
+			    size_type == CSS_BACKGROUND_SIZE_CONTAIN) {
+				qjsky_css_set(ctx, values, "background-size",
+					size_type == CSS_BACKGROUND_SIZE_COVER ? "cover" : "contain");
+			} else {
+				char width[32], height[32];
+				const css_unit_ctx *unit_ctx = htmlc != NULL ?
+					&htmlc->unit_len_ctx : NULL;
+				qjsky_css_length(width, sizeof(width), style, unit_ctx,
+					w >= 0, w, wu);
+				qjsky_css_length(height, sizeof(height), style, unit_ctx,
+					h >= 0, h, hu);
+				snprintf(buf, sizeof(buf), "%s %s", width, height);
+				qjsky_css_set(ctx, values, "background-size", buf);
+			}
+		}
 		if (css_computed_font_size(style, &len, &unit) ==
 		    CSS_FONT_SIZE_DIMENSION) {
 			double size = FIXTOFLT(len);

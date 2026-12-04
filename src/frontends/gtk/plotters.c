@@ -493,6 +493,10 @@ static nserror nsgtk_plot_path(const struct redraw_context *ctx,
 	cairo_set_matrix(current_cr, &old_ctm);
 
 	/* Now draw path */
+	cairo_fill_rule_t old_fill_rule = cairo_get_fill_rule(current_cr);
+	cairo_set_fill_rule(current_cr,
+			pstyle->fill_type == PLOT_OP_TYPE_EVENODD ?
+			CAIRO_FILL_RULE_EVEN_ODD : CAIRO_FILL_RULE_WINDING);
 	if (pstyle->fill_colour != NS_TRANSPARENT) {
 		nsgtk_set_colour(pstyle->fill_colour);
 
@@ -511,6 +515,7 @@ static nserror nsgtk_plot_path(const struct redraw_context *ctx,
 		cairo_stroke(current_cr);
 	}
 
+	cairo_set_fill_rule(current_cr, old_fill_rule);
 	return NSERROR_OK;
 }
 

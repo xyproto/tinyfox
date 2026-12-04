@@ -586,6 +586,43 @@ static bool html_redraw_file(int x,
 }
 
 
+static void html_background_size(const css_computed_style *style,
+		struct hlcache_handle *image, const css_unit_ctx *unit_ctx,
+		double area_width, double area_height,
+		double *width, double *height)
+{
+	css_fixed w = -1, h = -1;
+	css_unit wu = CSS_UNIT_PX, hu = CSS_UNIT_PX;
+	uint8_t type = css_computed_background_size(style, &w, &wu, &h, &hu);
+	double iw = content_get_width(image), ih = content_get_height(image);
+
+	*width = iw;
+	*height = ih;
+	if (type == CSS_BACKGROUND_SIZE_COVER ||
+	    type == CSS_BACKGROUND_SIZE_CONTAIN) {
+		if (iw > 0 && ih > 0) {
+			double sx = area_width / iw, sy = area_height / ih;
+			double fit = type == CSS_BACKGROUND_SIZE_COVER ?
+				fmax(sx, sy) : fmin(sx, sy);
+			*width = iw * fit;
+			*height = ih * fit;
+		}
+	} else if (type == CSS_BACKGROUND_SIZE_SET) {
+		if (w >= 0)
+			*width = wu == CSS_UNIT_PCT ?
+				area_width * FIXTOFLT(w) / 100 :
+				FIXTOFLT(css_unit_len2device_px(style, unit_ctx, w, wu));
+		if (h >= 0)
+			*height = hu == CSS_UNIT_PCT ?
+				area_height * FIXTOFLT(h) / 100 :
+				FIXTOFLT(css_unit_len2device_px(style, unit_ctx, h, hu));
+		if (w < 0 && h >= 0 && ih > 0)
+			*width = *height * iw / ih;
+		if (h < 0 && w >= 0 && iw > 0)
+			*height = *width * ih / iw;
+	}
+}
+
 /**
  * Plot background images.
  *
@@ -624,6 +661,7 @@ static bool html_redraw_background(int x,
 	struct box *clip_box = box;
 	int ox = x, oy = y;
 	int width, height;
+	double image_width = 0, image_height = 0;
 	css_fixed hpos = 0, vpos = 0;
 	css_unit hunit = CSS_UNIT_PX, vunit = CSS_UNIT_PX;
 	struct box *parent;
@@ -727,11 +765,16 @@ static bool html_redraw_background(int x,
 		}
 
 		/* handle background-position */
+		html_background_size(background->style, background->background,
+			unit_len_ctx, width, height, &image_width, &image_height);
+		if (image_width <= 0 || image_height <= 0) {
+			plot_content = false;
+			plot_colour = true;
+		}
 		css_computed_background_position(
 			background->style, &hpos, &hunit, &vpos, &vunit);
 		if (hunit == CSS_UNIT_PCT) {
-			x += (width -
-			      content_get_width(background->background)) *
+			x += (width - image_width) *
 			     scale * FIXTOFLT(hpos) / 100.;
 		} else {
 			x += (int)(FIXTOFLT(css_unit_len2device_px(
@@ -743,8 +786,7 @@ static bool html_redraw_background(int x,
 		}
 
 		if (vunit == CSS_UNIT_PCT) {
-			y += (height -
-			      content_get_height(background->background)) *
+			y += (height - image_height) *
 			     scale * FIXTOFLT(vpos) / 100.;
 		} else {
 			y += (int)(FIXTOFLT(css_unit_len2device_px(
@@ -832,21 +874,18 @@ static bool html_redraw_background(int x,
 		}
 		/* and plot the image */
 		if (plot_content) {
-			width = content_get_width(background->background);
-			height = content_get_height(background->background);
-
 			/* ensure clip area only as large as required */
 			if (!repeat_x) {
 				if (r.x0 < x)
 					r.x0 = x;
-				if (r.x1 > x + width * scale)
-					r.x1 = x + width * scale;
+				if (r.x1 > x + image_width * scale)
+					r.x1 = ceil(x + image_width * scale);
 			}
 			if (!repeat_y) {
 				if (r.y0 < y)
 					r.y0 = y;
-				if (r.y1 > y + height * scale)
-					r.y1 = y + height * scale;
+				if (r.y1 > y + image_height * scale)
+					r.y1 = ceil(y + image_height * scale);
 			}
 			/* valid clipping rectangles only */
 			if ((r.x0 < r.x1) && (r.y0 < r.y1)) {
@@ -859,8 +898,8 @@ static bool html_redraw_background(int x,
 
 				bg_data.x = x;
 				bg_data.y = y;
-				bg_data.width = ceilf(width * scale);
-				bg_data.height = ceilf(height * scale);
+				bg_data.width = ceil(image_width * scale);
+				bg_data.height = ceil(image_height * scale);
 				bg_data.background_colour = *background_colour;
 				bg_data.scale = scale;
 				bg_data.repeat_x = repeat_x;
@@ -919,6 +958,7 @@ static bool html_redraw_inline_background(int x,
 	css_fixed hpos = 0, vpos = 0;
 	css_unit hunit = CSS_UNIT_PX, vunit = CSS_UNIT_PX;
 	css_color bgcol;
+	double image_width = 0, image_height = 0;
 	plot_style_t pstyle_fill_bg = {
 		.fill_type = PLOT_OP_TYPE_SOLID,
 		.fill_colour = *background_colour,
@@ -957,11 +997,18 @@ static bool html_redraw_inline_background(int x,
 		}
 
 		/* handle background-position */
+		html_background_size(box->style, box->background, unit_len_ctx,
+			(b.x1 - b.x0) / scale, (b.y1 - b.y0) / scale,
+			&image_width, &image_height);
+		if (image_width <= 0 || image_height <= 0) {
+			plot_content = false;
+			plot_colour = true;
+		}
 		css_computed_background_position(
 			box->style, &hpos, &hunit, &vpos, &vunit);
 		if (hunit == CSS_UNIT_PCT) {
 			x += (b.x1 - b.x0 -
-			      content_get_width(box->background) * scale) *
+			      image_width * scale) *
 			     FIXTOFLT(hpos) / 100.;
 
 			if (!repeat_x &&
@@ -978,7 +1025,7 @@ static bool html_redraw_inline_background(int x,
 
 		if (vunit == CSS_UNIT_PCT) {
 			y += (b.y1 - b.y0 -
-			      content_get_height(box->background) * scale) *
+			      image_height * scale) *
 			     FIXTOFLT(vpos) / 100.;
 		} else {
 			y += (int)(FIXTOFLT(css_unit_len2device_px(box->style,
@@ -1005,20 +1052,17 @@ static bool html_redraw_inline_background(int x,
 	}
 	/* and plot the image */
 	if (plot_content) {
-		int width = content_get_width(box->background);
-		int height = content_get_height(box->background);
-
 		if (!repeat_x) {
 			if (r.x0 < x)
 				r.x0 = x;
-			if (r.x1 > x + width * scale)
-				r.x1 = x + width * scale;
+			if (r.x1 > x + image_width * scale)
+				r.x1 = ceil(x + image_width * scale);
 		}
 		if (!repeat_y) {
 			if (r.y0 < y)
 				r.y0 = y;
-			if (r.y1 > y + height * scale)
-				r.y1 = y + height * scale;
+			if (r.y1 > y + image_height * scale)
+				r.y1 = ceil(y + image_height * scale);
 		}
 		/* valid clipping rectangles only */
 		if ((r.x0 < r.x1) && (r.y0 < r.y1)) {
@@ -1031,8 +1075,8 @@ static bool html_redraw_inline_background(int x,
 
 			bg_data.x = x;
 			bg_data.y = y;
-			bg_data.width = ceilf(width * scale);
-			bg_data.height = ceilf(height * scale);
+			bg_data.width = ceil(image_width * scale);
+			bg_data.height = ceil(image_height * scale);
 			bg_data.background_colour = *background_colour;
 			bg_data.scale = scale;
 			bg_data.repeat_x = repeat_x;

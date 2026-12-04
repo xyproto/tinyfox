@@ -22,6 +22,11 @@ typedef int svgtiny_colour;
 #define svgtiny_BLUE(c) ((c) & 0xff)
 #endif
 
+typedef enum {
+	svgtiny_FILL_NONZERO,
+	svgtiny_FILL_EVENODD
+} svgtiny_fill_rule;
+
 struct svgtiny_shape {
 	float *path;
 	unsigned int path_length;
@@ -30,6 +35,7 @@ struct svgtiny_shape {
 	svgtiny_colour fill;
 	svgtiny_colour stroke;
 	int stroke_width;
+	svgtiny_fill_rule fill_rule;
 };
 
 struct svgtiny_diagram {

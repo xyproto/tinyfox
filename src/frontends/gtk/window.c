@@ -1354,6 +1354,11 @@ gui_window_get_dimensions(struct gui_window *gw, int *width, int *height)
 }
 
 
+static float gui_window_get_device_scale(struct gui_window *gw)
+{
+	return gtk_widget_get_scale_factor(gw->layout);
+}
+
 static void gui_window_start_selection(struct gui_window *g)
 {
 	gtk_widget_grab_focus(g->layout);
@@ -1660,6 +1665,7 @@ static struct gui_window_table window_table = {
 	.get_scroll = gui_window_get_scroll,
 	.set_scroll = gui_window_set_scroll,
 	.get_dimensions = gui_window_get_dimensions,
+	.get_device_scale = gui_window_get_device_scale,
 	.event = gui_window_event,
 
 	.set_icon = gui_window_set_icon,

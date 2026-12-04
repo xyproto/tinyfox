@@ -49,6 +49,7 @@
 #include "content/content_debug.h"
 
 #include "html/html.h"
+#include "css/utils.h"
 #include "html/box.h"
 #include "html/form_internal.h"
 #include "javascript/js.h"
@@ -4522,6 +4523,20 @@ float browser_window_get_scale(struct browser_window *bw)
 	return bw->scale;
 }
 
+
+float browser_window_get_device_pixel_ratio(struct browser_window *bw)
+{
+	struct browser_window *root;
+	float ratio = FIXTOINT(css_unit_css2device_px(F_1, nscss_screen_dpi) + F_0_5);
+
+	if (bw == NULL)
+		return ratio;
+	root = browser_window_get_root(bw);
+	ratio *= browser_window_get_scale(bw);
+	if (root->window != NULL)
+		ratio *= guit->window->get_device_scale(root->window);
+	return ratio;
+}
 
 /* exported interface documented in tinysurf/browser_window.h */
 struct browser_window *browser_window_find_target(struct browser_window *bw,

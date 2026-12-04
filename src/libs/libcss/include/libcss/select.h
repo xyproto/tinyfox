@@ -245,6 +245,11 @@ css_error css_libcss_node_data_handler(css_select_handler *handler,
 css_error css_select_ctx_create(css_select_ctx **result);
 css_error css_select_ctx_destroy(css_select_ctx *ctx);
 
+/** Match an HTML media attribute using the stylesheet media-query engine. */
+css_error css_select_ctx_match_media(css_select_ctx *ctx,
+		const char *query, size_t length, const css_unit_ctx *unit_ctx,
+		const css_media *media, bool *match);
+
 css_error css_select_ctx_append_host_sheet(css_select_ctx *ctx,
 					   const css_stylesheet *sheet,
 					   const char *media);

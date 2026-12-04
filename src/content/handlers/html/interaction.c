@@ -1390,12 +1390,7 @@ static nserror mouse_action_drag_none(html_content *html,
 	union content_msg_data msg_data;
 	lwc_string *path;
 
-	/**
-	 * computed state
-	 *
-	 * not on heap to avoid allocation or stack because it is large
-	 */
-	static struct mouse_action_state mas;
+	struct mouse_action_state mas;
 
 	res = get_mouse_action_node(html, x, y, &mas);
 	if (res != NSERROR_OK) {
@@ -1471,8 +1466,10 @@ static nserror mouse_action_drag_none(html_content *html,
 	/* fire dom click event */
 	if ((mouse & BROWSER_MOUSE_CLICK_1) &&
 	    mas.result.action != ACTION_NOSEND) {
-		fire_dom_mouse_event(
-			corestring_dom_click, mas.node, bw, x, y, 0);
+		if (!fire_dom_mouse_event(
+			    corestring_dom_click, mas.node, bw, x, y, 0)) {
+			return NSERROR_OK;
+		}
 	}
 
 	/* deferred actions that can cause this browser_window to be destroyed

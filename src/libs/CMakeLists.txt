@@ -304,6 +304,7 @@ nslib(libcss
   libcss/src/select/properties/background_attachment.c
   libcss/src/select/properties/background_color.c
   libcss/src/select/properties/background_image.c
+  libcss/src/select/properties/background_size.c
   libcss/src/select/properties/background_position.c
   libcss/src/select/properties/background_repeat.c
   libcss/src/select/properties/border_bottom_color.c

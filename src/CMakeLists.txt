@@ -91,6 +91,7 @@ set(TINYSURF_CORE_SOURCES
   content/handlers/html/forms.c
   content/handlers/html/html.c
   content/handlers/html/imagemap.c
+  content/handlers/html/image_select.c
   content/handlers/html/interaction.c
   content/handlers/html/layout.c
   content/handlers/html/layout_flex.c

@@ -1271,6 +1271,13 @@ uint8_t css_computed_white_space(const css_computed_style *style)
 	return get_white_space(style);
 }
 
+uint8_t css_computed_background_size(const css_computed_style *style,
+		css_fixed *width, css_unit *width_unit,
+		css_fixed *height, css_unit *height_unit)
+{
+	return get_background_size(style, width, width_unit, height, height_unit);
+}
+
 uint8_t css_computed_background_position(const css_computed_style *style,
 					 css_fixed *hlength,
 					 css_unit *hunit,
@@ -1642,6 +1649,13 @@ css_error css__compute_absolute_values(const css_computed_style *parent,
 					     &ex_size.data.length,
 					     get_background_position,
 					     set_background_position);
+	if (error != CSS_OK)
+		return error;
+
+	error = compute_absolute_length_pair(style,
+					     &ex_size.data.length,
+					     get_background_size,
+					     set_background_size);
 	if (error != CSS_OK)
 		return error;
 

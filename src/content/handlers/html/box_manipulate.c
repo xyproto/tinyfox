@@ -165,6 +165,7 @@ struct box *box_create(css_select_results *styles,
 	box->id = id;
 	box->background = NULL;
 	box->object = NULL;
+	box->object_scale = 0;
 	box->object_params = NULL;
 	box->iframe = NULL;
 	box->node = NULL;

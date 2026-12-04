@@ -80,6 +80,8 @@ style = {
     ('grid_row_end', 1, 'string'),
     ('background_position', 1, (('length',), ('length',)),
         'CSS_BACKGROUND_POSITION_SET'),
+    ('background_size', 2, (('length',), ('length',)),
+        'CSS_BACKGROUND_SIZE_SET'),
     ('border_top_color', 2, 'color'),
     ('border_right_color', 2, 'color'),
     ('border_bottom_color', 2, 'color'),

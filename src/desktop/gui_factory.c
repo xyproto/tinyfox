@@ -131,6 +131,11 @@ static void gui_default_console_log(struct gui_window *gw,
 }
 
 
+static float gui_default_window_get_device_scale(struct gui_window *gw)
+{
+	return 1;
+}
+
 /** verify window table is valid */
 static nserror verify_window_register(struct gui_window_table *gwt)
 {
@@ -164,6 +169,8 @@ static nserror verify_window_register(struct gui_window_table *gwt)
 
 
 	/* fill in the optional entries with defaults */
+	if (gwt->get_device_scale == NULL)
+		gwt->get_device_scale = gui_default_window_get_device_scale;
 	if (gwt->set_title == NULL) {
 		gwt->set_title = gui_default_window_set_title;
 	}

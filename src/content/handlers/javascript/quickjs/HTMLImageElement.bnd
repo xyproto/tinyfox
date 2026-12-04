@@ -31,6 +31,11 @@ setter HTMLImageElement::name();
 getter HTMLImageElement::src();
 setter HTMLImageElement::src();
 
+getter HTMLImageElement::currentSrc()
+%{
+	return qjsky_image_current_src(ctx, priv->parent.parent.parent.node);
+%}
+
 getter HTMLImageElement::useMap();
 setter HTMLImageElement::useMap();
 

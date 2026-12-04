@@ -377,6 +377,9 @@ browser_window_set_scale(struct browser_window *bw, float scale, bool absolute);
  */
 float browser_window_get_scale(struct browser_window *bw);
 
+/** Physical pixels per CSS pixel, including zoom and display backing scale. */
+float browser_window_get_device_pixel_ratio(struct browser_window *bw);
+
 
 /**
  * Get access to any page features at the given coordinates.

@@ -1043,6 +1043,34 @@ svgtiny_parse_offset(const char *text, size_t textlen, float *offset)
 }
 
 
+static svgtiny_code
+svgtiny_parse_fill_rule(const char *text, size_t length,
+		svgtiny_fill_rule inherited, svgtiny_fill_rule *rule)
+{
+	const char *end = text + length;
+	const char *cursor = text;
+	svgtiny_fill_rule parsed;
+
+	advance_whitespace(&cursor, end);
+	if (end - cursor < 7)
+		return svgtiny_SVG_ERROR;
+	if (memcmp(cursor, "nonzero", 7) == 0) {
+		parsed = svgtiny_FILL_NONZERO;
+	} else if (memcmp(cursor, "evenodd", 7) == 0) {
+		parsed = svgtiny_FILL_EVENODD;
+	} else if (memcmp(cursor, "inherit", 7) == 0) {
+		parsed = inherited;
+	} else {
+		return svgtiny_SVG_ERROR;
+	}
+	cursor += 7;
+	advance_whitespace(&cursor, end);
+	if (cursor != end)
+		return svgtiny_SVG_ERROR;
+	*rule = parsed;
+	return svgtiny_OK;
+}
+
 /**
  * dispatch parse operation
  */
@@ -1087,6 +1115,12 @@ dispatch_op(const char *value,
 
 	case SVGTIOP_OFFSET:
 		res = svgtiny_parse_offset(value, value_len, styleop->value);
+		break;
+
+	case SVGTIOP_FILLRULE:
+		res = svgtiny_parse_fill_rule(value, value_len,
+				*((svgtiny_fill_rule *)styleop->param),
+				styleop->value);
 		break;
 	}
 	return res;
@@ -1466,6 +1500,69 @@ svgtiny_parse_color(const char *text, size_t textlen, svgtiny_colour *c)
 	return svgtiny_SVG_ERROR;
 }
 
+static void svgtiny_parse_aspect_ratio(const char *text, size_t length,
+		bool *none, bool *slice, float *align_x, float *align_y)
+{
+	const char *cursor, *end;
+	bool parsed_none = false, parsed_slice = false;
+	float x = 0.5f, y = 0.5f;
+
+	if (text == NULL)
+		return;
+	cursor = text;
+	end = text + length;
+	advance_whitespace(&cursor, end);
+	if (end - cursor > 5 && memcmp(cursor, "defer", 5) == 0) {
+		cursor += 5;
+		advance_whitespace(&cursor, end);
+	}
+	if (end - cursor >= 4 && memcmp(cursor, "none", 4) == 0) {
+		parsed_none = true;
+		cursor += 4;
+	} else if (end - cursor >= 8 && cursor[0] == 'x' &&
+			cursor[4] == 'Y') {
+		if (memcmp(cursor + 1, "Min", 3) == 0)
+			x = 0;
+		else if (memcmp(cursor + 1, "Max", 3) == 0)
+			x = 1;
+		else if (memcmp(cursor + 1, "Mid", 3) != 0)
+			return;
+		if (memcmp(cursor + 5, "Min", 3) == 0)
+			y = 0;
+		else if (memcmp(cursor + 5, "Max", 3) == 0)
+			y = 1;
+		else if (memcmp(cursor + 5, "Mid", 3) != 0)
+			return;
+		cursor += 8;
+	} else {
+		return;
+	}
+	if (cursor < end) {
+		const char *before = cursor;
+		advance_whitespace(&cursor, end);
+		if (cursor != end) {
+			if (cursor == before)
+				return;
+			if (end - cursor >= 4 && memcmp(cursor, "meet", 4) == 0) {
+				cursor += 4;
+			} else if (end - cursor >= 5 &&
+					memcmp(cursor, "slice", 5) == 0) {
+				parsed_slice = true;
+				cursor += 5;
+			} else {
+				return;
+			}
+			advance_whitespace(&cursor, end);
+		}
+	}
+	if (cursor != end)
+		return;
+	*none = parsed_none;
+	*slice = parsed_slice;
+	*align_x = x;
+	*align_y = y;
+}
+
 /**
  * parse a viewbox attribute
  *
@@ -1476,6 +1573,8 @@ svgtiny_parse_color(const char *text, size_t textlen, svgtiny_colour *c)
  */
 svgtiny_code svgtiny_parse_viewbox(const char *text,
 				   size_t textlen,
+				   const char *aspect,
+				   size_t aspectlen,
 				   float viewport_width,
 				   float viewport_height,
 				   struct svgtiny_transformation_matrix *tm)
@@ -1486,6 +1585,10 @@ svgtiny_code svgtiny_parse_viewbox(const char *text,
 	float paramv[4];
 	int paramidx = 0;
 	svgtiny_code res;
+	bool none = false, slice = false;
+	float align_x = 0.5f, align_y = 0.5f;
+	float sx, sy, tx, ty;
+	struct svgtiny_transformation_matrix original = *tm;
 
 	/* advance cursor past optional whitespace */
 	advance_whitespace(&cursor, textend);
@@ -1511,15 +1614,29 @@ svgtiny_code svgtiny_parse_viewbox(const char *text,
 	cursor = paramend;
 	advance_whitespace(&cursor, textend);
 
-	if (cursor != textend) {
+	if (cursor != textend || paramv[2] <= 0 || paramv[3] <= 0) {
 		/* syntax error */
 		return svgtiny_SVG_ERROR;
 	}
 
-	tm->a = (float)viewport_width / paramv[2];
-	tm->d = (float)viewport_height / paramv[3];
-	tm->e += -paramv[0] * tm->a;
-	tm->f += -paramv[1] * tm->d;
+	svgtiny_parse_aspect_ratio(aspect, aspectlen, &none, &slice,
+			&align_x, &align_y);
+	sx = viewport_width / paramv[2];
+	sy = viewport_height / paramv[3];
+	if (!none)
+		sx = sy = slice ? fmaxf(sx, sy) : fminf(sx, sy);
+	tx = -paramv[0] * sx;
+	ty = -paramv[1] * sy;
+	if (!none) {
+		tx += (viewport_width - paramv[2] * sx) * align_x;
+		ty += (viewport_height - paramv[3] * sy) * align_y;
+	}
+	tm->a = original.a * sx;
+	tm->b = original.b * sx;
+	tm->c = original.c * sy;
+	tm->d = original.d * sy;
+	tm->e = original.a * tx + original.c * ty + original.e;
+	tm->f = original.b * tx + original.d * ty + original.f;
 
 	return svgtiny_OK;
 }

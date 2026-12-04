@@ -443,6 +443,9 @@ struct box {
 	 */
 	struct hlcache_handle *object;
 
+	/** Responsive image intrinsic-size correction; zero means unscaled. */
+	double object_scale;
+
 	/**
 	 * Parameters for the object, or NULL.
 	 */

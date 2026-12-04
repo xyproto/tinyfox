@@ -34,6 +34,8 @@ set(urlescape_SRCS ${SRC}/utils/url.c log.c urlescape.c)
 set(utils_SRCS ${NSURL_SOURCES} ${SRC}/utils/utils.c ${SRC}/utils/filepath.c ${SRC}/utils/messages.c
   ${SRC}/utils/hashtable.c ${SRC}/utils/corestrings.c log.c utils.c)
 set(time_SRCS ${SRC}/utils/time.c log.c time.c)
+set(svgpath_SRCS svgpath.c)
+set(image_select_SRCS image_select.c ${SRC}/content/handlers/html/image_select.c)
 set(mimesniff_SRCS ${NSURL_SOURCES} ${SRC}/utils/hashtable.c ${SRC}/utils/corestrings.c
   ${SRC}/utils/http/generics.c ${SRC}/utils/http/content-type.c
   ${SRC}/utils/http/primitives.c ${SRC}/utils/messages.c
@@ -49,7 +51,7 @@ target_include_directories(malloc_fig PRIVATE ${PROJECT_SOURCE_DIR})
 target_link_libraries(malloc_fig PRIVATE ${CMAKE_DL_LIBS})
 
 set(TESTS nsurl searchweb urldbtest bloom hashtable hashmap urlescape utils time
-  mimesniff)
+  mimesniff svgpath image_select)
 foreach(test ${TESTS})
   add_executable(test_${test} ${${test}_SRCS})
   set_target_properties(test_${test} PROPERTIES OUTPUT_NAME ${test})
@@ -77,6 +79,8 @@ foreach(test ${TESTS})
     ZLIB::ZLIB PkgConfig::CHECK $<$<PLATFORM_ID:Windows>:ws2_32>)
   add_test(NAME ${test} COMMAND test_${test} WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 endforeach()
+target_link_libraries(test_svgpath PRIVATE libsvgtiny)
+target_link_libraries(test_image_select PRIVATE libcss m)
 target_include_directories(test_searchweb PRIVATE ${PROJECT_BINARY_DIR}/src/gen)
 target_sources(test_searchweb PRIVATE ${PROJECT_BINARY_DIR}/src/gen/search_engines.inc)
 target_link_libraries(test_hashmap PRIVATE malloc_fig)

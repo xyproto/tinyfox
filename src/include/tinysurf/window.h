@@ -244,6 +244,9 @@ struct gui_window_table {
 				  int *width,
 				  int *height);
 
+	/** Optional backing-store pixels per GUI coordinate; defaults to 1. */
+	float (*get_device_scale)(struct gui_window *gw);
+
 
 	/**
 	 * Miscellaneous event occurred for a window

@@ -207,6 +207,7 @@ static void ignore_msg(uint32_t severity, void *ctx, const char *msg, ...)
 static void svgtiny_parse_paint_attributes(dom_element *node,
 					   struct svgtiny_parse_state *state)
 {
+	svgtiny_fill_rule inherited_fill_rule = state->fill_rule;
 	struct svgtiny_parse_internal_operation ops[] = {
 		{/* fill color */
 		 state->interned_fill,
@@ -223,6 +224,10 @@ static void svgtiny_parse_paint_attributes(dom_element *node,
 		 SVGTIOP_INTLENGTH,
 		 &state->viewport_width,
 		 &state->stroke_width},
+		{state->interned_fill_rule,
+		 SVGTIOP_FILLRULE,
+		 &inherited_fill_rule,
+		 &state->fill_rule},
 		{NULL, SVGTIOP_NONE, NULL, NULL},
 	};
 
@@ -939,11 +944,24 @@ svgtiny_parse_svg(dom_element *svg, struct svgtiny_parse_state state)
 	}
 
 	if (view_box) {
+		dom_string *aspect = NULL;
+
+		exc = dom_element_get_attribute(svg,
+				state.interned_preserveAspectRatio, &aspect);
+		if (exc != DOM_NO_ERR) {
+			dom_string_unref(view_box);
+			svgtiny_cleanup_state_local(&state);
+			return svgtiny_LIBDOM_ERROR;
+		}
 		svgtiny_parse_viewbox(dom_string_data(view_box),
 				      dom_string_byte_length(view_box),
+				      aspect != NULL ? dom_string_data(aspect) : NULL,
+				      aspect != NULL ? dom_string_byte_length(aspect) : 0,
 				      state.viewport_width,
 				      state.viewport_height,
 				      &state.ctm);
+		if (aspect != NULL)
+			dom_string_unref(aspect);
 		dom_string_unref(view_box);
 	}
 
@@ -1142,6 +1160,7 @@ static svgtiny_code initialise_parse_state(struct svgtiny_parse_state *state,
 	state->fill = 0x000000;
 	state->stroke = svgtiny_TRANSPARENT;
 	state->stroke_width = 1;
+	state->fill_rule = svgtiny_FILL_NONZERO;
 	return svgtiny_OK;
 }
 
@@ -1259,6 +1278,7 @@ struct svgtiny_shape *svgtiny_add_shape(struct svgtiny_parse_state *state)
 		shape->text = 0;
 		shape->fill = state->fill;
 		shape->stroke = state->stroke;
+		shape->fill_rule = state->fill_rule;
 		shape->stroke_width = lroundf((float)state->stroke_width *
 					      (state->ctm.a + state->ctm.d) /
 					      2.0);

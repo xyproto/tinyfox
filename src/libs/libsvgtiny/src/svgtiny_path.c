@@ -342,7 +342,7 @@ generate_path_scurveto(struct internal_path_state *state, int relative)
 		state->path.p[state->path.used++] = y1;
 		state->path.p[state->path.used++] = state->cubic_x =
 			state->cmd.p[cmdpc + 0];
-		state->path.p[state->path.used++] = state->cubic_x =
+		state->path.p[state->path.used++] = state->cubic_y =
 			state->cmd.p[cmdpc + 1];
 		state->path.p[state->path.used++] = state->quad_x =
 			state->prev_x = state->cmd.p[cmdpc + 2];
@@ -982,7 +982,7 @@ generate_path_ellipticalarc(struct internal_path_state *state, int relative)
 				state->path.p[state->path.used++] =
 					bzpoints[bzpnt + 3];
 				state->path.p[state->path.used++] =
-					state->cubic_y = state->quad_x =
+					state->cubic_x = state->quad_x =
 						state->prev_x =
 							bzpoints[bzpnt + 4];
 				state->path.p[state->path.used++] =

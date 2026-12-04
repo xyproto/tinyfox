@@ -742,7 +742,7 @@ getter Window::pageYOffset()
 
 getter Window::devicePixelRatio()
 %{
-	return JS_NewFloat64(ctx, window_scale(priv));
+	return JS_NewFloat64(ctx, browser_window_get_device_pixel_ratio(priv->win));
 %}
 
 method Window::scroll()

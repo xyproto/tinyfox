@@ -154,6 +154,12 @@ static void layout_get_object_dimensions(struct box *box,
 	assert(box->object != NULL);
 	assert(width != NULL && height != NULL);
 
+	double object_scale = box->object_scale > 0 ? box->object_scale : 1;
+	int intrinsic_width = fmin(INT_MAX,
+			content_get_width(box->object) * object_scale);
+	int intrinsic_height = fmin(INT_MAX,
+			content_get_height(box->object) * object_scale);
+
 	if (max_width >= 0 && min_width > max_width)
 		max_width = min_width;
 	if (max_height >= 0 && min_height > max_height)
@@ -163,8 +169,6 @@ static void layout_get_object_dimensions(struct box *box,
 		/* No given dimensions */
 
 		bool scaled = false;
-		int intrinsic_width = content_get_width(box->object);
-		int intrinsic_height = content_get_height(box->object);
 
 		/* use intrinsic dimensions */
 		*width = intrinsic_width;
@@ -204,8 +208,6 @@ static void layout_get_object_dimensions(struct box *box,
 	} else if (*width == AUTO) {
 		/* Have given height; width is calculated from the given height
 		 * and ratio of intrinsic dimensions */
-		int intrinsic_width = content_get_width(box->object);
-		int intrinsic_height = content_get_height(box->object);
 
 		if (intrinsic_height != 0)
 			*width = (*height * intrinsic_width) / intrinsic_height;
@@ -220,8 +222,6 @@ static void layout_get_object_dimensions(struct box *box,
 	} else if (*height == AUTO) {
 		/* Have given width; height is calculated from the given width
 		 * and ratio of intrinsic dimensions */
-		int intrinsic_width = content_get_width(box->object);
-		int intrinsic_height = content_get_height(box->object);
 
 		if (min_width > 0 && min_width > *width)
 			*width = min_width;
@@ -3403,7 +3403,7 @@ static bool layout_line(struct box *first,
 
 			content_reformat(b->object, false, b->width, b->height);
 
-			if (htype == CSS_HEIGHT_AUTO)
+			if (htype == CSS_HEIGHT_AUTO && b->object_scale == 0)
 				b->height = content_get_height(b->object);
 		}
 
