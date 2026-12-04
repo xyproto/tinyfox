@@ -34,20 +34,6 @@ PNG (`.png`) and JPEG (`.jpg` or `.jpeg`) are supported. Without a URL,
 TinySurf opens its configured homepage. The command exits with a nonzero status
 if the screenshot cannot be saved or the window is closed before capture.
 
-### Website compatibility
-
-TinySurf identifies as desktop Firefox 140 on Linux in HTTP requests and
-JavaScript, including when running on Windows. This helps avoid unsupported
-browser pages; it does not imply full Firefox feature support.
-
-Image-selection challenges support floated tile layouts and clicking labels
-whose checkboxes are hidden by CSS. Mouse press, release and click events are
-also delivered inside embedded frames. Challenges still require manual
-completion, and their providers may impose additional browser requirements.
-DuckDuckGo image challenges have been verified interactively. Google's
-reCAPTCHA checkbox responds, but its challenge popup is not yet verified
-working.
-
 ### General info
 
 * Version: 1.1.13
