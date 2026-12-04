@@ -316,8 +316,8 @@ static nserror search_web_ico_callback(hlcache_handle *ico,
 }
 
 static nserror search_web_omni_trimmed(const char *term,
-			enum search_web_omni_flags flags,
-			struct nsurl **url_out)
+				       enum search_web_omni_flags flags,
+				       struct nsurl **url_out)
 {
 	nserror ret;
 	nsurl *url;
@@ -380,7 +380,7 @@ static nserror search_web_omni_trimmed(const char *term,
 			snprintf(eterm,
 				 etermsize,
 				 strncmp(term, "//", 2) == 0 ? "https:%s"
-							      : "https://%s",
+							     : "https://%s",
 				 term);
 			ret = nsurl_create(eterm, &url);
 			free(eterm);
@@ -422,8 +422,8 @@ static nserror search_web_omni_trimmed(const char *term,
 
 /* exported interface documented in desktop/searchweb.h */
 nserror search_web_omni(const char *term,
-		      enum search_web_omni_flags flags,
-		      struct nsurl **url_out)
+			enum search_web_omni_flags flags,
+			struct nsurl **url_out)
 {
 	size_t length;
 	char *trimmed;

@@ -1401,10 +1401,14 @@ static nserror mouse_action_drag_none(html_content *html,
 	if (mas.iframe == NULL && mas.html_object.box == NULL) {
 		if (mouse & BROWSER_MOUSE_PRESS_1) {
 			fire_dom_mouse_event(corestring_dom_mousedown,
-					     mas.node, bw, x, y, 0);
+					     mas.node,
+					     bw,
+					     x,
+					     y,
+					     0);
 		} else if (mouse & BROWSER_MOUSE_CLICK_1) {
-			fire_dom_mouse_event(corestring_dom_mouseup,
-					     mas.node, bw, x, y, 0);
+			fire_dom_mouse_event(
+				corestring_dom_mouseup, mas.node, bw, x, y, 0);
 		}
 	}
 

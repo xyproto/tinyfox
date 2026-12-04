@@ -1043,9 +1043,10 @@ svgtiny_parse_offset(const char *text, size_t textlen, float *offset)
 }
 
 
-static svgtiny_code
-svgtiny_parse_fill_rule(const char *text, size_t length,
-		svgtiny_fill_rule inherited, svgtiny_fill_rule *rule)
+static svgtiny_code svgtiny_parse_fill_rule(const char *text,
+					    size_t length,
+					    svgtiny_fill_rule inherited,
+					    svgtiny_fill_rule *rule)
 {
 	const char *end = text + length;
 	const char *cursor = text;
@@ -1118,9 +1119,11 @@ dispatch_op(const char *value,
 		break;
 
 	case SVGTIOP_FILLRULE:
-		res = svgtiny_parse_fill_rule(value, value_len,
-				*((svgtiny_fill_rule *)styleop->param),
-				styleop->value);
+		res = svgtiny_parse_fill_rule(
+			value,
+			value_len,
+			*((svgtiny_fill_rule *)styleop->param),
+			styleop->value);
 		break;
 	}
 	return res;
@@ -1500,8 +1503,12 @@ svgtiny_parse_color(const char *text, size_t textlen, svgtiny_colour *c)
 	return svgtiny_SVG_ERROR;
 }
 
-static void svgtiny_parse_aspect_ratio(const char *text, size_t length,
-		bool *none, bool *slice, float *align_x, float *align_y)
+static void svgtiny_parse_aspect_ratio(const char *text,
+				       size_t length,
+				       bool *none,
+				       bool *slice,
+				       float *align_x,
+				       float *align_y)
 {
 	const char *cursor, *end;
 	bool parsed_none = false, parsed_slice = false;
@@ -1519,8 +1526,7 @@ static void svgtiny_parse_aspect_ratio(const char *text, size_t length,
 	if (end - cursor >= 4 && memcmp(cursor, "none", 4) == 0) {
 		parsed_none = true;
 		cursor += 4;
-	} else if (end - cursor >= 8 && cursor[0] == 'x' &&
-			cursor[4] == 'Y') {
+	} else if (end - cursor >= 8 && cursor[0] == 'x' && cursor[4] == 'Y') {
 		if (memcmp(cursor + 1, "Min", 3) == 0)
 			x = 0;
 		else if (memcmp(cursor + 1, "Max", 3) == 0)
@@ -1543,10 +1549,11 @@ static void svgtiny_parse_aspect_ratio(const char *text, size_t length,
 		if (cursor != end) {
 			if (cursor == before)
 				return;
-			if (end - cursor >= 4 && memcmp(cursor, "meet", 4) == 0) {
+			if (end - cursor >= 4 &&
+			    memcmp(cursor, "meet", 4) == 0) {
 				cursor += 4;
 			} else if (end - cursor >= 5 &&
-					memcmp(cursor, "slice", 5) == 0) {
+				   memcmp(cursor, "slice", 5) == 0) {
 				parsed_slice = true;
 				cursor += 5;
 			} else {
@@ -1619,8 +1626,8 @@ svgtiny_code svgtiny_parse_viewbox(const char *text,
 		return svgtiny_SVG_ERROR;
 	}
 
-	svgtiny_parse_aspect_ratio(aspect, aspectlen, &none, &slice,
-			&align_x, &align_y);
+	svgtiny_parse_aspect_ratio(
+		aspect, aspectlen, &none, &slice, &align_x, &align_y);
 	sx = viewport_width / paramv[2];
 	sy = viewport_height / paramv[3];
 	if (!none)

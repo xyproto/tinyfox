@@ -15,7 +15,9 @@
 #include "parse/properties/utils.h"
 
 css_error css__parse_background_size(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx, css_style *result)
+				     const parserutils_vector *vector,
+				     int32_t *ctx,
+				     css_style *result)
 {
 	int32_t orig_ctx = *ctx;
 	const css_token *token = parserutils_vector_peek(vector, *ctx);
@@ -39,22 +41,26 @@ css_error css__parse_background_size(css_language *c,
 		if ((len == 5 && strncasecmp(name, "cover", 5) == 0) ||
 		    (len == 7 && strncasecmp(name, "contain", 7) == 0)) {
 			parserutils_vector_iterate(vector, ctx);
-			return css__stylesheet_style_appendOPV(result,
-				CSS_PROP_BACKGROUND_SIZE, 0,
-				len == 5 ? BACKGROUND_SIZE_COVER : BACKGROUND_SIZE_CONTAIN);
+			return css__stylesheet_style_appendOPV(
+				result,
+				CSS_PROP_BACKGROUND_SIZE,
+				0,
+				len == 5 ? BACKGROUND_SIZE_COVER
+					 : BACKGROUND_SIZE_CONTAIN);
 		}
 	}
 	for (i = 0; i < 2; i++) {
 		bool match = false;
 		token = parserutils_vector_peek(vector, *ctx);
 		if (token != NULL && token->type == CSS_TOKEN_IDENT)
-			lwc_string_caseless_isequal(
-				token->idata, c->strings[AUTO], &match);
+			lwc_string_caseless_isequal(token->idata,
+						    c->strings[AUTO],
+						    &match);
 		if (match) {
 			parserutils_vector_iterate(vector, ctx);
 		} else {
-			error = css__parse_unit_specifier(c, vector, ctx,
-				UNIT_PX, &length[i], &unit[i]);
+			error = css__parse_unit_specifier(
+				c, vector, ctx, UNIT_PX, &length[i], &unit[i]);
 			if (error == CSS_INVALID && i == 1) {
 				length[i] = -1;
 				unit[i] = UNIT_PX;
@@ -73,8 +79,8 @@ css_error css__parse_background_size(css_language *c,
 	error = css__stylesheet_style_appendOPV(
 		result, CSS_PROP_BACKGROUND_SIZE, 0, BACKGROUND_SIZE_SET);
 	if (error == CSS_OK)
-		error = css__stylesheet_style_vappend(result, 4,
-			length[0], unit[0], length[1], unit[1]);
+		error = css__stylesheet_style_vappend(
+			result, 4, length[0], unit[0], length[1], unit[1]);
 	if (error == CSS_OK)
 		return CSS_OK;
 invalid:
@@ -85,14 +91,16 @@ invalid:
 /* Fully transparent underlays can be omitted by the single-image renderer.
  * Reject other gradients rather than silently discarding visible layers. */
 static css_error parse_transparent_gradient(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx)
+					    const parserutils_vector *vector,
+					    int32_t *ctx)
 {
 	const css_token *token = parserutils_vector_iterate(vector, ctx);
 	unsigned stops = 0;
 
 	if (token == NULL || token->type != CSS_TOKEN_FUNCTION ||
 	    lwc_string_length(token->idata) != 15 ||
-	    strncasecmp(lwc_string_data(token->idata), "linear-gradient", 15) != 0)
+	    strncasecmp(lwc_string_data(token->idata), "linear-gradient", 15) !=
+		    0)
 		return CSS_INVALID;
 
 	do {
@@ -113,12 +121,14 @@ static css_error parse_transparent_gradient(css_language *c,
 }
 
 css_error css__parse_background_image_layers(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx, css_style *result)
+					     const parserutils_vector *vector,
+					     int32_t *ctx,
+					     css_style *result)
 {
 	int32_t orig_ctx = *ctx;
 	const css_token *token = parserutils_vector_peek(vector, *ctx);
-	enum flag_value flag = token != NULL ?
-		get_css_flag_value(c, token) : FLAG_VALUE__NONE;
+	enum flag_value flag = token != NULL ? get_css_flag_value(c, token)
+					     : FLAG_VALUE__NONE;
 	css_error error = css__parse_background_image(c, vector, ctx, result);
 
 	if (error != CSS_OK || flag != FLAG_VALUE__NONE)
@@ -138,14 +148,14 @@ css_error css__parse_background_image_layers(css_language *c,
 }
 
 static css_error parse_transparent_underlays(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx,
-		css_style *color_style, bool *color)
+					     const parserutils_vector *vector,
+					     int32_t *ctx,
+					     css_style *color_style,
+					     bool *color)
 {
-	const css_prop_handler parsers[] = {
-		css__parse_background_attachment,
-		css__parse_background_position,
-		css__parse_background_repeat
-	};
+	const css_prop_handler parsers[] = {css__parse_background_attachment,
+					    css__parse_background_position,
+					    css__parse_background_repeat};
 	const css_token *token;
 	css_style *ignored;
 	css_error error = css__stylesheet_style_create(c->sheet, &ignored);
@@ -167,10 +177,12 @@ static css_error parse_transparent_underlays(css_language *c,
 			break;
 		consumeWhitespace(vector, ctx);
 
-		while ((token = parserutils_vector_peek(vector, *ctx)) != NULL &&
+		while ((token = parserutils_vector_peek(vector, *ctx)) !=
+			       NULL &&
 		       !tokenIsChar(token, ',') && !tokenIsChar(token, '!')) {
 			size_t i;
-			for (i = 0; i < sizeof(parsers) / sizeof(parsers[0]); i++) {
+			for (i = 0; i < sizeof(parsers) / sizeof(parsers[0]);
+			     i++) {
 				if (seen[i])
 					continue;
 				error = parsers[i](c, vector, ctx, ignored);
@@ -334,13 +346,15 @@ css_error css__parse_background(css_language *c,
 				error = CSS_INVALID;
 				goto css__parse_background_cleanup;
 			}
-			error = css__parse_background_size(c, vector, ctx, result);
+			error = css__parse_background_size(
+				c, vector, ctx, result);
 			if (error != CSS_OK)
 				goto css__parse_background_cleanup;
 			size = false;
 		} else if ((attachment) &&
-		    (error = css__parse_background_attachment(
-			     c, vector, ctx, attachment_style)) == CSS_OK) {
+			   (error = css__parse_background_attachment(
+				    c, vector, ctx, attachment_style)) ==
+				   CSS_OK) {
 			attachment = false;
 		} else if ((color) &&
 			   (error = css__parse_background_color(
@@ -432,7 +446,10 @@ css_error css__parse_background(css_language *c,
 
 	if (size) {
 		error = css__stylesheet_style_appendOPV(
-			result, CSS_PROP_BACKGROUND_SIZE, 0, BACKGROUND_SIZE_SET);
+			result,
+			CSS_PROP_BACKGROUND_SIZE,
+			0,
+			BACKGROUND_SIZE_SET);
 		if (error == CSS_OK)
 			error = css__stylesheet_style_vappend(
 				result, 4, -1, UNIT_PX, -1, UNIT_PX);

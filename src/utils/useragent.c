@@ -28,7 +28,7 @@
 static const char *core_user_agent_string = NULL;
 
 #ifndef TINYSURF_UA_FORMAT_STRING
-#define TINYSURF_UA_FORMAT_STRING \
+#define TINYSURF_UA_FORMAT_STRING                                              \
 	"Mozilla/5.0 (%s; rv:140.0) Gecko/20100101 Firefox/%d.%d"
 #endif
 
@@ -42,23 +42,14 @@ static void user_agent_build_string(void)
 	char *ua_string;
 	int len;
 
-	len = snprintf(NULL,
-		       0,
-		       TINYSURF_UA_FORMAT_STRING,
-		       sysname,
-		       140,
-		       0);
+	len = snprintf(NULL, 0, TINYSURF_UA_FORMAT_STRING, sysname, 140, 0);
 	ua_string = malloc(len + 1);
 	if (!ua_string) {
 		/** \todo this needs handling better */
 		return;
 	}
-	snprintf(ua_string,
-		 len + 1,
-		 TINYSURF_UA_FORMAT_STRING,
-		 sysname,
-		 140,
-		 0);
+	snprintf(
+		ua_string, len + 1, TINYSURF_UA_FORMAT_STRING, sysname, 140, 0);
 
 	core_user_agent_string = ua_string;
 

@@ -1171,8 +1171,8 @@ static bool box_iframe(dom_node *n,
 }
 
 
-static nserror box_image_source_usable(dom_node *source, html_content *content,
-		bool *usable)
+static nserror
+box_image_source_usable(dom_node *source, html_content *content, bool *usable)
 {
 	char *media = NULL, *type = NULL;
 	content_type ctype;
@@ -1186,8 +1186,11 @@ static nserror box_image_source_usable(dom_node *source, html_content *content,
 	}
 	if (media != NULL) {
 		error = css_select_ctx_match_media(content->select_ctx,
-				media, strlen(media), &content->unit_len_ctx,
-				&content->media, usable);
+						   media,
+						   strlen(media),
+						   &content->unit_len_ctx,
+						   &content->media,
+						   usable);
 		if (error == CSS_NOMEM)
 			return NSERROR_NOMEM;
 		if (error != CSS_OK || !*usable)
@@ -1239,9 +1242,13 @@ static bool box_image_has_lazy_class(const char *classes)
 	return false;
 }
 
-static bool box_image_select_srcset(dom_node *node, html_content *content,
-		double auto_size, double density, bool lazy, const char *fallback,
-		struct html_image_candidate *candidate)
+static bool box_image_select_srcset(dom_node *node,
+				    html_content *content,
+				    double auto_size,
+				    double density,
+				    bool lazy,
+				    const char *fallback,
+				    struct html_image_candidate *candidate)
 {
 	char *srcset = NULL, *deferred = NULL, *sizes = NULL;
 	double source_size;
@@ -1250,30 +1257,41 @@ static bool box_image_select_srcset(dom_node *node, html_content *content,
 
 	*candidate = (struct html_image_candidate){0};
 	if (!box_get_attribute(node, "srcset", content->bctx, &srcset) ||
-			!box_get_attribute(node, "data-srcset", content->bctx, &deferred) ||
-			!box_get_attribute(node, "sizes", content->bctx, &sizes))
+	    !box_get_attribute(node, "data-srcset", content->bctx, &deferred) ||
+	    !box_get_attribute(node, "sizes", content->bctx, &sizes))
 		return false;
-	error = html_image_source_size(sizes, content->select_ctx,
-			&content->unit_len_ctx, &content->media, auto_size, &source_size);
+	error = html_image_source_size(sizes,
+				       content->select_ctx,
+				       &content->unit_len_ctx,
+				       &content->media,
+				       auto_size,
+				       &source_size);
 	if (error != CSS_OK) {
-		NSLOG(tinysurf, ERROR, "Unable to evaluate image sizes: %d", error);
+		NSLOG(tinysurf,
+		      ERROR,
+		      "Unable to evaluate image sizes: %d",
+		      error);
 		return false;
 	}
-	html_image_srcset_select(srcset, source_size, density, fallback, candidate);
+	html_image_srcset_select(
+		srcset, source_size, density, fallback, candidate);
 	/* Eager fallback for the common script-driven lazyload convention. */
 	if (deferred != NULL && (srcset == NULL || lazy) &&
-			html_image_srcset_select(deferred, source_size, density, NULL,
-					&alternative) &&
-			(srcset == NULL || candidate->url == NULL ||
-			 (candidate->density < density &&
-			  alternative.density > candidate->density)))
+	    html_image_srcset_select(
+		    deferred, source_size, density, NULL, &alternative) &&
+	    (srcset == NULL || candidate->url == NULL ||
+	     (candidate->density < density &&
+	      alternative.density > candidate->density)))
 		*candidate = alternative;
 	return true;
 }
 
-static bool box_image_get_candidate(dom_node *n, html_content *content,
-		double auto_size, double density, const char *fallback,
-		struct html_image_candidate *candidate)
+static bool box_image_get_candidate(dom_node *n,
+				    html_content *content,
+				    double auto_size,
+				    double density,
+				    const char *fallback,
+				    struct html_image_candidate *candidate)
 {
 	dom_node *parent = NULL, *child = NULL, *next;
 	char *classes = NULL, *loading = NULL;
@@ -1281,10 +1299,10 @@ static bool box_image_get_candidate(dom_node *n, html_content *content,
 
 	*candidate = (struct html_image_candidate){0};
 	if (!box_get_attribute(n, "class", content->bctx, &classes) ||
-			!box_get_attribute(n, "loading", content->bctx, &loading))
+	    !box_get_attribute(n, "loading", content->bctx, &loading))
 		return false;
 	lazy = box_image_has_lazy_class(classes) ||
-			(loading != NULL && strcasecmp(loading, "lazy") == 0);
+	       (loading != NULL && strcasecmp(loading, "lazy") == 0);
 
 	if (dom_node_get_parent_node(n, &parent) == DOM_NO_ERR &&
 	    parent != NULL && box_node_name_is(parent, "picture")) {
@@ -1297,9 +1315,17 @@ static bool box_image_get_candidate(dom_node *n, html_content *content,
 				    DOM_NO_ERR &&
 			    type == DOM_ELEMENT_NODE &&
 			    box_node_name_is(child, "source")) {
-				if (box_image_source_usable(child, content, &usable) != NSERROR_OK ||
-						(usable && !box_image_select_srcset(child, content,
-								auto_size, density, lazy, NULL, candidate))) {
+				if (box_image_source_usable(
+					    child, content, &usable) !=
+					    NSERROR_OK ||
+				    (usable &&
+				     !box_image_select_srcset(child,
+							      content,
+							      auto_size,
+							      density,
+							      lazy,
+							      NULL,
+							      candidate))) {
 					success = false;
 					break;
 				}
@@ -1318,8 +1344,13 @@ static bool box_image_get_candidate(dom_node *n, html_content *content,
 	}
 
 	if (success && candidate->url == NULL)
-		success = box_image_select_srcset(n, content, auto_size,
-				density, lazy, fallback, candidate);
+		success = box_image_select_srcset(n,
+						  content,
+						  auto_size,
+						  density,
+						  lazy,
+						  fallback,
+						  candidate);
 	return success;
 }
 
@@ -1344,10 +1375,12 @@ static bool box_image(dom_node *n,
 	char *fallback = NULL;
 	struct html_image_candidate candidate;
 	double auto_size = 0;
-	double density = FIXTOFLT(css_unit_len2device_px(NULL,
-			&content->unit_len_ctx, INTTOFIX(1), CSS_UNIT_PX));
-	double device_ratio = content->bw != NULL ?
-			browser_window_get_device_pixel_ratio(content->bw) : density;
+	double density = FIXTOFLT(css_unit_len2device_px(
+		NULL, &content->unit_len_ctx, INTTOFIX(1), CSS_UNIT_PX));
+	double device_ratio = content->bw != NULL
+				      ? browser_window_get_device_pixel_ratio(
+						content->bw)
+				      : density;
 
 	if (box->style &&
 	    ns_computed_display(box->style, box_is_root(n)) == CSS_DISPLAY_NONE)
@@ -1382,11 +1415,11 @@ static bool box_image(dom_node *n,
 
 	wtype = css_computed_width(box->style, &value, &wunit);
 	if (wtype == CSS_WIDTH_SET && wunit != CSS_UNIT_PCT) {
-		auto_size = FIXTOFLT(css_unit_len2css_px(box->style,
-				&content->unit_len_ctx, value, wunit));
+		auto_size = FIXTOFLT(css_unit_len2css_px(
+			box->style, &content->unit_len_ctx, value, wunit));
 	}
-	if (!box_image_get_candidate(n, content, auto_size, device_ratio,
-			fallback, &candidate))
+	if (!box_image_get_candidate(
+		    n, content, auto_size, device_ratio, fallback, &candidate))
 		return false;
 
 	/* get image URL */

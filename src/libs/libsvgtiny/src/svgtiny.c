@@ -946,20 +946,21 @@ svgtiny_parse_svg(dom_element *svg, struct svgtiny_parse_state state)
 	if (view_box) {
 		dom_string *aspect = NULL;
 
-		exc = dom_element_get_attribute(svg,
-				state.interned_preserveAspectRatio, &aspect);
+		exc = dom_element_get_attribute(
+			svg, state.interned_preserveAspectRatio, &aspect);
 		if (exc != DOM_NO_ERR) {
 			dom_string_unref(view_box);
 			svgtiny_cleanup_state_local(&state);
 			return svgtiny_LIBDOM_ERROR;
 		}
-		svgtiny_parse_viewbox(dom_string_data(view_box),
-				      dom_string_byte_length(view_box),
-				      aspect != NULL ? dom_string_data(aspect) : NULL,
-				      aspect != NULL ? dom_string_byte_length(aspect) : 0,
-				      state.viewport_width,
-				      state.viewport_height,
-				      &state.ctm);
+		svgtiny_parse_viewbox(
+			dom_string_data(view_box),
+			dom_string_byte_length(view_box),
+			aspect != NULL ? dom_string_data(aspect) : NULL,
+			aspect != NULL ? dom_string_byte_length(aspect) : 0,
+			state.viewport_width,
+			state.viewport_height,
+			&state.ctm);
 		if (aspect != NULL)
 			dom_string_unref(aspect);
 		dom_string_unref(view_box);

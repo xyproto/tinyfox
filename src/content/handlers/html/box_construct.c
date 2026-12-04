@@ -441,28 +441,44 @@ static void box_construct_generate(dom_node *n,
 			struct box *flt;
 
 			/* Generated floats need the same inline-container and
-			 * float wrapper as floats originating from DOM nodes. */
+			 * float wrapper as floats originating from DOM nodes.
+			 */
 			if (container == NULL ||
 			    container->type != BOX_INLINE_CONTAINER) {
-				container = box_create(NULL, NULL, false,
-					NULL, NULL, NULL, NULL, content->bctx);
+				container = box_create(NULL,
+						       NULL,
+						       false,
+						       NULL,
+						       NULL,
+						       NULL,
+						       NULL,
+						       content->bctx);
 				if (container == NULL) {
-					NSLOG(tinysurf, ERROR,
+					NSLOG(tinysurf,
+					      ERROR,
 					      "Unable to allocate generated float container");
 					return;
 				}
 				container->type = BOX_INLINE_CONTAINER;
 				box_add_child(box, container);
 			}
-			flt = box_create(NULL, NULL, false,
-				NULL, NULL, NULL, NULL, content->bctx);
+			flt = box_create(NULL,
+					 NULL,
+					 false,
+					 NULL,
+					 NULL,
+					 NULL,
+					 NULL,
+					 content->bctx);
 			if (flt == NULL) {
-				NSLOG(tinysurf, ERROR,
+				NSLOG(tinysurf,
+				      ERROR,
 				      "Unable to allocate generated float wrapper");
 				return;
 			}
-			flt->type = css_computed_float(style) == CSS_FLOAT_LEFT ?
-				BOX_FLOAT_LEFT : BOX_FLOAT_RIGHT;
+			flt->type = css_computed_float(style) == CSS_FLOAT_LEFT
+					    ? BOX_FLOAT_LEFT
+					    : BOX_FLOAT_RIGHT;
 			box_add_child(container, flt);
 			box_add_child(flt, gen);
 		} else {

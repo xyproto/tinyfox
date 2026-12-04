@@ -21,12 +21,15 @@ nserror nslog_set_filter_by_options(void)
 }
 
 /* Search URL generation does not need favicon fetching or a frontend. */
-nserror hlcache_handle_retrieve(nsurl *url, uint32_t flags, nsurl *referer,
-			       llcache_post_data *post,
-			       hlcache_handle_callback cb, void *pw,
-			       hlcache_child_context *child,
-			       content_type accepted_types,
-			       hlcache_handle **result)
+nserror hlcache_handle_retrieve(nsurl *url,
+				uint32_t flags,
+				nsurl *referer,
+				llcache_post_data *post,
+				hlcache_handle_callback cb,
+				void *pw,
+				hlcache_child_context *child,
+				content_type accepted_types,
+				hlcache_handle **result)
 {
 	*result = NULL;
 	return NSERROR_OK;
@@ -56,11 +59,13 @@ static const struct {
 	{"acid3", "https://www.duckduckgo.com/html/?q=acid3"},
 	{"acid3 test", "https://www.duckduckgo.com/html/?q=acid3+test"},
 	{"  acid3 \t", "https://www.duckduckgo.com/html/?q=acid3"},
-	{"what is somewhere.com", "https://www.duckduckgo.com/html/?q=what+is+somewhere.com"},
+	{"what is somewhere.com",
+	 "https://www.duckduckgo.com/html/?q=what+is+somewhere.com"},
 	{"ikke.no", "https://ikke.no/"},
 	{"somewhere.com", "https://somewhere.com/"},
 	{"  somewhere.com  ", "https://somewhere.com/"},
-	{"somewhere.com:8443/path?q=1#part", "https://somewhere.com:8443/path?q=1#part"},
+	{"somewhere.com:8443/path?q=1#part",
+	 "https://somewhere.com:8443/path?q=1#part"},
 	{"localhost", "https://localhost/"},
 	{"LOCALHOST:8080/path", "https://localhost:8080/path"},
 	{"127.0.0.1:8080", "https://127.0.0.1:8080/"},
@@ -71,15 +76,17 @@ static const struct {
 	{"about:blank", "about:blank"},
 	{"data:text/plain,hello", "data:text/plain,hello"},
 	{"file:///tmp/test.html", "file:///tmp/test.html"},
-	{"https://somewhere.com/path with spaces", "https://somewhere.com/path%20with%20spaces"},
+	{"https://somewhere.com/path with spaces",
+	 "https://somewhere.com/path%20with%20spaces"},
 	{"look/path.txt", "https://www.duckduckgo.com/html/?q=look%2Fpath.txt"},
 };
 
 START_TEST(address_or_search)
 {
 	nsurl *url = NULL;
-	ck_assert_int_eq(search_web_omni(cases[_i].input,
-					SEARCH_WEB_OMNI_NONE, &url), NSERROR_OK);
+	ck_assert_int_eq(
+		search_web_omni(cases[_i].input, SEARCH_WEB_OMNI_NONE, &url),
+		NSERROR_OK);
 	ck_assert_str_eq(nsurl_access(url), cases[_i].expected);
 	nsurl_unref(url);
 }
@@ -88,9 +95,11 @@ END_TEST
 START_TEST(search_only_and_disabled)
 {
 	nsurl *url = NULL;
-	ck_assert_int_eq(search_web_omni("ikke.no", SEARCH_WEB_OMNI_SEARCHONLY,
-					&url), NSERROR_OK);
-	ck_assert_str_eq(nsurl_access(url), "https://www.duckduckgo.com/html/?q=ikke.no");
+	ck_assert_int_eq(
+		search_web_omni("ikke.no", SEARCH_WEB_OMNI_SEARCHONLY, &url),
+		NSERROR_OK);
+	ck_assert_str_eq(nsurl_access(url),
+			 "https://www.duckduckgo.com/html/?q=ikke.no");
 	nsurl_unref(url);
 	nsoption_set_bool(search_url_bar, false);
 	ck_assert_int_eq(search_web_omni("acid3", SEARCH_WEB_OMNI_NONE, &url),
@@ -116,8 +125,8 @@ int main(void)
 	    search_web_init(NULL) != NSERROR_OK)
 		return EXIT_FAILURE;
 	nsoption_set_bool(search_url_bar, true);
-	tcase_add_loop_test(tc, address_or_search, 0,
-			    sizeof(cases) / sizeof(cases[0]));
+	tcase_add_loop_test(
+		tc, address_or_search, 0, sizeof(cases) / sizeof(cases[0]));
 	tcase_add_test(tc, search_only_and_disabled);
 	suite_add_tcase(suite, tc);
 	runner = srunner_create(suite);

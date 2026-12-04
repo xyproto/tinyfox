@@ -15,14 +15,14 @@
 #define ALIGN_CONTENT_SHIFT 29
 #define ALIGN_CONTENT_MASK 0xe0000000
 
-static inline css_error set_align_content(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_align_content(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[ALIGN_CONTENT_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~ALIGN_CONTENT_MASK) | (((uint32_t)type & 0x7) <<
-			ALIGN_CONTENT_SHIFT);
+	*bits = (*bits & ~ALIGN_CONTENT_MASK) |
+		(((uint32_t)type & 0x7) << ALIGN_CONTENT_SHIFT);
 
 	return CSS_OK;
 }
@@ -39,8 +39,8 @@ static inline css_error set_align_items(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[ALIGN_ITEMS_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~ALIGN_ITEMS_MASK) | (((uint32_t)type & 0x7) <<
-			ALIGN_ITEMS_SHIFT);
+	*bits = (*bits & ~ALIGN_ITEMS_MASK) |
+		(((uint32_t)type & 0x7) << ALIGN_ITEMS_SHIFT);
 
 	return CSS_OK;
 }
@@ -57,8 +57,8 @@ static inline css_error set_align_self(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[ALIGN_SELF_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~ALIGN_SELF_MASK) | (((uint32_t)type & 0x7) <<
-			ALIGN_SELF_SHIFT);
+	*bits = (*bits & ~ALIGN_SELF_MASK) |
+		(((uint32_t)type & 0x7) << ALIGN_SELF_SHIFT);
 
 	return CSS_OK;
 }
@@ -70,14 +70,14 @@ static inline css_error set_align_self(css_computed_style *style, uint8_t type)
 #define BACKGROUND_ATTACHMENT_SHIFT 6
 #define BACKGROUND_ATTACHMENT_MASK 0xc0
 
-static inline css_error set_background_attachment(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_background_attachment(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_ATTACHMENT_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BACKGROUND_ATTACHMENT_MASK) | (((uint32_t)type & 0x3)
-			<< BACKGROUND_ATTACHMENT_SHIFT);
+	*bits = (*bits & ~BACKGROUND_ATTACHMENT_MASK) |
+		(((uint32_t)type & 0x3) << BACKGROUND_ATTACHMENT_SHIFT);
 
 	return CSS_OK;
 }
@@ -89,14 +89,14 @@ static inline css_error set_background_attachment(css_computed_style *style,
 #define BACKGROUND_COLOR_SHIFT 8
 #define BACKGROUND_COLOR_MASK 0x300
 
-static inline css_error set_background_color(css_computed_style *style, uint8_t
-		type, css_color color)
+static inline css_error
+set_background_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BACKGROUND_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			BACKGROUND_COLOR_SHIFT);
+	*bits = (*bits & ~BACKGROUND_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << BACKGROUND_COLOR_SHIFT);
 
 	style->i.background_color = color;
 
@@ -110,14 +110,15 @@ static inline css_error set_background_color(css_computed_style *style, uint8_t
 #define BACKGROUND_IMAGE_SHIFT 12
 #define BACKGROUND_IMAGE_MASK 0x1000
 
-static inline css_error set_background_image(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error set_background_image(css_computed_style *style,
+					     uint8_t type,
+					     lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_IMAGE_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~BACKGROUND_IMAGE_MASK) | (((uint32_t)type & 0x1) <<
-			BACKGROUND_IMAGE_SHIFT);
+	*bits = (*bits & ~BACKGROUND_IMAGE_MASK) |
+		(((uint32_t)type & 0x1) << BACKGROUND_IMAGE_SHIFT);
 
 	lwc_string *old_string = style->i.background_image;
 
@@ -140,15 +141,18 @@ static inline css_error set_background_image(css_computed_style *style, uint8_t
 #define BACKGROUND_POSITION_MASK 0xffe00000
 
 static inline css_error set_background_position(css_computed_style *style,
-		uint8_t type, css_fixed length_a, css_unit unit_a, css_fixed
-		length_b, css_unit unit_b)
+						uint8_t type,
+						css_fixed length_a,
+						css_unit unit_a,
+						css_fixed length_b,
+						css_unit unit_b)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_POSITION_INDEX];
 
 	/* 11bits: aaaaabbbbbt : unit_a | unit_b | type */
-	*bits = (*bits & ~BACKGROUND_POSITION_MASK) | ((((uint32_t)type & 0x1)
-			| (unit_b << 1) | (unit_a << 6)) <<
-			BACKGROUND_POSITION_SHIFT);
+	*bits = (*bits & ~BACKGROUND_POSITION_MASK) |
+		((((uint32_t)type & 0x1) | (unit_b << 1) | (unit_a << 6))
+		 << BACKGROUND_POSITION_SHIFT);
 
 	style->i.background_position_a = length_a;
 
@@ -164,14 +168,14 @@ static inline css_error set_background_position(css_computed_style *style,
 #define BACKGROUND_REPEAT_SHIFT 8
 #define BACKGROUND_REPEAT_MASK 0x700
 
-static inline css_error set_background_repeat(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_background_repeat(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_REPEAT_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~BACKGROUND_REPEAT_MASK) | (((uint32_t)type & 0x7) <<
-			BACKGROUND_REPEAT_SHIFT);
+	*bits = (*bits & ~BACKGROUND_REPEAT_MASK) |
+		(((uint32_t)type & 0x7) << BACKGROUND_REPEAT_SHIFT);
 
 	return CSS_OK;
 }
@@ -183,15 +187,19 @@ static inline css_error set_background_repeat(css_computed_style *style,
 #define BACKGROUND_SIZE_SHIFT 20
 #define BACKGROUND_SIZE_MASK 0xfff00000
 
-static inline css_error set_background_size(css_computed_style *style, uint8_t
-		type, css_fixed length_a, css_unit unit_a, css_fixed length_b,
-		css_unit unit_b)
+static inline css_error set_background_size(css_computed_style *style,
+					    uint8_t type,
+					    css_fixed length_a,
+					    css_unit unit_a,
+					    css_fixed length_b,
+					    css_unit unit_b)
 {
 	uint32_t *bits = &style->i.bits[BACKGROUND_SIZE_INDEX];
 
 	/* 12bits: aaaaabbbbbtt : unit_a | unit_b | type */
-	*bits = (*bits & ~BACKGROUND_SIZE_MASK) | ((((uint32_t)type & 0x3) | (
-			unit_b << 2) | (unit_a << 7)) << BACKGROUND_SIZE_SHIFT);
+	*bits = (*bits & ~BACKGROUND_SIZE_MASK) |
+		((((uint32_t)type & 0x3) | (unit_b << 2) | (unit_a << 7))
+		 << BACKGROUND_SIZE_SHIFT);
 
 	style->i.background_size_a = length_a;
 
@@ -208,13 +216,14 @@ static inline css_error set_background_size(css_computed_style *style, uint8_t
 #define BORDER_BOTTOM_COLOR_MASK 0xc00
 
 static inline css_error set_border_bottom_color(css_computed_style *style,
-		uint8_t type, css_color color)
+						uint8_t type,
+						css_color color)
 {
 	uint32_t *bits = &style->i.bits[BORDER_BOTTOM_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BORDER_BOTTOM_COLOR_MASK) | (((uint32_t)type & 0x3)
-			<< BORDER_BOTTOM_COLOR_SHIFT);
+	*bits = (*bits & ~BORDER_BOTTOM_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << BORDER_BOTTOM_COLOR_SHIFT);
 
 	style->i.border_bottom_color = color;
 
@@ -228,14 +237,14 @@ static inline css_error set_border_bottom_color(css_computed_style *style,
 #define BORDER_BOTTOM_STYLE_SHIFT 12
 #define BORDER_BOTTOM_STYLE_MASK 0xf000
 
-static inline css_error set_border_bottom_style(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_border_bottom_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BORDER_BOTTOM_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BORDER_BOTTOM_STYLE_MASK) | (((uint32_t)type & 0xf)
-			<< BORDER_BOTTOM_STYLE_SHIFT);
+	*bits = (*bits & ~BORDER_BOTTOM_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << BORDER_BOTTOM_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -248,13 +257,16 @@ static inline css_error set_border_bottom_style(css_computed_style *style,
 #define BORDER_BOTTOM_WIDTH_MASK 0xff00
 
 static inline css_error set_border_bottom_width(css_computed_style *style,
-		uint8_t type, css_fixed length, css_unit unit)
+						uint8_t type,
+						css_fixed length,
+						css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[BORDER_BOTTOM_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~BORDER_BOTTOM_WIDTH_MASK) | ((((uint32_t)type & 0x7)
-			| (unit << 3)) << BORDER_BOTTOM_WIDTH_SHIFT);
+	*bits = (*bits & ~BORDER_BOTTOM_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3))
+		 << BORDER_BOTTOM_WIDTH_SHIFT);
 
 	style->i.border_bottom_width = length;
 
@@ -268,14 +280,14 @@ static inline css_error set_border_bottom_width(css_computed_style *style,
 #define BORDER_COLLAPSE_SHIFT 12
 #define BORDER_COLLAPSE_MASK 0x3000
 
-static inline css_error set_border_collapse(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_border_collapse(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BORDER_COLLAPSE_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BORDER_COLLAPSE_MASK) | (((uint32_t)type & 0x3) <<
-			BORDER_COLLAPSE_SHIFT);
+	*bits = (*bits & ~BORDER_COLLAPSE_MASK) |
+		(((uint32_t)type & 0x3) << BORDER_COLLAPSE_SHIFT);
 
 	return CSS_OK;
 }
@@ -287,14 +299,14 @@ static inline css_error set_border_collapse(css_computed_style *style, uint8_t
 #define BORDER_LEFT_COLOR_SHIFT 14
 #define BORDER_LEFT_COLOR_MASK 0xc000
 
-static inline css_error set_border_left_color(css_computed_style *style,
-		uint8_t type, css_color color)
+static inline css_error
+set_border_left_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[BORDER_LEFT_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BORDER_LEFT_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			BORDER_LEFT_COLOR_SHIFT);
+	*bits = (*bits & ~BORDER_LEFT_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << BORDER_LEFT_COLOR_SHIFT);
 
 	style->i.border_left_color = color;
 
@@ -308,14 +320,14 @@ static inline css_error set_border_left_color(css_computed_style *style,
 #define BORDER_LEFT_STYLE_SHIFT 16
 #define BORDER_LEFT_STYLE_MASK 0xf0000
 
-static inline css_error set_border_left_style(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_border_left_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BORDER_LEFT_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BORDER_LEFT_STYLE_MASK) | (((uint32_t)type & 0xf) <<
-			BORDER_LEFT_STYLE_SHIFT);
+	*bits = (*bits & ~BORDER_LEFT_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << BORDER_LEFT_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -328,13 +340,16 @@ static inline css_error set_border_left_style(css_computed_style *style,
 #define BORDER_LEFT_WIDTH_MASK 0xff0000
 
 static inline css_error set_border_left_width(css_computed_style *style,
-		uint8_t type, css_fixed length, css_unit unit)
+					      uint8_t type,
+					      css_fixed length,
+					      css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[BORDER_LEFT_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~BORDER_LEFT_WIDTH_MASK) | ((((uint32_t)type & 0x7) | (
-			unit << 3)) << BORDER_LEFT_WIDTH_SHIFT);
+	*bits = (*bits & ~BORDER_LEFT_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3))
+		 << BORDER_LEFT_WIDTH_SHIFT);
 
 	style->i.border_left_width = length;
 
@@ -348,14 +363,14 @@ static inline css_error set_border_left_width(css_computed_style *style,
 #define BORDER_RIGHT_COLOR_SHIFT 16
 #define BORDER_RIGHT_COLOR_MASK 0x30000
 
-static inline css_error set_border_right_color(css_computed_style *style,
-		uint8_t type, css_color color)
+static inline css_error
+set_border_right_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[BORDER_RIGHT_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BORDER_RIGHT_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			BORDER_RIGHT_COLOR_SHIFT);
+	*bits = (*bits & ~BORDER_RIGHT_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << BORDER_RIGHT_COLOR_SHIFT);
 
 	style->i.border_right_color = color;
 
@@ -369,14 +384,14 @@ static inline css_error set_border_right_color(css_computed_style *style,
 #define BORDER_RIGHT_STYLE_SHIFT 20
 #define BORDER_RIGHT_STYLE_MASK 0xf00000
 
-static inline css_error set_border_right_style(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_border_right_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BORDER_RIGHT_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BORDER_RIGHT_STYLE_MASK) | (((uint32_t)type & 0xf) <<
-			BORDER_RIGHT_STYLE_SHIFT);
+	*bits = (*bits & ~BORDER_RIGHT_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << BORDER_RIGHT_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -389,13 +404,16 @@ static inline css_error set_border_right_style(css_computed_style *style,
 #define BORDER_RIGHT_WIDTH_MASK 0xff000000
 
 static inline css_error set_border_right_width(css_computed_style *style,
-		uint8_t type, css_fixed length, css_unit unit)
+					       uint8_t type,
+					       css_fixed length,
+					       css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[BORDER_RIGHT_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~BORDER_RIGHT_WIDTH_MASK) | ((((uint32_t)type & 0x7) |
-			(unit << 3)) << BORDER_RIGHT_WIDTH_SHIFT);
+	*bits = (*bits & ~BORDER_RIGHT_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3))
+		 << BORDER_RIGHT_WIDTH_SHIFT);
 
 	style->i.border_right_width = length;
 
@@ -409,15 +427,19 @@ static inline css_error set_border_right_width(css_computed_style *style,
 #define BORDER_SPACING_SHIFT 9
 #define BORDER_SPACING_MASK 0xffe00
 
-static inline css_error set_border_spacing(css_computed_style *style, uint8_t
-		type, css_fixed length_a, css_unit unit_a, css_fixed length_b,
-		css_unit unit_b)
+static inline css_error set_border_spacing(css_computed_style *style,
+					   uint8_t type,
+					   css_fixed length_a,
+					   css_unit unit_a,
+					   css_fixed length_b,
+					   css_unit unit_b)
 {
 	uint32_t *bits = &style->i.bits[BORDER_SPACING_INDEX];
 
 	/* 11bits: aaaaabbbbbt : unit_a | unit_b | type */
-	*bits = (*bits & ~BORDER_SPACING_MASK) | ((((uint32_t)type & 0x1) | (
-			unit_b << 1) | (unit_a << 6)) << BORDER_SPACING_SHIFT);
+	*bits = (*bits & ~BORDER_SPACING_MASK) |
+		((((uint32_t)type & 0x1) | (unit_b << 1) | (unit_a << 6))
+		 << BORDER_SPACING_SHIFT);
 
 	style->i.border_spacing_a = length_a;
 
@@ -433,14 +455,14 @@ static inline css_error set_border_spacing(css_computed_style *style, uint8_t
 #define BORDER_TOP_COLOR_SHIFT 18
 #define BORDER_TOP_COLOR_MASK 0xc0000
 
-static inline css_error set_border_top_color(css_computed_style *style, uint8_t
-		type, css_color color)
+static inline css_error
+set_border_top_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[BORDER_TOP_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BORDER_TOP_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			BORDER_TOP_COLOR_SHIFT);
+	*bits = (*bits & ~BORDER_TOP_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << BORDER_TOP_COLOR_SHIFT);
 
 	style->i.border_top_color = color;
 
@@ -454,14 +476,14 @@ static inline css_error set_border_top_color(css_computed_style *style, uint8_t
 #define BORDER_TOP_STYLE_SHIFT 24
 #define BORDER_TOP_STYLE_MASK 0xf000000
 
-static inline css_error set_border_top_style(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_border_top_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BORDER_TOP_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BORDER_TOP_STYLE_MASK) | (((uint32_t)type & 0xf) <<
-			BORDER_TOP_STYLE_SHIFT);
+	*bits = (*bits & ~BORDER_TOP_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << BORDER_TOP_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -473,14 +495,17 @@ static inline css_error set_border_top_style(css_computed_style *style, uint8_t
 #define BORDER_TOP_WIDTH_SHIFT 0
 #define BORDER_TOP_WIDTH_MASK 0xff
 
-static inline css_error set_border_top_width(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_border_top_width(css_computed_style *style,
+					     uint8_t type,
+					     css_fixed length,
+					     css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[BORDER_TOP_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~BORDER_TOP_WIDTH_MASK) | ((((uint32_t)type & 0x7) | (
-			unit << 3)) << BORDER_TOP_WIDTH_SHIFT);
+	*bits = (*bits & ~BORDER_TOP_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3))
+		 << BORDER_TOP_WIDTH_SHIFT);
 
 	style->i.border_top_width = length;
 
@@ -494,11 +519,13 @@ static inline css_error set_border_top_width(css_computed_style *style, uint8_t
 #define BOTTOM_SHIFT 18
 #define BOTTOM_MASK 0x1fc0000
 
-static inline css_error set_bottom(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_bottom(css_computed_style *style,
+				   uint8_t type,
+				   css_fixed_or_calc length,
+				   css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[BOTTOM_INDEX] & BOTTOM_MASK) >>
-			BOTTOM_SHIFT;
+			     BOTTOM_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_BOTTOM_SET) {
@@ -510,8 +537,8 @@ static inline css_error set_bottom(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[BOTTOM_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~BOTTOM_MASK) | ((((uint32_t)type & 0x3) | (unit <<
-			2)) << BOTTOM_SHIFT);
+	*bits = (*bits & ~BOTTOM_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << BOTTOM_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.bottom.calc = lwc_string_ref(length.calc);
@@ -534,8 +561,8 @@ static inline css_error set_box_sizing(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[BOX_SIZING_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~BOX_SIZING_MASK) | (((uint32_t)type & 0x3) <<
-			BOX_SIZING_SHIFT);
+	*bits = (*bits & ~BOX_SIZING_MASK) |
+		(((uint32_t)type & 0x3) << BOX_SIZING_SHIFT);
 
 	return CSS_OK;
 }
@@ -552,8 +579,8 @@ static inline css_error set_break_after(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[BREAK_AFTER_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BREAK_AFTER_MASK) | (((uint32_t)type & 0xf) <<
-			BREAK_AFTER_SHIFT);
+	*bits = (*bits & ~BREAK_AFTER_MASK) |
+		(((uint32_t)type & 0xf) << BREAK_AFTER_SHIFT);
 
 	return CSS_OK;
 }
@@ -565,14 +592,14 @@ static inline css_error set_break_after(css_computed_style *style, uint8_t type)
 #define BREAK_BEFORE_SHIFT 0
 #define BREAK_BEFORE_MASK 0xf
 
-static inline css_error set_break_before(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_break_before(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BREAK_BEFORE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BREAK_BEFORE_MASK) | (((uint32_t)type & 0xf) <<
-			BREAK_BEFORE_SHIFT);
+	*bits = (*bits & ~BREAK_BEFORE_MASK) |
+		(((uint32_t)type & 0xf) << BREAK_BEFORE_SHIFT);
 
 	return CSS_OK;
 }
@@ -584,14 +611,14 @@ static inline css_error set_break_before(css_computed_style *style, uint8_t
 #define BREAK_INSIDE_SHIFT 0
 #define BREAK_INSIDE_MASK 0xf
 
-static inline css_error set_break_inside(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_break_inside(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[BREAK_INSIDE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~BREAK_INSIDE_MASK) | (((uint32_t)type & 0xf) <<
-			BREAK_INSIDE_SHIFT);
+	*bits = (*bits & ~BREAK_INSIDE_MASK) |
+		(((uint32_t)type & 0xf) << BREAK_INSIDE_SHIFT);
 
 	return CSS_OK;
 }
@@ -603,14 +630,14 @@ static inline css_error set_break_inside(css_computed_style *style, uint8_t
 #define CAPTION_SIDE_SHIFT 22
 #define CAPTION_SIDE_MASK 0xc00000
 
-static inline css_error set_caption_side(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_caption_side(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[CAPTION_SIDE_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~CAPTION_SIDE_MASK) | (((uint32_t)type & 0x3) <<
-			CAPTION_SIDE_SHIFT);
+	*bits = (*bits & ~CAPTION_SIDE_MASK) |
+		(((uint32_t)type & 0x3) << CAPTION_SIDE_SHIFT);
 
 	return CSS_OK;
 }
@@ -638,9 +665,8 @@ static inline css_error set_clear(css_computed_style *style, uint8_t type)
 #define CLIP_INDEX 2
 #define CLIP_SHIFT 6
 #define CLIP_MASK 0xffffffc0
-static inline css_error set_clip(
-		css_computed_style *style, uint8_t type,
-		css_computed_clip_rect *rect)
+static inline css_error
+set_clip(css_computed_style *style, uint8_t type, css_computed_clip_rect *rect)
 {
 	uint32_t *bits;
 
@@ -651,20 +677,20 @@ static inline css_error set_clip(
 	units: top | right | bottom | left
 	opcodes: top | right | bottom | left | type
 	*/
-	*bits = (*bits & ~CLIP_MASK) |
-			((type & 0x3) << CLIP_SHIFT);
+	*bits = (*bits & ~CLIP_MASK) | ((type & 0x3) << CLIP_SHIFT);
 
 	if (type == CSS_CLIP_RECT) {
 		*bits |= (((rect->top_auto ? 0x20 : 0) |
-				(rect->right_auto ? 0x10 : 0) |
-				(rect->bottom_auto ? 0x8 : 0) |
-				(rect->left_auto ? 0x4 : 0)) << CLIP_SHIFT);
+			   (rect->right_auto ? 0x10 : 0) |
+			   (rect->bottom_auto ? 0x8 : 0) |
+			   (rect->left_auto ? 0x4 : 0))
+			  << CLIP_SHIFT);
 
 		*bits |= (((rect->tunit << 5) | rect->runit)
-				<< (CLIP_SHIFT + 16));
+			  << (CLIP_SHIFT + 16));
 
 		*bits |= (((rect->bunit << 5) | rect->lunit)
-				<< (CLIP_SHIFT + 6));
+			  << (CLIP_SHIFT + 6));
 
 		style->i.clip_a = rect->top;
 		style->i.clip_b = rect->right;
@@ -682,8 +708,8 @@ static inline css_error set_clip(
 #define COLOR_SHIFT 13
 #define COLOR_MASK 0x2000
 
-static inline css_error set_color(css_computed_style *style, uint8_t type,
-		css_color color)
+static inline css_error
+set_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[COLOR_INDEX];
 
@@ -702,14 +728,14 @@ static inline css_error set_color(css_computed_style *style, uint8_t type,
 #define COLUMN_COUNT_SHIFT 24
 #define COLUMN_COUNT_MASK 0x3000000
 
-static inline css_error set_column_count(css_computed_style *style, uint8_t
-		type, int32_t integer)
+static inline css_error
+set_column_count(css_computed_style *style, uint8_t type, int32_t integer)
 {
 	uint32_t *bits = &style->i.bits[COLUMN_COUNT_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~COLUMN_COUNT_MASK) | (((uint32_t)type & 0x3) <<
-			COLUMN_COUNT_SHIFT);
+	*bits = (*bits & ~COLUMN_COUNT_MASK) |
+		(((uint32_t)type & 0x3) << COLUMN_COUNT_SHIFT);
 
 	style->i.column_count = integer;
 
@@ -728,8 +754,8 @@ static inline css_error set_column_fill(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[COLUMN_FILL_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~COLUMN_FILL_MASK) | (((uint32_t)type & 0x3) <<
-			COLUMN_FILL_SHIFT);
+	*bits = (*bits & ~COLUMN_FILL_MASK) |
+		(((uint32_t)type & 0x3) << COLUMN_FILL_SHIFT);
 
 	return CSS_OK;
 }
@@ -741,11 +767,14 @@ static inline css_error set_column_fill(css_computed_style *style, uint8_t type)
 #define COLUMN_GAP_SHIFT 8
 #define COLUMN_GAP_MASK 0xff00
 
-static inline css_error set_column_gap(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_column_gap(css_computed_style *style,
+				       uint8_t type,
+				       css_fixed_or_calc length,
+				       css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[COLUMN_GAP_INDEX] &
-			COLUMN_GAP_MASK) >> COLUMN_GAP_SHIFT;
+			      COLUMN_GAP_MASK) >>
+			     COLUMN_GAP_SHIFT;
 
 	/* 8bits: uuuuuttt : unit | type */
 	if ((orig_bits & 0x7) == CSS_COLUMN_GAP_SET) {
@@ -757,8 +786,8 @@ static inline css_error set_column_gap(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[COLUMN_GAP_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~COLUMN_GAP_MASK) | ((((uint32_t)type & 0x7) | (unit
-			<< 3)) << COLUMN_GAP_SHIFT);
+	*bits = (*bits & ~COLUMN_GAP_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3)) << COLUMN_GAP_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.column_gap.calc = lwc_string_ref(length.calc);
@@ -776,14 +805,14 @@ static inline css_error set_column_gap(css_computed_style *style, uint8_t type,
 #define COLUMN_RULE_COLOR_SHIFT 28
 #define COLUMN_RULE_COLOR_MASK 0x30000000
 
-static inline css_error set_column_rule_color(css_computed_style *style,
-		uint8_t type, css_color color)
+static inline css_error
+set_column_rule_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[COLUMN_RULE_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~COLUMN_RULE_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			COLUMN_RULE_COLOR_SHIFT);
+	*bits = (*bits & ~COLUMN_RULE_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << COLUMN_RULE_COLOR_SHIFT);
 
 	style->i.column_rule_color = color;
 
@@ -797,14 +826,14 @@ static inline css_error set_column_rule_color(css_computed_style *style,
 #define COLUMN_RULE_STYLE_SHIFT 0
 #define COLUMN_RULE_STYLE_MASK 0xf
 
-static inline css_error set_column_rule_style(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_column_rule_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[COLUMN_RULE_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~COLUMN_RULE_STYLE_MASK) | (((uint32_t)type & 0xf) <<
-			COLUMN_RULE_STYLE_SHIFT);
+	*bits = (*bits & ~COLUMN_RULE_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << COLUMN_RULE_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -817,13 +846,16 @@ static inline css_error set_column_rule_style(css_computed_style *style,
 #define COLUMN_RULE_WIDTH_MASK 0xff0000
 
 static inline css_error set_column_rule_width(css_computed_style *style,
-		uint8_t type, css_fixed length, css_unit unit)
+					      uint8_t type,
+					      css_fixed length,
+					      css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[COLUMN_RULE_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~COLUMN_RULE_WIDTH_MASK) | ((((uint32_t)type & 0x7) | (
-			unit << 3)) << COLUMN_RULE_WIDTH_SHIFT);
+	*bits = (*bits & ~COLUMN_RULE_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3))
+		 << COLUMN_RULE_WIDTH_SHIFT);
 
 	style->i.column_rule_width = length;
 
@@ -842,8 +874,8 @@ static inline css_error set_column_span(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[COLUMN_SPAN_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~COLUMN_SPAN_MASK) | (((uint32_t)type & 0x3) <<
-			COLUMN_SPAN_SHIFT);
+	*bits = (*bits & ~COLUMN_SPAN_MASK) |
+		(((uint32_t)type & 0x3) << COLUMN_SPAN_SHIFT);
 
 	return CSS_OK;
 }
@@ -855,14 +887,16 @@ static inline css_error set_column_span(css_computed_style *style, uint8_t type)
 #define COLUMN_WIDTH_SHIFT 25
 #define COLUMN_WIDTH_MASK 0xfe000000
 
-static inline css_error set_column_width(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_column_width(css_computed_style *style,
+					 uint8_t type,
+					 css_fixed length,
+					 css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[COLUMN_WIDTH_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~COLUMN_WIDTH_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << COLUMN_WIDTH_SHIFT);
+	*bits = (*bits & ~COLUMN_WIDTH_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << COLUMN_WIDTH_SHIFT);
 
 	style->i.column_width = length;
 
@@ -875,9 +909,9 @@ static inline css_error set_column_width(css_computed_style *style, uint8_t
 #define CONTENT_INDEX 13
 #define CONTENT_SHIFT 1
 #define CONTENT_MASK 0x6
-static inline css_error set_content(
-		css_computed_style *style, uint8_t type,
-		css_computed_content_item *content)
+static inline css_error set_content(css_computed_style *style,
+				    uint8_t type,
+				    css_computed_content_item *content)
 {
 	uint32_t *bits;
 	css_computed_content_item *oldcontent;
@@ -887,11 +921,10 @@ static inline css_error set_content(
 	bits = &style->i.bits[CONTENT_INDEX];
 	oldcontent = style->content;
 
-	*bits = (*bits & ~CONTENT_MASK) |
-			((type & 0x3) << CONTENT_SHIFT);
+	*bits = (*bits & ~CONTENT_MASK) | ((type & 0x3) << CONTENT_SHIFT);
 
-	for (c = content; c != NULL &&
-			c->type != CSS_COMPUTED_CONTENT_NONE; c++) {
+	for (c = content; c != NULL && c->type != CSS_COMPUTED_CONTENT_NONE;
+	     c++) {
 		switch (c->type) {
 		case CSS_COMPUTED_CONTENT_STRING:
 			c->data.string = lwc_string_ref(c->data.string);
@@ -903,14 +936,14 @@ static inline css_error set_content(
 			c->data.attr = lwc_string_ref(c->data.attr);
 			break;
 		case CSS_COMPUTED_CONTENT_COUNTER:
-			c->data.counter.name =
-				lwc_string_ref(c->data.counter.name);
+			c->data.counter.name = lwc_string_ref(
+				c->data.counter.name);
 			break;
 		case CSS_COMPUTED_CONTENT_COUNTERS:
-			c->data.counters.name =
-				lwc_string_ref(c->data.counters.name);
-			c->data.counters.sep =
-				lwc_string_ref(c->data.counters.sep);
+			c->data.counters.name = lwc_string_ref(
+				c->data.counters.name);
+			c->data.counters.sep = lwc_string_ref(
+				c->data.counters.sep);
 			break;
 		default:
 			break;
@@ -921,8 +954,8 @@ static inline css_error set_content(
 
 	/* Free existing array */
 	if (oldcontent != NULL) {
-		for (c = oldcontent;
-				c->type != CSS_COMPUTED_CONTENT_NONE; c++) {
+		for (c = oldcontent; c->type != CSS_COMPUTED_CONTENT_NONE;
+		     c++) {
 			switch (c->type) {
 			case CSS_COMPUTED_CONTENT_STRING:
 				lwc_string_unref(c->data.string);
@@ -960,13 +993,14 @@ static inline css_error set_content(
 #define COUNTER_INCREMENT_MASK 0x4000
 
 static inline css_error set_counter_increment(css_computed_style *style,
-		uint8_t type, css_computed_counter *counter_arr)
+					      uint8_t type,
+					      css_computed_counter *counter_arr)
 {
 	uint32_t *bits = &style->i.bits[COUNTER_INCREMENT_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~COUNTER_INCREMENT_MASK) | (((uint32_t)type & 0x1) <<
-			COUNTER_INCREMENT_SHIFT);
+	*bits = (*bits & ~COUNTER_INCREMENT_MASK) |
+		(((uint32_t)type & 0x1) << COUNTER_INCREMENT_SHIFT);
 
 	css_computed_counter *old_counter_arr = style->counter_increment;
 	css_computed_counter *c;
@@ -995,14 +1029,15 @@ static inline css_error set_counter_increment(css_computed_style *style,
 #define COUNTER_RESET_SHIFT 15
 #define COUNTER_RESET_MASK 0x8000
 
-static inline css_error set_counter_reset(css_computed_style *style, uint8_t
-		type, css_computed_counter *counter_arr)
+static inline css_error set_counter_reset(css_computed_style *style,
+					  uint8_t type,
+					  css_computed_counter *counter_arr)
 {
 	uint32_t *bits = &style->i.bits[COUNTER_RESET_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~COUNTER_RESET_MASK) | (((uint32_t)type & 0x1) <<
-			COUNTER_RESET_SHIFT);
+	*bits = (*bits & ~COUNTER_RESET_MASK) |
+		(((uint32_t)type & 0x1) << COUNTER_RESET_SHIFT);
 
 	css_computed_counter *old_counter_arr = style->counter_reset;
 	css_computed_counter *c;
@@ -1031,14 +1066,14 @@ static inline css_error set_counter_reset(css_computed_style *style, uint8_t
 #define CURSOR_SHIFT 14
 #define CURSOR_MASK 0xfc000
 
-static inline css_error set_cursor(css_computed_style *style, uint8_t type,
-		lwc_string **string_arr)
+static inline css_error
+set_cursor(css_computed_style *style, uint8_t type, lwc_string **string_arr)
 {
 	uint32_t *bits = &style->i.bits[CURSOR_INDEX];
 
 	/* 6bits: tttttt : type */
-	*bits = (*bits & ~CURSOR_MASK) | (((uint32_t)type & 0x3f) <<
-			CURSOR_SHIFT);
+	*bits = (*bits & ~CURSOR_MASK) |
+		(((uint32_t)type & 0x3f) << CURSOR_SHIFT);
 
 	lwc_string **old_string_arr = style->cursor;
 	lwc_string **s;
@@ -1072,8 +1107,8 @@ static inline css_error set_direction(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[DIRECTION_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~DIRECTION_MASK) | (((uint32_t)type & 0x3) <<
-			DIRECTION_SHIFT);
+	*bits = (*bits & ~DIRECTION_MASK) |
+		(((uint32_t)type & 0x3) << DIRECTION_SHIFT);
 
 	return CSS_OK;
 }
@@ -1090,8 +1125,8 @@ static inline css_error set_display(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[DISPLAY_INDEX];
 
 	/* 5bits: ttttt : type */
-	*bits = (*bits & ~DISPLAY_MASK) | (((uint32_t)type & 0x1f) <<
-			DISPLAY_SHIFT);
+	*bits = (*bits & ~DISPLAY_MASK) |
+		(((uint32_t)type & 0x1f) << DISPLAY_SHIFT);
 
 	return CSS_OK;
 }
@@ -1108,8 +1143,8 @@ static inline css_error set_empty_cells(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[EMPTY_CELLS_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~EMPTY_CELLS_MASK) | (((uint32_t)type & 0x3) <<
-			EMPTY_CELLS_SHIFT);
+	*bits = (*bits & ~EMPTY_CELLS_MASK) |
+		(((uint32_t)type & 0x3) << EMPTY_CELLS_SHIFT);
 
 	return CSS_OK;
 }
@@ -1121,14 +1156,14 @@ static inline css_error set_empty_cells(css_computed_style *style, uint8_t type)
 #define FILL_OPACITY_SHIFT 16
 #define FILL_OPACITY_MASK 0x10000
 
-static inline css_error set_fill_opacity(css_computed_style *style, uint8_t
-		type, css_fixed fixed)
+static inline css_error
+set_fill_opacity(css_computed_style *style, uint8_t type, css_fixed fixed)
 {
 	uint32_t *bits = &style->i.bits[FILL_OPACITY_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~FILL_OPACITY_MASK) | (((uint32_t)type & 0x1) <<
-			FILL_OPACITY_SHIFT);
+	*bits = (*bits & ~FILL_OPACITY_MASK) |
+		(((uint32_t)type & 0x1) << FILL_OPACITY_SHIFT);
 
 	style->i.fill_opacity = fixed;
 
@@ -1142,11 +1177,14 @@ static inline css_error set_fill_opacity(css_computed_style *style, uint8_t
 #define FLEX_BASIS_SHIFT 4
 #define FLEX_BASIS_MASK 0x7f0
 
-static inline css_error set_flex_basis(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_flex_basis(css_computed_style *style,
+				       uint8_t type,
+				       css_fixed_or_calc length,
+				       css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[FLEX_BASIS_INDEX] &
-			FLEX_BASIS_MASK) >> FLEX_BASIS_SHIFT;
+			      FLEX_BASIS_MASK) >>
+			     FLEX_BASIS_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_FLEX_BASIS_SET) {
@@ -1158,8 +1196,8 @@ static inline css_error set_flex_basis(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[FLEX_BASIS_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~FLEX_BASIS_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << FLEX_BASIS_SHIFT);
+	*bits = (*bits & ~FLEX_BASIS_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << FLEX_BASIS_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.flex_basis.calc = lwc_string_ref(length.calc);
@@ -1177,14 +1215,14 @@ static inline css_error set_flex_basis(css_computed_style *style, uint8_t type,
 #define FLEX_DIRECTION_SHIFT 14
 #define FLEX_DIRECTION_MASK 0x1c000
 
-static inline css_error set_flex_direction(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_flex_direction(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[FLEX_DIRECTION_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~FLEX_DIRECTION_MASK) | (((uint32_t)type & 0x7) <<
-			FLEX_DIRECTION_SHIFT);
+	*bits = (*bits & ~FLEX_DIRECTION_MASK) |
+		(((uint32_t)type & 0x7) << FLEX_DIRECTION_SHIFT);
 
 	return CSS_OK;
 }
@@ -1196,14 +1234,14 @@ static inline css_error set_flex_direction(css_computed_style *style, uint8_t
 #define FLEX_GROW_SHIFT 17
 #define FLEX_GROW_MASK 0x20000
 
-static inline css_error set_flex_grow(css_computed_style *style, uint8_t type,
-		css_fixed fixed)
+static inline css_error
+set_flex_grow(css_computed_style *style, uint8_t type, css_fixed fixed)
 {
 	uint32_t *bits = &style->i.bits[FLEX_GROW_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~FLEX_GROW_MASK) | (((uint32_t)type & 0x1) <<
-			FLEX_GROW_SHIFT);
+	*bits = (*bits & ~FLEX_GROW_MASK) |
+		(((uint32_t)type & 0x1) << FLEX_GROW_SHIFT);
 
 	style->i.flex_grow = fixed;
 
@@ -1217,14 +1255,14 @@ static inline css_error set_flex_grow(css_computed_style *style, uint8_t type,
 #define FLEX_SHRINK_SHIFT 18
 #define FLEX_SHRINK_MASK 0x40000
 
-static inline css_error set_flex_shrink(css_computed_style *style, uint8_t
-		type, css_fixed fixed)
+static inline css_error
+set_flex_shrink(css_computed_style *style, uint8_t type, css_fixed fixed)
 {
 	uint32_t *bits = &style->i.bits[FLEX_SHRINK_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~FLEX_SHRINK_MASK) | (((uint32_t)type & 0x1) <<
-			FLEX_SHRINK_SHIFT);
+	*bits = (*bits & ~FLEX_SHRINK_MASK) |
+		(((uint32_t)type & 0x1) << FLEX_SHRINK_SHIFT);
 
 	style->i.flex_shrink = fixed;
 
@@ -1243,8 +1281,8 @@ static inline css_error set_flex_wrap(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[FLEX_WRAP_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~FLEX_WRAP_MASK) | (((uint32_t)type & 0x3) <<
-			FLEX_WRAP_SHIFT);
+	*bits = (*bits & ~FLEX_WRAP_MASK) |
+		(((uint32_t)type & 0x3) << FLEX_WRAP_SHIFT);
 
 	return CSS_OK;
 }
@@ -1273,14 +1311,15 @@ static inline css_error set_float(css_computed_style *style, uint8_t type)
 #define FONT_FAMILY_SHIFT 17
 #define FONT_FAMILY_MASK 0xe0000
 
-static inline css_error set_font_family(css_computed_style *style, uint8_t
-		type, lwc_string **string_arr)
+static inline css_error set_font_family(css_computed_style *style,
+					uint8_t type,
+					lwc_string **string_arr)
 {
 	uint32_t *bits = &style->i.bits[FONT_FAMILY_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~FONT_FAMILY_MASK) | (((uint32_t)type & 0x7) <<
-			FONT_FAMILY_SHIFT);
+	*bits = (*bits & ~FONT_FAMILY_MASK) |
+		(((uint32_t)type & 0x7) << FONT_FAMILY_SHIFT);
 
 	lwc_string **old_string_arr = style->font_family;
 	lwc_string **s;
@@ -1309,14 +1348,16 @@ static inline css_error set_font_family(css_computed_style *style, uint8_t
 #define FONT_SIZE_SHIFT 12
 #define FONT_SIZE_MASK 0x1ff000
 
-static inline css_error set_font_size(css_computed_style *style, uint8_t type,
-		css_fixed length, css_unit unit)
+static inline css_error set_font_size(css_computed_style *style,
+				      uint8_t type,
+				      css_fixed length,
+				      css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[FONT_SIZE_INDEX];
 
 	/* 9bits: uuuuutttt : unit | type */
-	*bits = (*bits & ~FONT_SIZE_MASK) | ((((uint32_t)type & 0xf) | (unit <<
-			4)) << FONT_SIZE_SHIFT);
+	*bits = (*bits & ~FONT_SIZE_MASK) |
+		((((uint32_t)type & 0xf) | (unit << 4)) << FONT_SIZE_SHIFT);
 
 	style->i.font_size = length;
 
@@ -1335,8 +1376,8 @@ static inline css_error set_font_style(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[FONT_STYLE_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~FONT_STYLE_MASK) | (((uint32_t)type & 0x3) <<
-			FONT_STYLE_SHIFT);
+	*bits = (*bits & ~FONT_STYLE_MASK) |
+		(((uint32_t)type & 0x3) << FONT_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -1348,14 +1389,14 @@ static inline css_error set_font_style(css_computed_style *style, uint8_t type)
 #define FONT_VARIANT_SHIFT 13
 #define FONT_VARIANT_MASK 0x6000
 
-static inline css_error set_font_variant(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_font_variant(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[FONT_VARIANT_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~FONT_VARIANT_MASK) | (((uint32_t)type & 0x3) <<
-			FONT_VARIANT_SHIFT);
+	*bits = (*bits & ~FONT_VARIANT_MASK) |
+		(((uint32_t)type & 0x3) << FONT_VARIANT_SHIFT);
 
 	return CSS_OK;
 }
@@ -1372,8 +1413,8 @@ static inline css_error set_font_weight(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[FONT_WEIGHT_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~FONT_WEIGHT_MASK) | (((uint32_t)type & 0xf) <<
-			FONT_WEIGHT_SHIFT);
+	*bits = (*bits & ~FONT_WEIGHT_MASK) |
+		(((uint32_t)type & 0xf) << FONT_WEIGHT_SHIFT);
 
 	return CSS_OK;
 }
@@ -1385,14 +1426,14 @@ static inline css_error set_font_weight(css_computed_style *style, uint8_t type)
 #define GRID_AREA_SHIFT 19
 #define GRID_AREA_MASK 0x80000
 
-static inline css_error set_grid_area(css_computed_style *style, uint8_t type,
-		lwc_string *string)
+static inline css_error
+set_grid_area(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_AREA_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_AREA_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_AREA_SHIFT);
+	*bits = (*bits & ~GRID_AREA_MASK) |
+		(((uint32_t)type & 0x1) << GRID_AREA_SHIFT);
 
 	lwc_string *old_string = style->i.grid_area;
 
@@ -1415,13 +1456,14 @@ static inline css_error set_grid_area(css_computed_style *style, uint8_t type,
 #define GRID_AUTO_COLUMNS_MASK 0x100000
 
 static inline css_error set_grid_auto_columns(css_computed_style *style,
-		uint8_t type, lwc_string *string)
+					      uint8_t type,
+					      lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_AUTO_COLUMNS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_AUTO_COLUMNS_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_AUTO_COLUMNS_SHIFT);
+	*bits = (*bits & ~GRID_AUTO_COLUMNS_MASK) |
+		(((uint32_t)type & 0x1) << GRID_AUTO_COLUMNS_SHIFT);
 
 	lwc_string *old_string = style->i.grid_auto_columns;
 
@@ -1443,14 +1485,14 @@ static inline css_error set_grid_auto_columns(css_computed_style *style,
 #define GRID_AUTO_FLOW_SHIFT 21
 #define GRID_AUTO_FLOW_MASK 0x200000
 
-static inline css_error set_grid_auto_flow(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_auto_flow(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_AUTO_FLOW_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_AUTO_FLOW_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_AUTO_FLOW_SHIFT);
+	*bits = (*bits & ~GRID_AUTO_FLOW_MASK) |
+		(((uint32_t)type & 0x1) << GRID_AUTO_FLOW_SHIFT);
 
 	lwc_string *old_string = style->i.grid_auto_flow;
 
@@ -1472,14 +1514,14 @@ static inline css_error set_grid_auto_flow(css_computed_style *style, uint8_t
 #define GRID_AUTO_ROWS_SHIFT 22
 #define GRID_AUTO_ROWS_MASK 0x400000
 
-static inline css_error set_grid_auto_rows(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_auto_rows(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_AUTO_ROWS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_AUTO_ROWS_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_AUTO_ROWS_SHIFT);
+	*bits = (*bits & ~GRID_AUTO_ROWS_MASK) |
+		(((uint32_t)type & 0x1) << GRID_AUTO_ROWS_SHIFT);
 
 	lwc_string *old_string = style->i.grid_auto_rows;
 
@@ -1501,14 +1543,14 @@ static inline css_error set_grid_auto_rows(css_computed_style *style, uint8_t
 #define GRID_COLUMN_SHIFT 23
 #define GRID_COLUMN_MASK 0x800000
 
-static inline css_error set_grid_column(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_column(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_COLUMN_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_COLUMN_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_COLUMN_SHIFT);
+	*bits = (*bits & ~GRID_COLUMN_MASK) |
+		(((uint32_t)type & 0x1) << GRID_COLUMN_SHIFT);
 
 	lwc_string *old_string = style->i.grid_column;
 
@@ -1530,14 +1572,14 @@ static inline css_error set_grid_column(css_computed_style *style, uint8_t
 #define GRID_COLUMN_END_SHIFT 24
 #define GRID_COLUMN_END_MASK 0x1000000
 
-static inline css_error set_grid_column_end(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_column_end(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_COLUMN_END_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_COLUMN_END_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_COLUMN_END_SHIFT);
+	*bits = (*bits & ~GRID_COLUMN_END_MASK) |
+		(((uint32_t)type & 0x1) << GRID_COLUMN_END_SHIFT);
 
 	lwc_string *old_string = style->i.grid_column_end;
 
@@ -1560,13 +1602,14 @@ static inline css_error set_grid_column_end(css_computed_style *style, uint8_t
 #define GRID_COLUMN_START_MASK 0x2000000
 
 static inline css_error set_grid_column_start(css_computed_style *style,
-		uint8_t type, lwc_string *string)
+					      uint8_t type,
+					      lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_COLUMN_START_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_COLUMN_START_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_COLUMN_START_SHIFT);
+	*bits = (*bits & ~GRID_COLUMN_START_MASK) |
+		(((uint32_t)type & 0x1) << GRID_COLUMN_START_SHIFT);
 
 	lwc_string *old_string = style->i.grid_column_start;
 
@@ -1588,14 +1631,14 @@ static inline css_error set_grid_column_start(css_computed_style *style,
 #define GRID_ROW_SHIFT 26
 #define GRID_ROW_MASK 0x4000000
 
-static inline css_error set_grid_row(css_computed_style *style, uint8_t type,
-		lwc_string *string)
+static inline css_error
+set_grid_row(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_ROW_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_ROW_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_ROW_SHIFT);
+	*bits = (*bits & ~GRID_ROW_MASK) |
+		(((uint32_t)type & 0x1) << GRID_ROW_SHIFT);
 
 	lwc_string *old_string = style->i.grid_row;
 
@@ -1617,14 +1660,14 @@ static inline css_error set_grid_row(css_computed_style *style, uint8_t type,
 #define GRID_ROW_END_SHIFT 27
 #define GRID_ROW_END_MASK 0x8000000
 
-static inline css_error set_grid_row_end(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_row_end(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_ROW_END_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_ROW_END_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_ROW_END_SHIFT);
+	*bits = (*bits & ~GRID_ROW_END_MASK) |
+		(((uint32_t)type & 0x1) << GRID_ROW_END_SHIFT);
 
 	lwc_string *old_string = style->i.grid_row_end;
 
@@ -1646,14 +1689,14 @@ static inline css_error set_grid_row_end(css_computed_style *style, uint8_t
 #define GRID_ROW_START_SHIFT 28
 #define GRID_ROW_START_MASK 0x10000000
 
-static inline css_error set_grid_row_start(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error
+set_grid_row_start(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_ROW_START_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_ROW_START_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_ROW_START_SHIFT);
+	*bits = (*bits & ~GRID_ROW_START_MASK) |
+		(((uint32_t)type & 0x1) << GRID_ROW_START_SHIFT);
 
 	lwc_string *old_string = style->i.grid_row_start;
 
@@ -1676,13 +1719,14 @@ static inline css_error set_grid_row_start(css_computed_style *style, uint8_t
 #define GRID_TEMPLATE_AREAS_MASK 0x20000000
 
 static inline css_error set_grid_template_areas(css_computed_style *style,
-		uint8_t type, lwc_string *string)
+						uint8_t type,
+						lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_TEMPLATE_AREAS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_TEMPLATE_AREAS_MASK) | (((uint32_t)type & 0x1)
-			<< GRID_TEMPLATE_AREAS_SHIFT);
+	*bits = (*bits & ~GRID_TEMPLATE_AREAS_MASK) |
+		(((uint32_t)type & 0x1) << GRID_TEMPLATE_AREAS_SHIFT);
 
 	lwc_string *old_string = style->i.grid_template_areas;
 
@@ -1705,13 +1749,14 @@ static inline css_error set_grid_template_areas(css_computed_style *style,
 #define GRID_TEMPLATE_COLUMNS_MASK 0x40000000
 
 static inline css_error set_grid_template_columns(css_computed_style *style,
-		uint8_t type, lwc_string *string)
+						  uint8_t type,
+						  lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_TEMPLATE_COLUMNS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_TEMPLATE_COLUMNS_MASK) | (((uint32_t)type & 0x1)
-			<< GRID_TEMPLATE_COLUMNS_SHIFT);
+	*bits = (*bits & ~GRID_TEMPLATE_COLUMNS_MASK) |
+		(((uint32_t)type & 0x1) << GRID_TEMPLATE_COLUMNS_SHIFT);
 
 	lwc_string *old_string = style->i.grid_template_columns;
 
@@ -1734,13 +1779,14 @@ static inline css_error set_grid_template_columns(css_computed_style *style,
 #define GRID_TEMPLATE_ROWS_MASK 0x80000000
 
 static inline css_error set_grid_template_rows(css_computed_style *style,
-		uint8_t type, lwc_string *string)
+					       uint8_t type,
+					       lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[GRID_TEMPLATE_ROWS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~GRID_TEMPLATE_ROWS_MASK) | (((uint32_t)type & 0x1) <<
-			GRID_TEMPLATE_ROWS_SHIFT);
+	*bits = (*bits & ~GRID_TEMPLATE_ROWS_MASK) |
+		(((uint32_t)type & 0x1) << GRID_TEMPLATE_ROWS_SHIFT);
 
 	lwc_string *old_string = style->i.grid_template_rows;
 
@@ -1762,11 +1808,13 @@ static inline css_error set_grid_template_rows(css_computed_style *style,
 #define HEIGHT_SHIFT 11
 #define HEIGHT_MASK 0x3f800
 
-static inline css_error set_height(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_height(css_computed_style *style,
+				   uint8_t type,
+				   css_fixed_or_calc length,
+				   css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[HEIGHT_INDEX] & HEIGHT_MASK) >>
-			HEIGHT_SHIFT;
+			     HEIGHT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_HEIGHT_SET) {
@@ -1778,8 +1826,8 @@ static inline css_error set_height(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[HEIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~HEIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit <<
-			2)) << HEIGHT_SHIFT);
+	*bits = (*bits & ~HEIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << HEIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.height.calc = lwc_string_ref(length.calc);
@@ -1797,14 +1845,14 @@ static inline css_error set_height(css_computed_style *style, uint8_t type,
 #define JUSTIFY_CONTENT_SHIFT 20
 #define JUSTIFY_CONTENT_MASK 0x700000
 
-static inline css_error set_justify_content(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_justify_content(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[JUSTIFY_CONTENT_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~JUSTIFY_CONTENT_MASK) | (((uint32_t)type & 0x7) <<
-			JUSTIFY_CONTENT_SHIFT);
+	*bits = (*bits & ~JUSTIFY_CONTENT_MASK) |
+		(((uint32_t)type & 0x7) << JUSTIFY_CONTENT_SHIFT);
 
 	return CSS_OK;
 }
@@ -1816,11 +1864,13 @@ static inline css_error set_justify_content(css_computed_style *style, uint8_t
 #define LEFT_SHIFT 18
 #define LEFT_MASK 0x1fc0000
 
-static inline css_error set_left(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_left(css_computed_style *style,
+				 uint8_t type,
+				 css_fixed_or_calc length,
+				 css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[LEFT_INDEX] & LEFT_MASK) >>
-			LEFT_SHIFT;
+			     LEFT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_LEFT_SET) {
@@ -1832,8 +1882,8 @@ static inline css_error set_left(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[LEFT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~LEFT_MASK) | ((((uint32_t)type & 0x3) | (unit << 2))
-			<< LEFT_SHIFT);
+	*bits = (*bits & ~LEFT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << LEFT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.left.calc = lwc_string_ref(length.calc);
@@ -1851,14 +1901,17 @@ static inline css_error set_left(css_computed_style *style, uint8_t type,
 #define LETTER_SPACING_SHIFT 25
 #define LETTER_SPACING_MASK 0xfe000000
 
-static inline css_error set_letter_spacing(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_letter_spacing(css_computed_style *style,
+					   uint8_t type,
+					   css_fixed length,
+					   css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[LETTER_SPACING_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~LETTER_SPACING_MASK) | ((((uint32_t)type & 0x3) | (
-			unit << 2)) << LETTER_SPACING_SHIFT);
+	*bits = (*bits & ~LETTER_SPACING_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2))
+		 << LETTER_SPACING_SHIFT);
 
 	style->i.letter_spacing = length;
 
@@ -1872,14 +1925,16 @@ static inline css_error set_letter_spacing(css_computed_style *style, uint8_t
 #define LINE_HEIGHT_SHIFT 4
 #define LINE_HEIGHT_MASK 0x7f0
 
-static inline css_error set_line_height(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_line_height(css_computed_style *style,
+					uint8_t type,
+					css_fixed length,
+					css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[LINE_HEIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~LINE_HEIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << LINE_HEIGHT_SHIFT);
+	*bits = (*bits & ~LINE_HEIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << LINE_HEIGHT_SHIFT);
 
 	style->i.line_height = length;
 
@@ -1893,14 +1948,15 @@ static inline css_error set_line_height(css_computed_style *style, uint8_t
 #define LIST_STYLE_IMAGE_SHIFT 0
 #define LIST_STYLE_IMAGE_MASK 0x1
 
-static inline css_error set_list_style_image(css_computed_style *style, uint8_t
-		type, lwc_string *string)
+static inline css_error set_list_style_image(css_computed_style *style,
+					     uint8_t type,
+					     lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[LIST_STYLE_IMAGE_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~LIST_STYLE_IMAGE_MASK) | (((uint32_t)type & 0x1) <<
-			LIST_STYLE_IMAGE_SHIFT);
+	*bits = (*bits & ~LIST_STYLE_IMAGE_MASK) |
+		(((uint32_t)type & 0x1) << LIST_STYLE_IMAGE_SHIFT);
 
 	lwc_string *old_string = style->i.list_style_image;
 
@@ -1922,14 +1978,14 @@ static inline css_error set_list_style_image(css_computed_style *style, uint8_t
 #define LIST_STYLE_POSITION_SHIFT 15
 #define LIST_STYLE_POSITION_MASK 0x18000
 
-static inline css_error set_list_style_position(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_list_style_position(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[LIST_STYLE_POSITION_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~LIST_STYLE_POSITION_MASK) | (((uint32_t)type & 0x3)
-			<< LIST_STYLE_POSITION_SHIFT);
+	*bits = (*bits & ~LIST_STYLE_POSITION_MASK) |
+		(((uint32_t)type & 0x3) << LIST_STYLE_POSITION_SHIFT);
 
 	return CSS_OK;
 }
@@ -1941,14 +1997,14 @@ static inline css_error set_list_style_position(css_computed_style *style,
 #define LIST_STYLE_TYPE_SHIFT 20
 #define LIST_STYLE_TYPE_MASK 0x3f00000
 
-static inline css_error set_list_style_type(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_list_style_type(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[LIST_STYLE_TYPE_INDEX];
 
 	/* 6bits: tttttt : type */
-	*bits = (*bits & ~LIST_STYLE_TYPE_MASK) | (((uint32_t)type & 0x3f) <<
-			LIST_STYLE_TYPE_SHIFT);
+	*bits = (*bits & ~LIST_STYLE_TYPE_MASK) |
+		(((uint32_t)type & 0x3f) << LIST_STYLE_TYPE_SHIFT);
 
 	return CSS_OK;
 }
@@ -1960,11 +2016,14 @@ static inline css_error set_list_style_type(css_computed_style *style, uint8_t
 #define MARGIN_BOTTOM_SHIFT 11
 #define MARGIN_BOTTOM_MASK 0x3f800
 
-static inline css_error set_margin_bottom(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_margin_bottom(css_computed_style *style,
+					  uint8_t type,
+					  css_fixed_or_calc length,
+					  css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MARGIN_BOTTOM_INDEX] &
-			MARGIN_BOTTOM_MASK) >> MARGIN_BOTTOM_SHIFT;
+			      MARGIN_BOTTOM_MASK) >>
+			     MARGIN_BOTTOM_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MARGIN_SET) {
@@ -1976,8 +2035,8 @@ static inline css_error set_margin_bottom(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[MARGIN_BOTTOM_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MARGIN_BOTTOM_MASK) | ((((uint32_t)type & 0x3) | (
-			unit << 2)) << MARGIN_BOTTOM_SHIFT);
+	*bits = (*bits & ~MARGIN_BOTTOM_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MARGIN_BOTTOM_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.margin_bottom.calc = lwc_string_ref(length.calc);
@@ -1995,11 +2054,14 @@ static inline css_error set_margin_bottom(css_computed_style *style, uint8_t
 #define MARGIN_LEFT_SHIFT 18
 #define MARGIN_LEFT_MASK 0x1fc0000
 
-static inline css_error set_margin_left(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_margin_left(css_computed_style *style,
+					uint8_t type,
+					css_fixed_or_calc length,
+					css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MARGIN_LEFT_INDEX] &
-			MARGIN_LEFT_MASK) >> MARGIN_LEFT_SHIFT;
+			      MARGIN_LEFT_MASK) >>
+			     MARGIN_LEFT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MARGIN_SET) {
@@ -2011,8 +2073,8 @@ static inline css_error set_margin_left(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[MARGIN_LEFT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MARGIN_LEFT_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << MARGIN_LEFT_SHIFT);
+	*bits = (*bits & ~MARGIN_LEFT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MARGIN_LEFT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.margin_left.calc = lwc_string_ref(length.calc);
@@ -2030,11 +2092,14 @@ static inline css_error set_margin_left(css_computed_style *style, uint8_t
 #define MARGIN_RIGHT_SHIFT 25
 #define MARGIN_RIGHT_MASK 0xfe000000
 
-static inline css_error set_margin_right(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_margin_right(css_computed_style *style,
+					 uint8_t type,
+					 css_fixed_or_calc length,
+					 css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MARGIN_RIGHT_INDEX] &
-			MARGIN_RIGHT_MASK) >> MARGIN_RIGHT_SHIFT;
+			      MARGIN_RIGHT_MASK) >>
+			     MARGIN_RIGHT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MARGIN_SET) {
@@ -2046,8 +2111,8 @@ static inline css_error set_margin_right(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[MARGIN_RIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MARGIN_RIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << MARGIN_RIGHT_SHIFT);
+	*bits = (*bits & ~MARGIN_RIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MARGIN_RIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.margin_right.calc = lwc_string_ref(length.calc);
@@ -2065,11 +2130,14 @@ static inline css_error set_margin_right(css_computed_style *style, uint8_t
 #define MARGIN_TOP_SHIFT 4
 #define MARGIN_TOP_MASK 0x7f0
 
-static inline css_error set_margin_top(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_margin_top(css_computed_style *style,
+				       uint8_t type,
+				       css_fixed_or_calc length,
+				       css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MARGIN_TOP_INDEX] &
-			MARGIN_TOP_MASK) >> MARGIN_TOP_SHIFT;
+			      MARGIN_TOP_MASK) >>
+			     MARGIN_TOP_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MARGIN_SET) {
@@ -2081,8 +2149,8 @@ static inline css_error set_margin_top(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[MARGIN_TOP_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MARGIN_TOP_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << MARGIN_TOP_SHIFT);
+	*bits = (*bits & ~MARGIN_TOP_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MARGIN_TOP_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.margin_top.calc = lwc_string_ref(length.calc);
@@ -2100,14 +2168,14 @@ static inline css_error set_margin_top(css_computed_style *style, uint8_t type,
 #define MASK_IMAGE_SHIFT 1
 #define MASK_IMAGE_MASK 0x2
 
-static inline css_error set_mask_image(css_computed_style *style, uint8_t type,
-		lwc_string *string)
+static inline css_error
+set_mask_image(css_computed_style *style, uint8_t type, lwc_string *string)
 {
 	uint32_t *bits = &style->i.bits[MASK_IMAGE_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~MASK_IMAGE_MASK) | (((uint32_t)type & 0x1) <<
-			MASK_IMAGE_SHIFT);
+	*bits = (*bits & ~MASK_IMAGE_MASK) |
+		(((uint32_t)type & 0x1) << MASK_IMAGE_SHIFT);
 
 	lwc_string *old_string = style->i.mask_image;
 
@@ -2129,11 +2197,14 @@ static inline css_error set_mask_image(css_computed_style *style, uint8_t type,
 #define MAX_HEIGHT_SHIFT 11
 #define MAX_HEIGHT_MASK 0x3f800
 
-static inline css_error set_max_height(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_max_height(css_computed_style *style,
+				       uint8_t type,
+				       css_fixed_or_calc length,
+				       css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MAX_HEIGHT_INDEX] &
-			MAX_HEIGHT_MASK) >> MAX_HEIGHT_SHIFT;
+			      MAX_HEIGHT_MASK) >>
+			     MAX_HEIGHT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MAX_HEIGHT_SET) {
@@ -2145,8 +2216,8 @@ static inline css_error set_max_height(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[MAX_HEIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MAX_HEIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << MAX_HEIGHT_SHIFT);
+	*bits = (*bits & ~MAX_HEIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MAX_HEIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.max_height.calc = lwc_string_ref(length.calc);
@@ -2164,11 +2235,14 @@ static inline css_error set_max_height(css_computed_style *style, uint8_t type,
 #define MAX_WIDTH_SHIFT 18
 #define MAX_WIDTH_MASK 0x1fc0000
 
-static inline css_error set_max_width(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_max_width(css_computed_style *style,
+				      uint8_t type,
+				      css_fixed_or_calc length,
+				      css_unit unit)
 {
-	uint32_t orig_bits = (style->i.bits[MAX_WIDTH_INDEX] & MAX_WIDTH_MASK)
-			>> MAX_WIDTH_SHIFT;
+	uint32_t orig_bits = (style->i.bits[MAX_WIDTH_INDEX] &
+			      MAX_WIDTH_MASK) >>
+			     MAX_WIDTH_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MAX_WIDTH_SET) {
@@ -2180,8 +2254,8 @@ static inline css_error set_max_width(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[MAX_WIDTH_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MAX_WIDTH_MASK) | ((((uint32_t)type & 0x3) | (unit <<
-			2)) << MAX_WIDTH_SHIFT);
+	*bits = (*bits & ~MAX_WIDTH_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MAX_WIDTH_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.max_width.calc = lwc_string_ref(length.calc);
@@ -2199,11 +2273,14 @@ static inline css_error set_max_width(css_computed_style *style, uint8_t type,
 #define MIN_HEIGHT_SHIFT 25
 #define MIN_HEIGHT_MASK 0xfe000000
 
-static inline css_error set_min_height(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_min_height(css_computed_style *style,
+				       uint8_t type,
+				       css_fixed_or_calc length,
+				       css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[MIN_HEIGHT_INDEX] &
-			MIN_HEIGHT_MASK) >> MIN_HEIGHT_SHIFT;
+			      MIN_HEIGHT_MASK) >>
+			     MIN_HEIGHT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MIN_HEIGHT_SET) {
@@ -2215,8 +2292,8 @@ static inline css_error set_min_height(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[MIN_HEIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MIN_HEIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << MIN_HEIGHT_SHIFT);
+	*bits = (*bits & ~MIN_HEIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MIN_HEIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.min_height.calc = lwc_string_ref(length.calc);
@@ -2234,11 +2311,14 @@ static inline css_error set_min_height(css_computed_style *style, uint8_t type,
 #define MIN_WIDTH_SHIFT 4
 #define MIN_WIDTH_MASK 0x7f0
 
-static inline css_error set_min_width(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_min_width(css_computed_style *style,
+				      uint8_t type,
+				      css_fixed_or_calc length,
+				      css_unit unit)
 {
-	uint32_t orig_bits = (style->i.bits[MIN_WIDTH_INDEX] & MIN_WIDTH_MASK)
-			>> MIN_WIDTH_SHIFT;
+	uint32_t orig_bits = (style->i.bits[MIN_WIDTH_INDEX] &
+			      MIN_WIDTH_MASK) >>
+			     MIN_WIDTH_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_MIN_WIDTH_SET) {
@@ -2250,8 +2330,8 @@ static inline css_error set_min_width(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[MIN_WIDTH_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~MIN_WIDTH_MASK) | ((((uint32_t)type & 0x3) | (unit <<
-			2)) << MIN_WIDTH_SHIFT);
+	*bits = (*bits & ~MIN_WIDTH_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << MIN_WIDTH_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.min_width.calc = lwc_string_ref(length.calc);
@@ -2269,14 +2349,14 @@ static inline css_error set_min_width(css_computed_style *style, uint8_t type,
 #define OPACITY_SHIFT 2
 #define OPACITY_MASK 0x4
 
-static inline css_error set_opacity(css_computed_style *style, uint8_t type,
-		css_fixed fixed)
+static inline css_error
+set_opacity(css_computed_style *style, uint8_t type, css_fixed fixed)
 {
 	uint32_t *bits = &style->i.bits[OPACITY_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~OPACITY_MASK) | (((uint32_t)type & 0x1) <<
-			OPACITY_SHIFT);
+	*bits = (*bits & ~OPACITY_MASK) |
+		(((uint32_t)type & 0x1) << OPACITY_SHIFT);
 
 	style->i.opacity = fixed;
 
@@ -2290,8 +2370,8 @@ static inline css_error set_opacity(css_computed_style *style, uint8_t type,
 #define ORDER_SHIFT 3
 #define ORDER_MASK 0x8
 
-static inline css_error set_order(css_computed_style *style, uint8_t type,
-		int32_t integer)
+static inline css_error
+set_order(css_computed_style *style, uint8_t type, int32_t integer)
 {
 	uint32_t *bits = &style->i.bits[ORDER_INDEX];
 
@@ -2310,14 +2390,14 @@ static inline css_error set_order(css_computed_style *style, uint8_t type,
 #define ORPHANS_SHIFT 4
 #define ORPHANS_MASK 0x10
 
-static inline css_error set_orphans(css_computed_style *style, uint8_t type,
-		int32_t integer)
+static inline css_error
+set_orphans(css_computed_style *style, uint8_t type, int32_t integer)
 {
 	uint32_t *bits = &style->i.bits[ORPHANS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~ORPHANS_MASK) | (((uint32_t)type & 0x1) <<
-			ORPHANS_SHIFT);
+	*bits = (*bits & ~ORPHANS_MASK) |
+		(((uint32_t)type & 0x1) << ORPHANS_SHIFT);
 
 	style->i.orphans = integer;
 
@@ -2331,14 +2411,14 @@ static inline css_error set_orphans(css_computed_style *style, uint8_t type,
 #define OUTLINE_COLOR_SHIFT 17
 #define OUTLINE_COLOR_MASK 0x60000
 
-static inline css_error set_outline_color(css_computed_style *style, uint8_t
-		type, css_color color)
+static inline css_error
+set_outline_color(css_computed_style *style, uint8_t type, css_color color)
 {
 	uint32_t *bits = &style->i.bits[OUTLINE_COLOR_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~OUTLINE_COLOR_MASK) | (((uint32_t)type & 0x3) <<
-			OUTLINE_COLOR_SHIFT);
+	*bits = (*bits & ~OUTLINE_COLOR_MASK) |
+		(((uint32_t)type & 0x3) << OUTLINE_COLOR_SHIFT);
 
 	style->i.outline_color = color;
 
@@ -2352,14 +2432,14 @@ static inline css_error set_outline_color(css_computed_style *style, uint8_t
 #define OUTLINE_STYLE_SHIFT 0
 #define OUTLINE_STYLE_MASK 0xf
 
-static inline css_error set_outline_style(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_outline_style(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[OUTLINE_STYLE_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~OUTLINE_STYLE_MASK) | (((uint32_t)type & 0xf) <<
-			OUTLINE_STYLE_SHIFT);
+	*bits = (*bits & ~OUTLINE_STYLE_MASK) |
+		(((uint32_t)type & 0xf) << OUTLINE_STYLE_SHIFT);
 
 	return CSS_OK;
 }
@@ -2371,14 +2451,16 @@ static inline css_error set_outline_style(css_computed_style *style, uint8_t
 #define OUTLINE_WIDTH_SHIFT 24
 #define OUTLINE_WIDTH_MASK 0xff000000
 
-static inline css_error set_outline_width(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_outline_width(css_computed_style *style,
+					  uint8_t type,
+					  css_fixed length,
+					  css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[OUTLINE_WIDTH_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~OUTLINE_WIDTH_MASK) | ((((uint32_t)type & 0x7) | (
-			unit << 3)) << OUTLINE_WIDTH_SHIFT);
+	*bits = (*bits & ~OUTLINE_WIDTH_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3)) << OUTLINE_WIDTH_SHIFT);
 
 	style->i.outline_width = length;
 
@@ -2397,8 +2479,8 @@ static inline css_error set_overflow_x(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[OVERFLOW_X_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~OVERFLOW_X_MASK) | (((uint32_t)type & 0x7) <<
-			OVERFLOW_X_SHIFT);
+	*bits = (*bits & ~OVERFLOW_X_MASK) |
+		(((uint32_t)type & 0x7) << OVERFLOW_X_SHIFT);
 
 	return CSS_OK;
 }
@@ -2415,8 +2497,8 @@ static inline css_error set_overflow_y(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[OVERFLOW_Y_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~OVERFLOW_Y_MASK) | (((uint32_t)type & 0x7) <<
-			OVERFLOW_Y_SHIFT);
+	*bits = (*bits & ~OVERFLOW_Y_MASK) |
+		(((uint32_t)type & 0x7) << OVERFLOW_Y_SHIFT);
 
 	return CSS_OK;
 }
@@ -2428,11 +2510,14 @@ static inline css_error set_overflow_y(css_computed_style *style, uint8_t type)
 #define PADDING_BOTTOM_SHIFT 26
 #define PADDING_BOTTOM_MASK 0xfc000000
 
-static inline css_error set_padding_bottom(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_padding_bottom(css_computed_style *style,
+					   uint8_t type,
+					   css_fixed_or_calc length,
+					   css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[PADDING_BOTTOM_INDEX] &
-			PADDING_BOTTOM_MASK) >> PADDING_BOTTOM_SHIFT;
+			      PADDING_BOTTOM_MASK) >>
+			     PADDING_BOTTOM_SHIFT;
 
 	/* 6bits: uuuuut : unit | type */
 	if ((orig_bits & 0x1) == CSS_PADDING_SET) {
@@ -2444,8 +2529,9 @@ static inline css_error set_padding_bottom(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[PADDING_BOTTOM_INDEX];
 
 	/* 6bits: uuuuut : unit | type */
-	*bits = (*bits & ~PADDING_BOTTOM_MASK) | ((((uint32_t)type & 0x1) | (
-			unit << 1)) << PADDING_BOTTOM_SHIFT);
+	*bits = (*bits & ~PADDING_BOTTOM_MASK) |
+		((((uint32_t)type & 0x1) | (unit << 1))
+		 << PADDING_BOTTOM_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.padding_bottom.calc = lwc_string_ref(length.calc);
@@ -2463,11 +2549,14 @@ static inline css_error set_padding_bottom(css_computed_style *style, uint8_t
 #define PADDING_LEFT_SHIFT 0
 #define PADDING_LEFT_MASK 0x3f
 
-static inline css_error set_padding_left(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_padding_left(css_computed_style *style,
+					 uint8_t type,
+					 css_fixed_or_calc length,
+					 css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[PADDING_LEFT_INDEX] &
-			PADDING_LEFT_MASK) >> PADDING_LEFT_SHIFT;
+			      PADDING_LEFT_MASK) >>
+			     PADDING_LEFT_SHIFT;
 
 	/* 6bits: uuuuut : unit | type */
 	if ((orig_bits & 0x1) == CSS_PADDING_SET) {
@@ -2479,8 +2568,8 @@ static inline css_error set_padding_left(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[PADDING_LEFT_INDEX];
 
 	/* 6bits: uuuuut : unit | type */
-	*bits = (*bits & ~PADDING_LEFT_MASK) | ((((uint32_t)type & 0x1) | (unit
-			<< 1)) << PADDING_LEFT_SHIFT);
+	*bits = (*bits & ~PADDING_LEFT_MASK) |
+		((((uint32_t)type & 0x1) | (unit << 1)) << PADDING_LEFT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.padding_left.calc = lwc_string_ref(length.calc);
@@ -2498,11 +2587,14 @@ static inline css_error set_padding_left(css_computed_style *style, uint8_t
 #define PADDING_RIGHT_SHIFT 6
 #define PADDING_RIGHT_MASK 0xfc0
 
-static inline css_error set_padding_right(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_padding_right(css_computed_style *style,
+					  uint8_t type,
+					  css_fixed_or_calc length,
+					  css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[PADDING_RIGHT_INDEX] &
-			PADDING_RIGHT_MASK) >> PADDING_RIGHT_SHIFT;
+			      PADDING_RIGHT_MASK) >>
+			     PADDING_RIGHT_SHIFT;
 
 	/* 6bits: uuuuut : unit | type */
 	if ((orig_bits & 0x1) == CSS_PADDING_SET) {
@@ -2514,8 +2606,8 @@ static inline css_error set_padding_right(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[PADDING_RIGHT_INDEX];
 
 	/* 6bits: uuuuut : unit | type */
-	*bits = (*bits & ~PADDING_RIGHT_MASK) | ((((uint32_t)type & 0x1) | (
-			unit << 1)) << PADDING_RIGHT_SHIFT);
+	*bits = (*bits & ~PADDING_RIGHT_MASK) |
+		((((uint32_t)type & 0x1) | (unit << 1)) << PADDING_RIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.padding_right.calc = lwc_string_ref(length.calc);
@@ -2533,11 +2625,14 @@ static inline css_error set_padding_right(css_computed_style *style, uint8_t
 #define PADDING_TOP_SHIFT 12
 #define PADDING_TOP_MASK 0x3f000
 
-static inline css_error set_padding_top(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_padding_top(css_computed_style *style,
+					uint8_t type,
+					css_fixed_or_calc length,
+					css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[PADDING_TOP_INDEX] &
-			PADDING_TOP_MASK) >> PADDING_TOP_SHIFT;
+			      PADDING_TOP_MASK) >>
+			     PADDING_TOP_SHIFT;
 
 	/* 6bits: uuuuut : unit | type */
 	if ((orig_bits & 0x1) == CSS_PADDING_SET) {
@@ -2549,8 +2644,8 @@ static inline css_error set_padding_top(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[PADDING_TOP_INDEX];
 
 	/* 6bits: uuuuut : unit | type */
-	*bits = (*bits & ~PADDING_TOP_MASK) | ((((uint32_t)type & 0x1) | (unit
-			<< 1)) << PADDING_TOP_SHIFT);
+	*bits = (*bits & ~PADDING_TOP_MASK) |
+		((((uint32_t)type & 0x1) | (unit << 1)) << PADDING_TOP_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.padding_top.calc = lwc_string_ref(length.calc);
@@ -2568,14 +2663,14 @@ static inline css_error set_padding_top(css_computed_style *style, uint8_t
 #define PAGE_BREAK_AFTER_SHIFT 29
 #define PAGE_BREAK_AFTER_MASK 0xe0000000
 
-static inline css_error set_page_break_after(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_page_break_after(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[PAGE_BREAK_AFTER_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~PAGE_BREAK_AFTER_MASK) | (((uint32_t)type & 0x7) <<
-			PAGE_BREAK_AFTER_SHIFT);
+	*bits = (*bits & ~PAGE_BREAK_AFTER_MASK) |
+		(((uint32_t)type & 0x7) << PAGE_BREAK_AFTER_SHIFT);
 
 	return CSS_OK;
 }
@@ -2587,14 +2682,14 @@ static inline css_error set_page_break_after(css_computed_style *style, uint8_t
 #define PAGE_BREAK_BEFORE_SHIFT 0
 #define PAGE_BREAK_BEFORE_MASK 0x7
 
-static inline css_error set_page_break_before(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_page_break_before(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[PAGE_BREAK_BEFORE_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~PAGE_BREAK_BEFORE_MASK) | (((uint32_t)type & 0x7) <<
-			PAGE_BREAK_BEFORE_SHIFT);
+	*bits = (*bits & ~PAGE_BREAK_BEFORE_MASK) |
+		(((uint32_t)type & 0x7) << PAGE_BREAK_BEFORE_SHIFT);
 
 	return CSS_OK;
 }
@@ -2606,14 +2701,14 @@ static inline css_error set_page_break_before(css_computed_style *style,
 #define PAGE_BREAK_INSIDE_SHIFT 19
 #define PAGE_BREAK_INSIDE_MASK 0x180000
 
-static inline css_error set_page_break_inside(css_computed_style *style,
-		uint8_t type)
+static inline css_error
+set_page_break_inside(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[PAGE_BREAK_INSIDE_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~PAGE_BREAK_INSIDE_MASK) | (((uint32_t)type & 0x3) <<
-			PAGE_BREAK_INSIDE_SHIFT);
+	*bits = (*bits & ~PAGE_BREAK_INSIDE_MASK) |
+		(((uint32_t)type & 0x3) << PAGE_BREAK_INSIDE_SHIFT);
 
 	return CSS_OK;
 }
@@ -2630,8 +2725,8 @@ static inline css_error set_position(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[POSITION_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~POSITION_MASK) | (((uint32_t)type & 0x7) <<
-			POSITION_SHIFT);
+	*bits = (*bits & ~POSITION_MASK) |
+		(((uint32_t)type & 0x7) << POSITION_SHIFT);
 
 	return CSS_OK;
 }
@@ -2643,14 +2738,14 @@ static inline css_error set_position(css_computed_style *style, uint8_t type)
 #define QUOTES_SHIFT 5
 #define QUOTES_MASK 0x20
 
-static inline css_error set_quotes(css_computed_style *style, uint8_t type,
-		lwc_string **string_arr)
+static inline css_error
+set_quotes(css_computed_style *style, uint8_t type, lwc_string **string_arr)
 {
 	uint32_t *bits = &style->i.bits[QUOTES_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~QUOTES_MASK) | (((uint32_t)type & 0x1) <<
-			QUOTES_SHIFT);
+	*bits = (*bits & ~QUOTES_MASK) |
+		(((uint32_t)type & 0x1) << QUOTES_SHIFT);
 
 	lwc_string **old_string_arr = style->quotes;
 	lwc_string **s;
@@ -2679,11 +2774,13 @@ static inline css_error set_quotes(css_computed_style *style, uint8_t type,
 #define RIGHT_SHIFT 11
 #define RIGHT_MASK 0x3f800
 
-static inline css_error set_right(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_right(css_computed_style *style,
+				  uint8_t type,
+				  css_fixed_or_calc length,
+				  css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[RIGHT_INDEX] & RIGHT_MASK) >>
-			RIGHT_SHIFT;
+			     RIGHT_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_RIGHT_SET) {
@@ -2695,8 +2792,8 @@ static inline css_error set_right(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[RIGHT_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~RIGHT_MASK) | ((((uint32_t)type & 0x3) | (unit << 2))
-			<< RIGHT_SHIFT);
+	*bits = (*bits & ~RIGHT_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << RIGHT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.right.calc = lwc_string_ref(length.calc);
@@ -2714,11 +2811,13 @@ static inline css_error set_right(css_computed_style *style, uint8_t type,
 #define ROW_GAP_SHIFT 4
 #define ROW_GAP_MASK 0xff0
 
-static inline css_error set_row_gap(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_row_gap(css_computed_style *style,
+				    uint8_t type,
+				    css_fixed_or_calc length,
+				    css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[ROW_GAP_INDEX] & ROW_GAP_MASK) >>
-			ROW_GAP_SHIFT;
+			     ROW_GAP_SHIFT;
 
 	/* 8bits: uuuuuttt : unit | type */
 	if ((orig_bits & 0x7) == CSS_ROW_GAP_SET) {
@@ -2730,8 +2829,8 @@ static inline css_error set_row_gap(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[ROW_GAP_INDEX];
 
 	/* 8bits: uuuuuttt : unit | type */
-	*bits = (*bits & ~ROW_GAP_MASK) | ((((uint32_t)type & 0x7) | (unit <<
-			3)) << ROW_GAP_SHIFT);
+	*bits = (*bits & ~ROW_GAP_MASK) |
+		((((uint32_t)type & 0x7) | (unit << 3)) << ROW_GAP_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.row_gap.calc = lwc_string_ref(length.calc);
@@ -2749,14 +2848,14 @@ static inline css_error set_row_gap(css_computed_style *style, uint8_t type,
 #define STROKE_OPACITY_SHIFT 0
 #define STROKE_OPACITY_MASK 0x1
 
-static inline css_error set_stroke_opacity(css_computed_style *style, uint8_t
-		type, css_fixed fixed)
+static inline css_error
+set_stroke_opacity(css_computed_style *style, uint8_t type, css_fixed fixed)
 {
 	uint32_t *bits = &style->i.bits[STROKE_OPACITY_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~STROKE_OPACITY_MASK) | (((uint32_t)type & 0x1) <<
-			STROKE_OPACITY_SHIFT);
+	*bits = (*bits & ~STROKE_OPACITY_MASK) |
+		(((uint32_t)type & 0x1) << STROKE_OPACITY_SHIFT);
 
 	style->i.stroke_opacity = fixed;
 
@@ -2770,14 +2869,14 @@ static inline css_error set_stroke_opacity(css_computed_style *style, uint8_t
 #define TABLE_LAYOUT_SHIFT 21
 #define TABLE_LAYOUT_MASK 0x600000
 
-static inline css_error set_table_layout(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_table_layout(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[TABLE_LAYOUT_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~TABLE_LAYOUT_MASK) | (((uint32_t)type & 0x3) <<
-			TABLE_LAYOUT_SHIFT);
+	*bits = (*bits & ~TABLE_LAYOUT_MASK) |
+		(((uint32_t)type & 0x3) << TABLE_LAYOUT_SHIFT);
 
 	return CSS_OK;
 }
@@ -2794,8 +2893,8 @@ static inline css_error set_text_align(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[TEXT_ALIGN_INDEX];
 
 	/* 4bits: tttt : type */
-	*bits = (*bits & ~TEXT_ALIGN_MASK) | (((uint32_t)type & 0xf) <<
-			TEXT_ALIGN_SHIFT);
+	*bits = (*bits & ~TEXT_ALIGN_MASK) |
+		(((uint32_t)type & 0xf) << TEXT_ALIGN_SHIFT);
 
 	return CSS_OK;
 }
@@ -2807,14 +2906,14 @@ static inline css_error set_text_align(css_computed_style *style, uint8_t type)
 #define TEXT_DECORATION_SHIFT 9
 #define TEXT_DECORATION_MASK 0x3e00
 
-static inline css_error set_text_decoration(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_text_decoration(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[TEXT_DECORATION_INDEX];
 
 	/* 5bits: ttttt : type */
-	*bits = (*bits & ~TEXT_DECORATION_MASK) | (((uint32_t)type & 0x1f) <<
-			TEXT_DECORATION_SHIFT);
+	*bits = (*bits & ~TEXT_DECORATION_MASK) |
+		(((uint32_t)type & 0x1f) << TEXT_DECORATION_SHIFT);
 
 	return CSS_OK;
 }
@@ -2826,11 +2925,14 @@ static inline css_error set_text_decoration(css_computed_style *style, uint8_t
 #define TEXT_INDENT_SHIFT 0
 #define TEXT_INDENT_MASK 0x3f
 
-static inline css_error set_text_indent(css_computed_style *style, uint8_t
-		type, css_fixed_or_calc length, css_unit unit)
+static inline css_error set_text_indent(css_computed_style *style,
+					uint8_t type,
+					css_fixed_or_calc length,
+					css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[TEXT_INDENT_INDEX] &
-			TEXT_INDENT_MASK) >> TEXT_INDENT_SHIFT;
+			      TEXT_INDENT_MASK) >>
+			     TEXT_INDENT_SHIFT;
 
 	/* 6bits: uuuuut : unit | type */
 	if ((orig_bits & 0x1) == CSS_TEXT_INDENT_SET) {
@@ -2842,8 +2944,8 @@ static inline css_error set_text_indent(css_computed_style *style, uint8_t
 	uint32_t *bits = &style->i.bits[TEXT_INDENT_INDEX];
 
 	/* 6bits: uuuuut : unit | type */
-	*bits = (*bits & ~TEXT_INDENT_MASK) | ((((uint32_t)type & 0x1) | (unit
-			<< 1)) << TEXT_INDENT_SHIFT);
+	*bits = (*bits & ~TEXT_INDENT_MASK) |
+		((((uint32_t)type & 0x1) | (unit << 1)) << TEXT_INDENT_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.text_indent.calc = lwc_string_ref(length.calc);
@@ -2861,14 +2963,14 @@ static inline css_error set_text_indent(css_computed_style *style, uint8_t
 #define TEXT_TRANSFORM_SHIFT 6
 #define TEXT_TRANSFORM_MASK 0x1c0
 
-static inline css_error set_text_transform(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_text_transform(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[TEXT_TRANSFORM_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~TEXT_TRANSFORM_MASK) | (((uint32_t)type & 0x7) <<
-			TEXT_TRANSFORM_SHIFT);
+	*bits = (*bits & ~TEXT_TRANSFORM_MASK) |
+		(((uint32_t)type & 0x7) << TEXT_TRANSFORM_SHIFT);
 
 	return CSS_OK;
 }
@@ -2880,8 +2982,10 @@ static inline css_error set_text_transform(css_computed_style *style, uint8_t
 #define TOP_SHIFT 18
 #define TOP_MASK 0x1fc0000
 
-static inline css_error set_top(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_top(css_computed_style *style,
+				uint8_t type,
+				css_fixed_or_calc length,
+				css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[TOP_INDEX] & TOP_MASK) >> TOP_SHIFT;
 
@@ -2895,8 +2999,8 @@ static inline css_error set_top(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[TOP_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~TOP_MASK) | ((((uint32_t)type & 0x3) | (unit << 2))
-			<< TOP_SHIFT);
+	*bits = (*bits & ~TOP_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << TOP_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.top.calc = lwc_string_ref(length.calc);
@@ -2914,14 +3018,14 @@ static inline css_error set_top(css_computed_style *style, uint8_t type,
 #define UNICODE_BIDI_SHIFT 23
 #define UNICODE_BIDI_MASK 0x1800000
 
-static inline css_error set_unicode_bidi(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_unicode_bidi(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[UNICODE_BIDI_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~UNICODE_BIDI_MASK) | (((uint32_t)type & 0x3) <<
-			UNICODE_BIDI_SHIFT);
+	*bits = (*bits & ~UNICODE_BIDI_MASK) |
+		(((uint32_t)type & 0x3) << UNICODE_BIDI_SHIFT);
 
 	return CSS_OK;
 }
@@ -2933,14 +3037,17 @@ static inline css_error set_unicode_bidi(css_computed_style *style, uint8_t
 #define VERTICAL_ALIGN_SHIFT 0
 #define VERTICAL_ALIGN_MASK 0x1ff
 
-static inline css_error set_vertical_align(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_vertical_align(css_computed_style *style,
+					   uint8_t type,
+					   css_fixed length,
+					   css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[VERTICAL_ALIGN_INDEX];
 
 	/* 9bits: uuuuutttt : unit | type */
-	*bits = (*bits & ~VERTICAL_ALIGN_MASK) | ((((uint32_t)type & 0xf) | (
-			unit << 4)) << VERTICAL_ALIGN_SHIFT);
+	*bits = (*bits & ~VERTICAL_ALIGN_MASK) |
+		((((uint32_t)type & 0xf) | (unit << 4))
+		 << VERTICAL_ALIGN_SHIFT);
 
 	style->i.vertical_align = length;
 
@@ -2959,8 +3066,8 @@ static inline css_error set_visibility(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[VISIBILITY_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~VISIBILITY_MASK) | (((uint32_t)type & 0x3) <<
-			VISIBILITY_SHIFT);
+	*bits = (*bits & ~VISIBILITY_MASK) |
+		(((uint32_t)type & 0x3) << VISIBILITY_SHIFT);
 
 	return CSS_OK;
 }
@@ -2977,8 +3084,8 @@ static inline css_error set_white_space(css_computed_style *style, uint8_t type)
 	uint32_t *bits = &style->i.bits[WHITE_SPACE_INDEX];
 
 	/* 3bits: ttt : type */
-	*bits = (*bits & ~WHITE_SPACE_MASK) | (((uint32_t)type & 0x7) <<
-			WHITE_SPACE_SHIFT);
+	*bits = (*bits & ~WHITE_SPACE_MASK) |
+		(((uint32_t)type & 0x7) << WHITE_SPACE_SHIFT);
 
 	return CSS_OK;
 }
@@ -2990,14 +3097,14 @@ static inline css_error set_white_space(css_computed_style *style, uint8_t type)
 #define WIDOWS_SHIFT 0
 #define WIDOWS_MASK 0x1
 
-static inline css_error set_widows(css_computed_style *style, uint8_t type,
-		int32_t integer)
+static inline css_error
+set_widows(css_computed_style *style, uint8_t type, int32_t integer)
 {
 	uint32_t *bits = &style->i.bits[WIDOWS_INDEX];
 
 	/* 1bit: t : type */
-	*bits = (*bits & ~WIDOWS_MASK) | (((uint32_t)type & 0x1) <<
-			WIDOWS_SHIFT);
+	*bits = (*bits & ~WIDOWS_MASK) |
+		(((uint32_t)type & 0x1) << WIDOWS_SHIFT);
 
 	style->i.widows = integer;
 
@@ -3011,11 +3118,13 @@ static inline css_error set_widows(css_computed_style *style, uint8_t type,
 #define WIDTH_SHIFT 25
 #define WIDTH_MASK 0xfe000000
 
-static inline css_error set_width(css_computed_style *style, uint8_t type,
-		css_fixed_or_calc length, css_unit unit)
+static inline css_error set_width(css_computed_style *style,
+				  uint8_t type,
+				  css_fixed_or_calc length,
+				  css_unit unit)
 {
 	uint32_t orig_bits = (style->i.bits[WIDTH_INDEX] & WIDTH_MASK) >>
-			WIDTH_SHIFT;
+			     WIDTH_SHIFT;
 
 	/* 7bits: uuuuutt : unit | type */
 	if ((orig_bits & 0x3) == CSS_WIDTH_SET) {
@@ -3027,8 +3136,8 @@ static inline css_error set_width(css_computed_style *style, uint8_t type,
 	uint32_t *bits = &style->i.bits[WIDTH_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~WIDTH_MASK) | ((((uint32_t)type & 0x3) | (unit << 2))
-			<< WIDTH_SHIFT);
+	*bits = (*bits & ~WIDTH_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << WIDTH_SHIFT);
 
 	if (unit == CSS_UNIT_CALC) {
 		style->i.width.calc = lwc_string_ref(length.calc);
@@ -3046,14 +3155,16 @@ static inline css_error set_width(css_computed_style *style, uint8_t type,
 #define WORD_SPACING_SHIFT 1
 #define WORD_SPACING_MASK 0xfe
 
-static inline css_error set_word_spacing(css_computed_style *style, uint8_t
-		type, css_fixed length, css_unit unit)
+static inline css_error set_word_spacing(css_computed_style *style,
+					 uint8_t type,
+					 css_fixed length,
+					 css_unit unit)
 {
 	uint32_t *bits = &style->i.bits[WORD_SPACING_INDEX];
 
 	/* 7bits: uuuuutt : unit | type */
-	*bits = (*bits & ~WORD_SPACING_MASK) | ((((uint32_t)type & 0x3) | (unit
-			<< 2)) << WORD_SPACING_SHIFT);
+	*bits = (*bits & ~WORD_SPACING_MASK) |
+		((((uint32_t)type & 0x3) | (unit << 2)) << WORD_SPACING_SHIFT);
 
 	style->i.word_spacing = length;
 
@@ -3067,14 +3178,14 @@ static inline css_error set_word_spacing(css_computed_style *style, uint8_t
 #define WRITING_MODE_SHIFT 27
 #define WRITING_MODE_MASK 0x18000000
 
-static inline css_error set_writing_mode(css_computed_style *style, uint8_t
-		type)
+static inline css_error
+set_writing_mode(css_computed_style *style, uint8_t type)
 {
 	uint32_t *bits = &style->i.bits[WRITING_MODE_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~WRITING_MODE_MASK) | (((uint32_t)type & 0x3) <<
-			WRITING_MODE_SHIFT);
+	*bits = (*bits & ~WRITING_MODE_MASK) |
+		(((uint32_t)type & 0x3) << WRITING_MODE_SHIFT);
 
 	return CSS_OK;
 }
@@ -3086,14 +3197,14 @@ static inline css_error set_writing_mode(css_computed_style *style, uint8_t
 #define Z_INDEX_SHIFT 0
 #define Z_INDEX_MASK 0x3
 
-static inline css_error set_z_index(css_computed_style *style, uint8_t type,
-		int32_t integer)
+static inline css_error
+set_z_index(css_computed_style *style, uint8_t type, int32_t integer)
 {
 	uint32_t *bits = &style->i.bits[Z_INDEX_INDEX];
 
 	/* 2bits: tt : type */
-	*bits = (*bits & ~Z_INDEX_MASK) | (((uint32_t)type & 0x3) <<
-			Z_INDEX_SHIFT);
+	*bits = (*bits & ~Z_INDEX_MASK) |
+		(((uint32_t)type & 0x3) << Z_INDEX_SHIFT);
 
 	style->i.z_index = integer;
 

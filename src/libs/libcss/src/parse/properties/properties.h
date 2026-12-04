@@ -124,7 +124,9 @@ css_error css__parse_background_image(css_language *c,
 				      int32_t *ctx,
 				      css_style *result);
 css_error css__parse_background_image_layers(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx, css_style *result);
+					     const parserutils_vector *vector,
+					     int32_t *ctx,
+					     css_style *result);
 css_error css__parse_background_position(css_language *c,
 					 const parserutils_vector *vector,
 					 int32_t *ctx,
@@ -134,7 +136,9 @@ css_error css__parse_background_repeat(css_language *c,
 				       int32_t *ctx,
 				       css_style *result);
 css_error css__parse_background_size(css_language *c,
-		const parserutils_vector *vector, int32_t *ctx, css_style *result);
+				     const parserutils_vector *vector,
+				     int32_t *ctx,
+				     css_style *result);
 css_error css__parse_border(css_language *c,
 			    const parserutils_vector *vector,
 			    int32_t *ctx,

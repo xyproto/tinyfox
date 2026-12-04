@@ -401,7 +401,9 @@ void html_fire_iframe_load(struct hlcache_handle *h, dom_node *node)
 	dom_node_ref(node);
 	js_handle_new_element(htmlc->jsthread, (dom_element *)node);
 	if (!fire_generic_dom_event(corestring_dom_load, node, false, false)) {
-		NSLOG(tinysurf, WARNING, "Unable to dispatch iframe load event");
+		NSLOG(tinysurf,
+		      WARNING,
+		      "Unable to dispatch iframe load event");
 	}
 	dom_node_unref(node);
 }
@@ -456,8 +458,8 @@ static void html_get_dimensions(html_content *htmlc)
 	htmlc->media.aspect_ratio = h > 0 ? FDIV(w, h) : 0;
 	htmlc->media.orientation = w > h ? CSS_MEDIA_ORIENTATION_LANDSCAPE
 					 : CSS_MEDIA_ORIENTATION_PORTRAIT;
-	htmlc->media.resolution.value =
-			FLTTOFIX(browser_window_get_device_pixel_ratio(htmlc->bw));
+	htmlc->media.resolution.value = FLTTOFIX(
+		browser_window_get_device_pixel_ratio(htmlc->bw));
 	htmlc->media.resolution.unit = CSS_UNIT_PX;
 	htmlc->unit_len_ctx.viewport_width = w;
 	htmlc->unit_len_ctx.viewport_height = h;
@@ -1229,7 +1231,8 @@ static void html_reformat(struct content *c, int width, int height)
 						htmlc->unit_len_ctx.device_dpi);
 	viewport_height = css_unit_device2css_px(
 		INTTOFIX(height), htmlc->unit_len_ctx.device_dpi);
-	pixel_ratio = FLTTOFIX(browser_window_get_device_pixel_ratio(htmlc->bw));
+	pixel_ratio = FLTTOFIX(
+		browser_window_get_device_pixel_ratio(htmlc->bw));
 	viewport_changed = htmlc->media.width != viewport_width ||
 			   htmlc->media.height != viewport_height ||
 			   htmlc->media.resolution.value != pixel_ratio;

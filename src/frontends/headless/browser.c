@@ -799,9 +799,11 @@ static void headless_window_handle_click(int argc, char **argv)
 			return;
 		}
 		browser_window_mouse_click(gw->bw,
-			strcmp(button, "LEFT") == 0 ?
-				BROWSER_MOUSE_PRESS_1 : BROWSER_MOUSE_PRESS_2,
-			x, y);
+					   strcmp(button, "LEFT") == 0
+						   ? BROWSER_MOUSE_PRESS_1
+						   : BROWSER_MOUSE_PRESS_2,
+					   x,
+					   y);
 		browser_window_mouse_click(gw->bw, mouse, x, y);
 	}
 }

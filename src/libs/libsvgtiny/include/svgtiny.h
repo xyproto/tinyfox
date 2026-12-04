@@ -22,10 +22,7 @@ typedef int svgtiny_colour;
 #define svgtiny_BLUE(c) ((c) & 0xff)
 #endif
 
-typedef enum {
-	svgtiny_FILL_NONZERO,
-	svgtiny_FILL_EVENODD
-} svgtiny_fill_rule;
+typedef enum { svgtiny_FILL_NONZERO, svgtiny_FILL_EVENODD } svgtiny_fill_rule;
 
 struct svgtiny_shape {
 	float *path;

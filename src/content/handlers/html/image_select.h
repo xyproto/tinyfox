@@ -16,12 +16,17 @@ struct html_image_candidate {
 	double density;
 };
 
-bool html_image_srcset_select(const char *srcset, double source_size,
-		double density, const char *fallback,
-		struct html_image_candidate *candidate);
+bool html_image_srcset_select(const char *srcset,
+			      double source_size,
+			      double density,
+			      const char *fallback,
+			      struct html_image_candidate *candidate);
 
-css_error html_image_source_size(const char *sizes, css_select_ctx *ctx,
-		const css_unit_ctx *units, const css_media *media,
-		double auto_size, double *size);
+css_error html_image_source_size(const char *sizes,
+				 css_select_ctx *ctx,
+				 const css_unit_ctx *units,
+				 const css_media *media,
+				 double auto_size,
+				 double *size);
 
 #endif

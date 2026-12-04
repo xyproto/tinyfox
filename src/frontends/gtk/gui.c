@@ -1460,35 +1460,42 @@ static gboolean nsgtk_screenshot_quit(gpointer data)
 	if (!gtk_widget_get_mapped(request->window) || width <= 0 ||
 	    height <= 0 || native == NULL ||
 	    gtk_native_get_renderer(native) == NULL) {
-		fprintf(stderr, "Cannot capture screenshot: window is not visible\n");
+		fprintf(stderr,
+			"Cannot capture screenshot: window is not visible\n");
 		goto out;
 	}
 
 	paintable = gtk_widget_paintable_new(request->window);
 	snapshot = gtk_snapshot_new();
-	gdk_paintable_snapshot(paintable, GDK_SNAPSHOT(snapshot), width, height);
+	gdk_paintable_snapshot(
+		paintable, GDK_SNAPSHOT(snapshot), width, height);
 	node = gtk_snapshot_free_to_node(snapshot);
 	snapshot = NULL;
 	if (node == NULL) {
-		fprintf(stderr, "Cannot capture screenshot: window has no image\n");
+		fprintf(stderr,
+			"Cannot capture screenshot: window has no image\n");
 		goto out;
 	}
-	texture = gsk_renderer_render_texture(
-		gtk_native_get_renderer(native), node, NULL);
+	texture = gsk_renderer_render_texture(gtk_native_get_renderer(native),
+					      node,
+					      NULL);
 	if (texture == NULL) {
 		fprintf(stderr, "Cannot render screenshot\n");
 		goto out;
 	}
-G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_get_from_texture(texture);
-G_GNUC_END_IGNORE_DEPRECATIONS
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	if (pixbuf == NULL) {
 		fprintf(stderr, "Cannot convert screenshot to an image\n");
 		goto out;
 	}
-	if (!gdk_pixbuf_save(pixbuf, request->path, request->format, &error, NULL)) {
-		fprintf(stderr, "Cannot save screenshot '%s': %s\n",
-			request->path, error->message);
+	if (!gdk_pixbuf_save(
+		    pixbuf, request->path, request->format, &error, NULL)) {
+		fprintf(stderr,
+			"Cannot save screenshot '%s': %s\n",
+			request->path,
+			error->message);
 		goto out;
 	}
 	request->success = true;
@@ -1504,7 +1511,8 @@ out:
 	return G_SOURCE_REMOVE;
 }
 
-static bool nsgtk_parse_screenshot_option(int *argc, char **argv,
+static bool nsgtk_parse_screenshot_option(int *argc,
+					  char **argv,
 					  struct screenshot_request *request)
 {
 	int i, out = 1;
@@ -1517,7 +1525,8 @@ static bool nsgtk_parse_screenshot_option(int *argc, char **argv,
 			const char *ext;
 			if (request->path != NULL || i + 1 >= *argc ||
 			    argv[i + 1][0] == '\0' || argv[i + 1][0] == '-') {
-				fprintf(stderr, "--screenshotquit requires one image path\n");
+				fprintf(stderr,
+					"--screenshotquit requires one image path\n");
 				return false;
 			}
 			request->path = argv[++i];
@@ -1529,7 +1538,8 @@ static bool nsgtk_parse_screenshot_option(int *argc, char **argv,
 				  g_ascii_strcasecmp(ext, ".jpeg") == 0))
 				request->format = "jpeg";
 			else {
-				fprintf(stderr, "Screenshot path must end in .png, .jpg or .jpeg\n");
+				fprintf(stderr,
+					"Screenshot path must end in .png, .jpg or .jpeg\n");
 				return false;
 			}
 		} else {
@@ -1606,23 +1616,27 @@ int main(int argc, char **argv)
 	}
 
 	if (screenshot.path != NULL) {
-		struct nsgtk_scaffolding *scaffold = nsgtk_current_scaffolding();
+		struct nsgtk_scaffolding *scaffold =
+			nsgtk_current_scaffolding();
 		if (scaffold == NULL) {
-			fprintf(stderr, "Cannot capture screenshot: no browser window\n");
+			fprintf(stderr,
+				"Cannot capture screenshot: no browser window\n");
 			nsgtk_finalise();
 			return 1;
 		}
 		screenshot.window = g_object_ref(
 			GTK_WIDGET(nsgtk_scaffolding_window(scaffold)));
-		screenshot_timer = g_timeout_add(10000, nsgtk_screenshot_quit,
-						&screenshot);
+		screenshot_timer = g_timeout_add(10000,
+						 nsgtk_screenshot_quit,
+						 &screenshot);
 	}
 	nsgtk_main();
 
 	if (screenshot.path != NULL) {
 		if (!screenshot.completed) {
 			g_source_remove(screenshot_timer);
-			fprintf(stderr, "Screenshot cancelled before capture\n");
+			fprintf(stderr,
+				"Screenshot cancelled before capture\n");
 		}
 		g_object_unref(screenshot.window);
 	}

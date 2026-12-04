@@ -962,8 +962,10 @@ static void browser_window_iframe_load(void *p)
 		error = guit->misc->schedule(
 			0, browser_window_check_load_scheduled, parent);
 		if (error != NSERROR_OK) {
-			NSLOG(tinysurf, ERROR,
-			      "Unable to schedule parent load check: %d", error);
+			NSLOG(tinysurf,
+			      ERROR,
+			      "Unable to schedule parent load check: %d",
+			      error);
 		}
 	}
 	if (parent != NULL && parent->current_content != NULL &&
@@ -985,7 +987,10 @@ static void browser_window_queue_iframe_load(struct browser_window *bw)
 		bw->iframe_load_queued = true;
 		bw->iframe_load_pending = true;
 	} else {
-		NSLOG(tinysurf, ERROR, "Unable to schedule iframe load: %d", error);
+		NSLOG(tinysurf,
+		      ERROR,
+		      "Unable to schedule iframe load: %d",
+		      error);
 	}
 }
 
@@ -1525,8 +1530,9 @@ static nserror browser_window__handle_error(struct browser_window *bw,
 		}
 		if (host != NULL && user == NULL && authority != NULL &&
 		    !numeric_host &&
-		    memchr(lwc_string_data(host), ':', lwc_string_length(host)) ==
-			    NULL &&
+		    memchr(lwc_string_data(host),
+			   ':',
+			   lwc_string_length(host)) == NULL &&
 		    (strncmp(address, "http://", 7) == 0 ||
 		     strncmp(address, "https://", 8) == 0) &&
 		    (lwc_string_length(host) < 4 ||
@@ -1591,7 +1597,10 @@ static nserror browser_window__handle_error(struct browser_window *bw,
 			nsurl_unref(url);
 			return res;
 		}
-		NSLOG(tinysurf, ERROR, "Unable to navigate to www retry: %d", res);
+		NSLOG(tinysurf,
+		      ERROR,
+		      "Unable to navigate to www retry: %d",
+		      res);
 	}
 
 	switch (code) {
@@ -4527,7 +4536,8 @@ float browser_window_get_scale(struct browser_window *bw)
 float browser_window_get_device_pixel_ratio(struct browser_window *bw)
 {
 	struct browser_window *root;
-	float ratio = FIXTOINT(css_unit_css2device_px(F_1, nscss_screen_dpi) + F_0_5);
+	float ratio = FIXTOINT(css_unit_css2device_px(F_1, nscss_screen_dpi) +
+			       F_0_5);
 
 	if (bw == NULL)
 		return ratio;

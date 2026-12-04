@@ -511,11 +511,12 @@ static nserror nsgtk_print_plot_path(const struct redraw_context *ctx,
 
 	cairo_set_matrix(gtk_print_current_cr, &old_ctm);
 
-	cairo_fill_rule_t old_fill_rule =
-			cairo_get_fill_rule(gtk_print_current_cr);
+	cairo_fill_rule_t old_fill_rule = cairo_get_fill_rule(
+		gtk_print_current_cr);
 	cairo_set_fill_rule(gtk_print_current_cr,
-			pstyle->fill_type == PLOT_OP_TYPE_EVENODD ?
-			CAIRO_FILL_RULE_EVEN_ODD : CAIRO_FILL_RULE_WINDING);
+			    pstyle->fill_type == PLOT_OP_TYPE_EVENODD
+				    ? CAIRO_FILL_RULE_EVEN_ODD
+				    : CAIRO_FILL_RULE_WINDING);
 	if (pstyle->fill_colour != NS_TRANSPARENT) {
 		nsgtk_print_set_colour(pstyle->fill_colour);
 

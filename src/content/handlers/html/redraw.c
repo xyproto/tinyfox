@@ -587,9 +587,12 @@ static bool html_redraw_file(int x,
 
 
 static void html_background_size(const css_computed_style *style,
-		struct hlcache_handle *image, const css_unit_ctx *unit_ctx,
-		double area_width, double area_height,
-		double *width, double *height)
+				 struct hlcache_handle *image,
+				 const css_unit_ctx *unit_ctx,
+				 double area_width,
+				 double area_height,
+				 double *width,
+				 double *height)
 {
 	css_fixed w = -1, h = -1;
 	css_unit wu = CSS_UNIT_PX, hu = CSS_UNIT_PX;
@@ -602,20 +605,23 @@ static void html_background_size(const css_computed_style *style,
 	    type == CSS_BACKGROUND_SIZE_CONTAIN) {
 		if (iw > 0 && ih > 0) {
 			double sx = area_width / iw, sy = area_height / ih;
-			double fit = type == CSS_BACKGROUND_SIZE_COVER ?
-				fmax(sx, sy) : fmin(sx, sy);
+			double fit = type == CSS_BACKGROUND_SIZE_COVER
+					     ? fmax(sx, sy)
+					     : fmin(sx, sy);
 			*width = iw * fit;
 			*height = ih * fit;
 		}
 	} else if (type == CSS_BACKGROUND_SIZE_SET) {
 		if (w >= 0)
-			*width = wu == CSS_UNIT_PCT ?
-				area_width * FIXTOFLT(w) / 100 :
-				FIXTOFLT(css_unit_len2device_px(style, unit_ctx, w, wu));
+			*width = wu == CSS_UNIT_PCT
+					 ? area_width * FIXTOFLT(w) / 100
+					 : FIXTOFLT(css_unit_len2device_px(
+						   style, unit_ctx, w, wu));
 		if (h >= 0)
-			*height = hu == CSS_UNIT_PCT ?
-				area_height * FIXTOFLT(h) / 100 :
-				FIXTOFLT(css_unit_len2device_px(style, unit_ctx, h, hu));
+			*height = hu == CSS_UNIT_PCT
+					  ? area_height * FIXTOFLT(h) / 100
+					  : FIXTOFLT(css_unit_len2device_px(
+						    style, unit_ctx, h, hu));
 		if (w < 0 && h >= 0 && ih > 0)
 			*width = *height * iw / ih;
 		if (h < 0 && w >= 0 && iw > 0)
@@ -765,8 +771,13 @@ static bool html_redraw_background(int x,
 		}
 
 		/* handle background-position */
-		html_background_size(background->style, background->background,
-			unit_len_ctx, width, height, &image_width, &image_height);
+		html_background_size(background->style,
+				     background->background,
+				     unit_len_ctx,
+				     width,
+				     height,
+				     &image_width,
+				     &image_height);
 		if (image_width <= 0 || image_height <= 0) {
 			plot_content = false;
 			plot_colour = true;
@@ -774,8 +785,8 @@ static bool html_redraw_background(int x,
 		css_computed_background_position(
 			background->style, &hpos, &hunit, &vpos, &vunit);
 		if (hunit == CSS_UNIT_PCT) {
-			x += (width - image_width) *
-			     scale * FIXTOFLT(hpos) / 100.;
+			x += (width - image_width) * scale * FIXTOFLT(hpos) /
+			     100.;
 		} else {
 			x += (int)(FIXTOFLT(css_unit_len2device_px(
 					   background->style,
@@ -786,8 +797,8 @@ static bool html_redraw_background(int x,
 		}
 
 		if (vunit == CSS_UNIT_PCT) {
-			y += (height - image_height) *
-			     scale * FIXTOFLT(vpos) / 100.;
+			y += (height - image_height) * scale * FIXTOFLT(vpos) /
+			     100.;
 		} else {
 			y += (int)(FIXTOFLT(css_unit_len2device_px(
 					   background->style,
@@ -997,9 +1008,13 @@ static bool html_redraw_inline_background(int x,
 		}
 
 		/* handle background-position */
-		html_background_size(box->style, box->background, unit_len_ctx,
-			(b.x1 - b.x0) / scale, (b.y1 - b.y0) / scale,
-			&image_width, &image_height);
+		html_background_size(box->style,
+				     box->background,
+				     unit_len_ctx,
+				     (b.x1 - b.x0) / scale,
+				     (b.y1 - b.y0) / scale,
+				     &image_width,
+				     &image_height);
 		if (image_width <= 0 || image_height <= 0) {
 			plot_content = false;
 			plot_colour = true;
@@ -1007,8 +1022,7 @@ static bool html_redraw_inline_background(int x,
 		css_computed_background_position(
 			box->style, &hpos, &hunit, &vpos, &vunit);
 		if (hunit == CSS_UNIT_PCT) {
-			x += (b.x1 - b.x0 -
-			      image_width * scale) *
+			x += (b.x1 - b.x0 - image_width * scale) *
 			     FIXTOFLT(hpos) / 100.;
 
 			if (!repeat_x &&
@@ -1024,8 +1038,7 @@ static bool html_redraw_inline_background(int x,
 		}
 
 		if (vunit == CSS_UNIT_PCT) {
-			y += (b.y1 - b.y0 -
-			      image_height * scale) *
+			y += (b.y1 - b.y0 - image_height * scale) *
 			     FIXTOFLT(vpos) / 100.;
 		} else {
 			y += (int)(FIXTOFLT(css_unit_len2device_px(box->style,

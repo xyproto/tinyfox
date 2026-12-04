@@ -13,34 +13,21 @@ static const struct {
 	const char *smooth;
 	const char *expanded;
 } cubic_paths[] = {
-	{
-		"M10 20 C15 25 25 40 30 50 S45 65 50 70 65 85 70 90",
-		"M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
-		"C55 75 65 85 70 90"
-	},
-	{
-		"M10 20 c5 5 15 20 20 30 s15 15 20 20 15 15 20 20",
-		"M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
-		"C55 75 65 85 70 90"
-	},
-	{
-		"M10 20 C15 25 25 40 30 50 S45 65 50 70 S65 85 70 90",
-		"M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
-		"C55 75 65 85 70 90"
-	},
-	{
-		"M10 20 C15 25 25 40 30 50 A10 10 0 0 1 50 50 S65 65 70 70",
-		"M10 20 C15 25 25 40 30 50 A10 10 0 0 1 50 50 C50 50 65 65 70 70"
-	},
-	{
-		"M10 20 C15 25 25 40 30 50 a10 10 0 0 1 20 0 s15 15 20 20",
-		"M10 20 C15 25 25 40 30 50 a10 10 0 0 1 20 0 C50 50 65 65 70 70"
-	},
-	{
-		"M10 20 C15 25 25 40 30 50 H40 V60 S65 65 70 70",
-		"M10 20 C15 25 25 40 30 50 H40 V60 C40 60 65 65 70 70"
-	}
-};
+	{"M10 20 C15 25 25 40 30 50 S45 65 50 70 65 85 70 90",
+	 "M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
+	 "C55 75 65 85 70 90"},
+	{"M10 20 c5 5 15 20 20 30 s15 15 20 20 15 15 20 20",
+	 "M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
+	 "C55 75 65 85 70 90"},
+	{"M10 20 C15 25 25 40 30 50 S45 65 50 70 S65 85 70 90",
+	 "M10 20 C15 25 25 40 30 50 C35 60 45 65 50 70 "
+	 "C55 75 65 85 70 90"},
+	{"M10 20 C15 25 25 40 30 50 A10 10 0 0 1 50 50 S65 65 70 70",
+	 "M10 20 C15 25 25 40 30 50 A10 10 0 0 1 50 50 C50 50 65 65 70 70"},
+	{"M10 20 C15 25 25 40 30 50 a10 10 0 0 1 20 0 s15 15 20 20",
+	 "M10 20 C15 25 25 40 30 50 a10 10 0 0 1 20 0 C50 50 65 65 70 70"},
+	{"M10 20 C15 25 25 40 30 50 H40 V60 S65 65 70 70",
+	 "M10 20 C15 25 25 40 30 50 H40 V60 C40 60 65 65 70 70"}};
 
 static struct svgtiny_diagram *parse_path(const char *path)
 {
@@ -49,14 +36,20 @@ static struct svgtiny_diagram *parse_path(const char *path)
 	struct svgtiny_diagram *diagram = svgtiny_create();
 
 	ck_assert_ptr_nonnull(diagram);
-	length = snprintf(source, sizeof(source),
-			"<svg xmlns=\"http://www.w3.org/2000/svg\" "
-			"width=\"100\" height=\"100\"><path d=\"%s\"/></svg>",
-			path);
+	length = snprintf(source,
+			  sizeof(source),
+			  "<svg xmlns=\"http://www.w3.org/2000/svg\" "
+			  "width=\"100\" height=\"100\"><path d=\"%s\"/></svg>",
+			  path);
 	ck_assert_int_gt(length, 0);
 	ck_assert_int_lt(length, (int)sizeof(source));
-	ck_assert_int_eq(svgtiny_parse(diagram, source, (size_t)length,
-			"file:///svgpath.svg", 100, 100), svgtiny_OK);
+	ck_assert_int_eq(svgtiny_parse(diagram,
+				       source,
+				       (size_t)length,
+				       "file:///svgpath.svg",
+				       100,
+				       100),
+			 svgtiny_OK);
 	ck_assert_uint_eq(diagram->shape_count, 1);
 	ck_assert_int_eq(diagram->shape[0].fill_rule, svgtiny_FILL_NONZERO);
 	return diagram;
@@ -69,10 +62,11 @@ START_TEST(smooth_cubic_matches_expanded_path)
 	unsigned int i;
 
 	ck_assert_uint_eq(smooth->shape[0].path_length,
-			expanded->shape[0].path_length);
+			  expanded->shape[0].path_length);
 	for (i = 0; i < smooth->shape[0].path_length; i++) {
 		ck_assert_float_eq_tol(smooth->shape[0].path[i],
-				expanded->shape[0].path[i], 0.0001f);
+				       expanded->shape[0].path[i],
+				       0.0001f);
 	}
 	svgtiny_free(smooth);
 	svgtiny_free(expanded);
@@ -97,8 +91,12 @@ static const struct {
 	{"", "4 6 32 16", 0, 8, 32, 16},
 	{"preserveAspectRatio=\"invalid\"", "0 0 32 16", 0, 8, 32, 16},
 	{"preserveAspectRatio=\"xMaxYMax junk\"", "0 0 32 16", 0, 8, 32, 16},
-	{"preserveAspectRatio=\" defer xMidYMin meet \"", "0 0 32 16", 0, 0, 32, 16}
-};
+	{"preserveAspectRatio=\" defer xMidYMin meet \"",
+	 "0 0 32 16",
+	 0,
+	 0,
+	 32,
+	 16}};
 
 START_TEST(viewbox_preserves_aspect_ratio)
 {
@@ -110,18 +108,29 @@ START_TEST(viewbox_preserves_aspect_ratio)
 	float *path;
 
 	ck_assert_ptr_nonnull(diagram);
-	ck_assert_int_eq(sscanf(viewboxes[i].viewbox, "%f %f %f %f",
-			&vx, &vy, &vw, &vh), 4);
-	length = snprintf(source, sizeof(source),
-			"<svg xmlns=\"http://www.w3.org/2000/svg\" "
-			"width=\"32\" height=\"32\" viewBox=\"%s\" %s>"
-			"<path d=\"M%g %gL%g %g\"/></svg>",
-			viewboxes[i].viewbox, viewboxes[i].aspect,
-			vx, vy, vx + vw, vy + vh);
+	ck_assert_int_eq(
+		sscanf(viewboxes[i].viewbox, "%f %f %f %f", &vx, &vy, &vw, &vh),
+		4);
+	length = snprintf(source,
+			  sizeof(source),
+			  "<svg xmlns=\"http://www.w3.org/2000/svg\" "
+			  "width=\"32\" height=\"32\" viewBox=\"%s\" %s>"
+			  "<path d=\"M%g %gL%g %g\"/></svg>",
+			  viewboxes[i].viewbox,
+			  viewboxes[i].aspect,
+			  vx,
+			  vy,
+			  vx + vw,
+			  vy + vh);
 	ck_assert_int_gt(length, 0);
 	ck_assert_int_lt(length, (int)sizeof(source));
-	ck_assert_int_eq(svgtiny_parse(diagram, source, (size_t)length,
-			"file:///viewbox.svg", 32, 32), svgtiny_OK);
+	ck_assert_int_eq(svgtiny_parse(diagram,
+				       source,
+				       (size_t)length,
+				       "file:///viewbox.svg",
+				       32,
+				       32),
+			 svgtiny_OK);
 	ck_assert_int_eq(diagram->width, 32);
 	ck_assert_int_eq(diagram->height, 32);
 	ck_assert_uint_eq(diagram->shape_count, 1);
@@ -154,24 +163,33 @@ START_TEST(fill_rule_inheritance_and_styles)
 		"d=\"M0 0h10v10z\"/>"
 		"<path fill-rule=\"nonzero junk\" d=\"M0 0h10v10z\"/>"
 		"</svg>";
-	const svgtiny_fill_rule expected[] = {
-		svgtiny_FILL_EVENODD, svgtiny_FILL_NONZERO,
-		svgtiny_FILL_NONZERO, svgtiny_FILL_NONZERO,
-		svgtiny_FILL_NONZERO, svgtiny_FILL_EVENODD,
-		svgtiny_FILL_NONZERO, svgtiny_FILL_EVENODD
-	};
+	const svgtiny_fill_rule expected[] = {svgtiny_FILL_EVENODD,
+					      svgtiny_FILL_NONZERO,
+					      svgtiny_FILL_NONZERO,
+					      svgtiny_FILL_NONZERO,
+					      svgtiny_FILL_NONZERO,
+					      svgtiny_FILL_EVENODD,
+					      svgtiny_FILL_NONZERO,
+					      svgtiny_FILL_EVENODD};
 	struct svgtiny_diagram *diagram = svgtiny_create();
 	unsigned int i;
 
 	ck_assert_ptr_nonnull(diagram);
-	ck_assert_int_eq(svgtiny_parse(diagram, source, sizeof(source) - 1,
-			"file:///fill-rule.svg", 100, 100), svgtiny_OK);
+	ck_assert_int_eq(svgtiny_parse(diagram,
+				       source,
+				       sizeof(source) - 1,
+				       "file:///fill-rule.svg",
+				       100,
+				       100),
+			 svgtiny_OK);
 	ck_assert_uint_eq(diagram->shape_count,
-			sizeof(expected) / sizeof(expected[0]));
+			  sizeof(expected) / sizeof(expected[0]));
 	for (i = 0; i < diagram->shape_count; i++) {
 		ck_assert_msg(diagram->shape[i].fill_rule == expected[i],
-				"shape %u: fill-rule %d, expected %d", i,
-				diagram->shape[i].fill_rule, expected[i]);
+			      "shape %u: fill-rule %d, expected %d",
+			      i,
+			      diagram->shape[i].fill_rule,
+			      expected[i]);
 	}
 	svgtiny_free(diagram);
 }
@@ -184,11 +202,15 @@ int main(void)
 	SRunner *runner;
 	int failed;
 
-	tcase_add_loop_test(tc, smooth_cubic_matches_expanded_path, 0,
-			sizeof(cubic_paths) / sizeof(cubic_paths[0]));
+	tcase_add_loop_test(tc,
+			    smooth_cubic_matches_expanded_path,
+			    0,
+			    sizeof(cubic_paths) / sizeof(cubic_paths[0]));
 	tcase_add_test(tc, fill_rule_inheritance_and_styles);
-	tcase_add_loop_test(tc, viewbox_preserves_aspect_ratio, 0,
-			sizeof(viewboxes) / sizeof(viewboxes[0]));
+	tcase_add_loop_test(tc,
+			    viewbox_preserves_aspect_ratio,
+			    0,
+			    sizeof(viewboxes) / sizeof(viewboxes[0]));
 	suite_add_tcase(suite, tc);
 	runner = srunner_create(suite);
 	srunner_run_all(runner, CK_ENV);

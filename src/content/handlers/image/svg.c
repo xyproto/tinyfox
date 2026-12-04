@@ -213,10 +213,11 @@ static bool svg_redraw_internal(svg_content *svg,
 				pstyle.fill_type = PLOT_OP_TYPE_NONE;
 				pstyle.fill_colour = NS_TRANSPARENT;
 			} else {
-				pstyle.fill_type = diagram->shape[i].fill_rule ==
-						svgtiny_FILL_EVENODD ?
-						PLOT_OP_TYPE_EVENODD :
-						PLOT_OP_TYPE_SOLID;
+				pstyle.fill_type =
+					diagram->shape[i].fill_rule ==
+							svgtiny_FILL_EVENODD
+						? PLOT_OP_TYPE_EVENODD
+						: PLOT_OP_TYPE_SOLID;
 				pstyle.fill_colour = BGR(
 					diagram->shape[i].fill);
 			}

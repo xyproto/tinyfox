@@ -1272,10 +1272,13 @@ uint8_t css_computed_white_space(const css_computed_style *style)
 }
 
 uint8_t css_computed_background_size(const css_computed_style *style,
-		css_fixed *width, css_unit *width_unit,
-		css_fixed *height, css_unit *height_unit)
+				     css_fixed *width,
+				     css_unit *width_unit,
+				     css_fixed *height,
+				     css_unit *height_unit)
 {
-	return get_background_size(style, width, width_unit, height, height_unit);
+	return get_background_size(
+		style, width, width_unit, height, height_unit);
 }
 
 uint8_t css_computed_background_position(const css_computed_style *style,

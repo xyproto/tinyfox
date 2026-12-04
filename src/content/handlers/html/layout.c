@@ -155,10 +155,10 @@ static void layout_get_object_dimensions(struct box *box,
 	assert(width != NULL && height != NULL);
 
 	double object_scale = box->object_scale > 0 ? box->object_scale : 1;
-	int intrinsic_width = fmin(INT_MAX,
-			content_get_width(box->object) * object_scale);
-	int intrinsic_height = fmin(INT_MAX,
-			content_get_height(box->object) * object_scale);
+	int intrinsic_width = fmin(
+		INT_MAX, content_get_width(box->object) * object_scale);
+	int intrinsic_height = fmin(
+		INT_MAX, content_get_height(box->object) * object_scale);
 
 	if (max_width >= 0 && min_width > max_width)
 		max_width = min_width;

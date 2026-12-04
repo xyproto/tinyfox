@@ -1752,9 +1752,12 @@ JSValue qjsky_image_current_src(JSContext *ctx, struct dom_node *element)
 
 	qjsky_flush_node_layout(element);
 	box = box_for_node(element);
-	return JS_NewString(ctx, box != NULL && box->object != NULL ?
-			nsurl_access(content_get_url(
-					hlcache_handle_get_content(box->object))) : "");
+	return JS_NewString(
+		ctx,
+		box != NULL && box->object != NULL
+			? nsurl_access(content_get_url(
+				  hlcache_handle_get_content(box->object)))
+			: "");
 }
 
 bool qjsky_node_boxes(struct dom_node *node,
@@ -1989,12 +1992,13 @@ qjsky_css_set_px(JSContext *ctx, JSValueConst obj, const char *name, double px)
 	qjsky_css_set(ctx, obj, name, buf);
 }
 
-static void qjsky_css_length(char *buf, size_t size,
-			      const css_computed_style *style,
-			      const css_unit_ctx *unit_ctx,
-			      bool set,
-			      css_fixed len,
-			      css_unit unit)
+static void qjsky_css_length(char *buf,
+			     size_t size,
+			     const css_computed_style *style,
+			     const css_unit_ctx *unit_ctx,
+			     bool set,
+			     css_fixed len,
+			     css_unit unit)
 {
 	if (!set) {
 		snprintf(buf, size, "auto");
@@ -2003,16 +2007,22 @@ static void qjsky_css_length(char *buf, size_t size,
 	} else if (unit == CSS_UNIT_PX) {
 		qjsky_css_number(buf, size, FIXTOFLT(len), "px");
 	} else {
-		qjsky_css_number(buf, size,
-			FIXTOFLT(css_unit_len2css_px(style, unit_ctx, len, unit)),
-			"px");
+		qjsky_css_number(buf,
+				 size,
+				 FIXTOFLT(css_unit_len2css_px(
+					 style, unit_ctx, len, unit)),
+				 "px");
 	}
 }
 
 static void qjsky_css_set_len(JSContext *ctx,
-		JSValueConst obj, const char *name,
-		const css_computed_style *style, const css_unit_ctx *unit_ctx,
-		bool set, css_fixed len, css_unit unit)
+			      JSValueConst obj,
+			      const char *name,
+			      const css_computed_style *style,
+			      const css_unit_ctx *unit_ctx,
+			      bool set,
+			      css_fixed len,
+			      css_unit unit)
 {
 	char buf[32];
 	qjsky_css_length(buf, sizeof(buf), style, unit_ctx, set, len, unit);
@@ -2888,18 +2898,39 @@ JSValue qjsky_computed_style(JSContext *ctx, struct dom_node *node)
 				style, &w, &wu, &h, &hu);
 			if (size_type == CSS_BACKGROUND_SIZE_COVER ||
 			    size_type == CSS_BACKGROUND_SIZE_CONTAIN) {
-				qjsky_css_set(ctx, values, "background-size",
-					size_type == CSS_BACKGROUND_SIZE_COVER ? "cover" : "contain");
+				qjsky_css_set(
+					ctx,
+					values,
+					"background-size",
+					size_type == CSS_BACKGROUND_SIZE_COVER
+						? "cover"
+						: "contain");
 			} else {
 				char width[32], height[32];
-				const css_unit_ctx *unit_ctx = htmlc != NULL ?
-					&htmlc->unit_len_ctx : NULL;
-				qjsky_css_length(width, sizeof(width), style, unit_ctx,
-					w >= 0, w, wu);
-				qjsky_css_length(height, sizeof(height), style, unit_ctx,
-					h >= 0, h, hu);
-				snprintf(buf, sizeof(buf), "%s %s", width, height);
-				qjsky_css_set(ctx, values, "background-size", buf);
+				const css_unit_ctx *unit_ctx =
+					htmlc != NULL ? &htmlc->unit_len_ctx
+						      : NULL;
+				qjsky_css_length(width,
+						 sizeof(width),
+						 style,
+						 unit_ctx,
+						 w >= 0,
+						 w,
+						 wu);
+				qjsky_css_length(height,
+						 sizeof(height),
+						 style,
+						 unit_ctx,
+						 h >= 0,
+						 h,
+						 hu);
+				snprintf(buf,
+					 sizeof(buf),
+					 "%s %s",
+					 width,
+					 height);
+				qjsky_css_set(
+					ctx, values, "background-size", buf);
 			}
 		}
 		if (css_computed_font_size(style, &len, &unit) ==
@@ -5577,14 +5608,20 @@ void js_event_cleanup(jsthread *thread, struct dom_event *evt)
 		if (dom_string_isequal(type, corestring_dom_click) &&
 		    dom_event_get_is_trusted(evt, &trusted) == DOM_NO_ERR &&
 		    trusted &&
-		    dom_event_is_default_prevented(evt, &prevented) == DOM_NO_ERR &&
+		    dom_event_is_default_prevented(evt, &prevented) ==
+			    DOM_NO_ERR &&
 		    !prevented) {
 			JSValue activate = JS_GetPropertyStr(thread->ctx,
-				thread->generics, "activateLabel");
+							     thread->generics,
+							     "activateLabel");
 			JSValue event = qjsky_event(thread->ctx, evt);
 			JS_FreeValue(thread->ctx,
-				qjsky_call(thread->ctx, activate, JS_UNDEFINED,
-					   1, &event, false));
+				     qjsky_call(thread->ctx,
+						activate,
+						JS_UNDEFINED,
+						1,
+						&event,
+						false));
 			JS_FreeValue(thread->ctx, event);
 			JS_FreeValue(thread->ctx, activate);
 		}

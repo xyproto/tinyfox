@@ -204,8 +204,10 @@ uint8_t css_computed_background_image(const css_computed_style *style,
 
 /* Negative lengths represent auto. */
 uint8_t css_computed_background_size(const css_computed_style *style,
-		css_fixed *width, css_unit *width_unit,
-		css_fixed *height, css_unit *height_unit);
+				     css_fixed *width,
+				     css_unit *width_unit,
+				     css_fixed *height,
+				     css_unit *height_unit);
 
 uint8_t css_computed_color(const css_computed_style *style, css_color *color);
 
