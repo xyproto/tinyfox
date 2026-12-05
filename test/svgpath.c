@@ -1,5 +1,5 @@
 /*
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  * Licensed under the MIT License.
  */
 

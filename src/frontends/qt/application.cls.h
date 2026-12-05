@@ -1,13 +1,13 @@
 /*
  * Copyright 2024 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -49,7 +49,7 @@ class NS_Exception
 };
 
 /**
- * class for tinysurf application
+ * class for tinyfox application
  */
 class NS_Application : public QApplication
 {
@@ -57,7 +57,7 @@ class NS_Application : public QApplication
       public:
 	NS_Application(int &argc,
 		       char **argv,
-		       struct tinysurf_table *nsqt_table);
+		       struct tinyfox_table *nsqt_table);
 	~NS_Application();
 
 	bool event(QEvent *event) override;

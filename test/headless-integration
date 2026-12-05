@@ -1,9 +1,9 @@
 #!/usr/bin/python3
 
 '''
-TinySurf automated test runner
+TinyFox automated test runner
 
-This script retrives a test plan from the TinySurf infrastructure and
+This script retrives a test plan from the TinyFox infrastructure and
   executes it using the headless frontend
 '''
 

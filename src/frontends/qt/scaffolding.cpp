@@ -1,13 +1,13 @@
 /*
  * Copyright 2024 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -18,7 +18,7 @@
 
 /**
  * \file
- * Implementation of tinysurf scaffolding (widget) for qt.
+ * Implementation of tinyfox scaffolding (widget) for qt.
  */
 
 #include <QTabBar>
@@ -28,7 +28,7 @@ extern "C" {
 #include "utils/log.h"
 #include "utils/messages.h"
 
-#include "tinysurf/content.h"
+#include "tinyfox/content.h"
 }
 
 #include "qt/application.cls.h"
@@ -196,7 +196,7 @@ NS_Scaffold *NS_Scaffold::get_scaffold(QWidget *page, bool use_current)
 	} else {
 		scaffold = new NS_Scaffold(nullptr);
 	}
-	NSLOG(tinysurf,
+	NSLOG(tinyfox,
 	      DEBUG,
 	      "page:%p use_current:%d current:%p scaffold:%p",
 	      page,

@@ -3,13 +3,13 @@
  * Copyright 2003 Phil Mellor <monkeyson@users.sourceforge.net>
  * Copyright 2020 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -24,8 +24,8 @@
  *
  */
 
-#ifndef TINYSURF_HTML_BOX_H
-#define TINYSURF_HTML_BOX_H
+#ifndef TINYFOX_HTML_BOX_H
+#define TINYFOX_HTML_BOX_H
 
 #include <limits.h>
 #include <stdbool.h>

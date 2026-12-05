@@ -1,5 +1,5 @@
 /*
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
  * Released under the terms of the MIT License,
  *         http://www.opensource.org/licenses/mit-license
@@ -10,8 +10,8 @@
  * Shadow trees: flat tree traversal and per-scope style selection.
  */
 
-#ifndef TINYSURF_HTML_SHADOW_H
-#define TINYSURF_HTML_SHADOW_H
+#ifndef TINYFOX_HTML_SHADOW_H
+#define TINYFOX_HTML_SHADOW_H
 
 #include <libcss/libcss.h>
 

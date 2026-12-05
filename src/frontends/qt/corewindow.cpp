@@ -1,13 +1,13 @@
 /*
  * Copyright 2023 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -26,8 +26,8 @@
 
 extern "C" {
 #include "utils/errors.h"
-#include "tinysurf/types.h"
-#include "tinysurf/plotters.h"
+#include "tinyfox/types.h"
+#include "tinyfox/plotters.h"
 }
 
 #include "qt/corewindow.cls.h"
@@ -59,7 +59,7 @@ void NS_Corewindow::paintEvent(QPaintEvent *event)
 		.priv = NULL,
 	};
 
-	/* tinysurf render clip region coordinates */
+	/* tinyfox render clip region coordinates */
 	clip.x0 = event->rect().left();
 	clip.y0 = event->rect().top();
 	clip.x1 = clip.x0 + event->rect().width();

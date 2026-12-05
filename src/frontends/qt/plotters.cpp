@@ -1,13 +1,13 @@
 /*
  * Copyright 2021 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -29,10 +29,10 @@ extern "C" {
 
 #include "utils/log.h"
 #include "utils/errors.h"
-#include "tinysurf/types.h"
-#include "tinysurf/mouse.h"
-#include "tinysurf/window.h"
-#include "tinysurf/plotters.h"
+#include "tinyfox/types.h"
+#include "tinyfox/mouse.h"
+#include "tinyfox/window.h"
+#include "tinyfox/plotters.h"
 }
 
 #include "qt/window.h"
@@ -41,14 +41,14 @@ extern "C" {
 
 
 /**
- * setup qt painter styles according to tinysurf plot style
+ * setup qt painter styles according to tinyfox plot style
  */
 static nserror nsqt_set_style(QPainter *painter, const plot_style_t *style)
 {
 	QColor fillcolour(style->fill_colour & 0xFF,
 			  (style->fill_colour & 0xFF00) >> 8,
 			  (style->fill_colour & 0xFF0000) >> 16);
-	/*NSLOG(tinysurf, WARNING,"fill_colour %x -> %d,%d,%d",
+	/*NSLOG(tinyfox, WARNING,"fill_colour %x -> %d,%d,%d",
 	      style->fill_colour,
 	      style->fill_colour & 0xFF,
 	      (style->fill_colour & 0xFF00) >>8,
@@ -256,7 +256,7 @@ static nserror nsqt_plot_path(const struct redraw_context *ctx,
 		return NSERROR_OK;
 	}
 	if (p[0] != PLOTTER_PATH_MOVE) {
-		NSLOG(tinysurf, INFO, "Path does not start with move");
+		NSLOG(tinyfox, INFO, "Path does not start with move");
 		return NSERROR_INVALID;
 	}
 
@@ -286,7 +286,7 @@ static nserror nsqt_plot_path(const struct redraw_context *ctx,
 			break;
 
 		default:
-			NSLOG(tinysurf, INFO, "bad path command %f", p[idx]);
+			NSLOG(tinyfox, INFO, "bad path command %f", p[idx]);
 			return NSERROR_INVALID;
 		}
 	}

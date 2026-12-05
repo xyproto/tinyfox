@@ -1,13 +1,13 @@
 /*
  * Copyright 2009 John-Mark Bell <jmb@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.	 See the
  * GNU General Public License for more details.
@@ -38,7 +38,7 @@
 #include <nsutils/time.h>
 #include <nsutils/base64.h>
 
-#include "tinysurf/inttypes.h"
+#include "tinyfox/inttypes.h"
 #include "utils/config.h"
 #include "utils/corestrings.h"
 #include "utils/log.h"
@@ -48,7 +48,7 @@
 #include "utils/time.h"
 #include "utils/http.h"
 #include "utils/nsoption.h"
-#include "tinysurf/misc.h"
+#include "tinyfox/misc.h"
 #include "desktop/gui_internal.h"
 
 #include "content/fetch.h"

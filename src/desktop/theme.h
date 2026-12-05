@@ -1,13 +1,13 @@
 /*
  * Copyright 2014 Vincent Sanders <vince@nesturf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -20,8 +20,8 @@
  * GUI Themeing interface.
  */
 
-#ifndef _TINYSURF_DESKTOP_THEME_H_
-#define _TINYSURF_DESKTOP_THEME_H_
+#ifndef _TINYFOX_DESKTOP_THEME_H_
+#define _TINYFOX_DESKTOP_THEME_H_
 
 /* In platform specific theme_install.c. */
 

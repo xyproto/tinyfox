@@ -1,13 +1,13 @@
 /*
  * Copyright 2004 James Bursa <bursa@users.sourceforge.net>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -31,13 +31,13 @@
  * file table.  Use the _ctx versions of the functions to do this.
  */
 
-#ifndef TINYSURF_UTILS_MESSAGES_H_
-#define TINYSURF_UTILS_MESSAGES_H_
+#ifndef TINYFOX_UTILS_MESSAGES_H_
+#define TINYFOX_UTILS_MESSAGES_H_
 
 #include <stdint.h>
 
 #include "utils/errors.h"
-#include "tinysurf/ssl_certs.h"
+#include "tinyfox/ssl_certs.h"
 
 /**
  * Read keys and values from messages file into the standard Messages hash.

@@ -1,13 +1,13 @@
 /*
  * Copyright 2023 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -29,9 +29,9 @@ extern "C" {
 #include "utils/log.h"
 #include "utils/nsoption.h"
 
-#include "tinysurf/plotters.h"
-#include "tinysurf/keypress.h"
-#include "tinysurf/content.h"
+#include "tinyfox/plotters.h"
+#include "tinyfox/keypress.h"
+#include "tinyfox/content.h"
 }
 
 #include "qt/application.cls.h"
@@ -46,7 +46,7 @@ extern "C" {
 #define CARET_FRAME_COUNT (2)
 
 /**
- * tinysurf widget class constructor
+ * tinyfox widget class constructor
  */
 NS_Widget::NS_Widget(QWidget *parent,
 		     NS_Actions *actions,
@@ -147,7 +147,7 @@ void NS_Widget::resizeEvent(QResizeEvent *event)
 
 
 /**
- * redraw the tinysurf browsing widget
+ * redraw the tinyfox browsing widget
  */
 void NS_Widget::paintEvent(QPaintEvent *event)
 {
@@ -158,7 +158,7 @@ void NS_Widget::paintEvent(QPaintEvent *event)
 		.plot = &nsqt_plotters,
 		.priv = painter,
 	};
-	/* tinysurf render clip region coordinates */
+	/* tinyfox render clip region coordinates */
 	struct rect clip = {
 		.x0 = event->rect().left(),
 		.y0 = event->rect().top(),

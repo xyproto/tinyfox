@@ -1,13 +1,13 @@
 /*
  * Copyright 2006 Daniel Silverstone <dsilvers@digital-scurf.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -16,11 +16,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TINYSURF_GTK_CALLBACK_H
-#define TINYSURF_GTK_CALLBACK_H 1
+#ifndef TINYFOX_GTK_CALLBACK_H
+#define TINYFOX_GTK_CALLBACK_H 1
 
 nserror nsgtk_schedule(int t, void (*callback)(void *p), void *p);
 
 bool schedule_run(void);
 
-#endif /* TINYSURF_GTK_CALLBACK_H */
+#endif /* TINYFOX_GTK_CALLBACK_H */

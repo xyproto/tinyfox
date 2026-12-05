@@ -2,13 +2,13 @@
  * Copyright 2007 Rob Kendrick <rjek@netsurf-browser.org>
  * Copyright 2007 Vincent Sanders <vince@debian.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -90,7 +90,7 @@ void headless_fetch_filetype_init(const char *mimefile)
 	fh = fopen(mimefile, "r");
 
 	if (fh == NULL) {
-		NSLOG(tinysurf,
+		NSLOG(tinyfox,
 		      INFO,
 		      "Unable to open a mime.types file, so using a minimal one for you.");
 		return;
@@ -191,7 +191,7 @@ const char *headless_fetch_filetype(const char *unix_path)
 	int l;
 
 	if (stat(unix_path, &statbuf) == 0 && S_ISDIR(statbuf.st_mode)) {
-		return "application/x-tinysurf-directory";
+		return "application/x-tinyfox-directory";
 	}
 
 	l = strlen(unix_path);

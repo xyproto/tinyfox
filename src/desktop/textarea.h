@@ -2,13 +2,13 @@
  * Copyright 2006 John-Mark Bell <jmb@netsurf-browser.org>
  * Copyright 2009 Paul Blokus <paul_pl@users.sourceforge.net>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -22,14 +22,14 @@
  * Single/Multi-line UTF-8 text area interface
  */
 
-#ifndef TINYSURF_DESKTOP_TEXTAREA_H
-#define TINYSURF_DESKTOP_TEXTAREA_H
+#ifndef TINYFOX_DESKTOP_TEXTAREA_H
+#define TINYFOX_DESKTOP_TEXTAREA_H
 
 #include <stdint.h>
 #include <stdbool.h>
 
-#include "tinysurf/plot_style.h"
-#include "tinysurf/mouse.h"
+#include "tinyfox/plot_style.h"
+#include "tinyfox/mouse.h"
 
 struct textarea;
 struct redraw_context;

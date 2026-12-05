@@ -8,12 +8,12 @@
 #include "utils/corestrings.h"
 #include "utils/nsoption.h"
 #include "utils/log.h"
-#include "tinysurf/content.h"
+#include "tinyfox/content.h"
 #include "content/hlcache.h"
 #include "desktop/searchweb.h"
 #include "desktop/gui_internal.h"
 
-struct tinysurf_table *guit;
+struct tinyfox_table *guit;
 
 nserror nslog_set_filter_by_options(void)
 {

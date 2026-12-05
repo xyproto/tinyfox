@@ -1,13 +1,13 @@
 /*
  * Copyright 2004 John M Bell <jmb202@ecs.soton.ac.uk>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -246,18 +246,18 @@ void imagemap_dump(html_content *c)
 
 		map = c->imagemaps[i];
 		while (map != NULL) {
-			NSLOG(tinysurf, INFO, "Imagemap: %s", map->key);
+			NSLOG(tinyfox, INFO, "Imagemap: %s", map->key);
 
 			for (entry = map->list; entry; entry = entry->next) {
 				switch (entry->type) {
 				case IMAGEMAP_DEFAULT:
-					NSLOG(tinysurf,
+					NSLOG(tinyfox,
 					      INFO,
 					      "\tDefault: %s",
 					      nsurl_access(entry->url));
 					break;
 				case IMAGEMAP_RECT:
-					NSLOG(tinysurf,
+					NSLOG(tinyfox,
 					      INFO,
 					      "\tRectangle: %s: [(%d,%d),(%d,%d)]",
 					      nsurl_access(entry->url),
@@ -267,7 +267,7 @@ void imagemap_dump(html_content *c)
 					      entry->bounds.rect.y1);
 					break;
 				case IMAGEMAP_CIRCLE:
-					NSLOG(tinysurf,
+					NSLOG(tinyfox,
 					      INFO,
 					      "\tCircle: %s: [(%d,%d),%d]",
 					      nsurl_access(entry->url),
@@ -276,7 +276,7 @@ void imagemap_dump(html_content *c)
 					      entry->bounds.circle.r);
 					break;
 				case IMAGEMAP_POLY:
-					NSLOG(tinysurf,
+					NSLOG(tinyfox,
 					      INFO,
 					      "\tPolygon: %s:",
 					      nsurl_access(entry->url));

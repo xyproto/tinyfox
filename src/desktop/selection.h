@@ -1,13 +1,13 @@
 /*
  * Copyright 2005 Adrian Lees <adrianl@users.sourceforge.net>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -20,11 +20,11 @@
  * Text selection within browser windows (interface).
  */
 
-#ifndef TINYSURF_DESKTOP_SELECTION_H_
-#define TINYSURF_DESKTOP_SELECTION_H_
+#ifndef TINYFOX_DESKTOP_SELECTION_H_
+#define TINYFOX_DESKTOP_SELECTION_H_
 
 #include <stdbool.h>
-#include "tinysurf/mouse.h"
+#include "tinyfox/mouse.h"
 
 struct box;
 struct browser_window;

@@ -1,13 +1,13 @@
 /*
  * Copyright 2020 Michael Drake <tlsa@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -18,9 +18,9 @@
 
 /**
  * \file
- * TinySurf UI colours (implementation).
+ * TinyFox UI colours (implementation).
  *
- * Builds common colours used throughout TinySurf's interface.
+ * Builds common colours used throughout TinyFox's interface.
  */
 
 #include <stdio.h>
@@ -28,8 +28,8 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#include "tinysurf/inttypes.h"
-#include "tinysurf/plot_style.h"
+#include "tinyfox/inttypes.h"
+#include "tinyfox/plot_style.h"
 
 #include "utils/errors.h"
 #include "utils/nscolour.h"

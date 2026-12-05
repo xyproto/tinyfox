@@ -1,12 +1,12 @@
 /*
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
  * Released under the terms of the MIT License,
  *         http://www.opensource.org/licenses/mit-license
  */
 
-#ifndef TINYSURF_JAVASCRIPT_QUICKJS_GEOMETRY_H
-#define TINYSURF_JAVASCRIPT_QUICKJS_GEOMETRY_H
+#ifndef TINYFOX_JAVASCRIPT_QUICKJS_GEOMETRY_H
+#define TINYFOX_JAVASCRIPT_QUICKJS_GEOMETRY_H
 
 #include <stdbool.h>
 #include <quickjs.h>

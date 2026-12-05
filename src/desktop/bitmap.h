@@ -1,13 +1,13 @@
 /*
  * Copyright 2022 Michael Drake <tlsa@nesturf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -20,13 +20,13 @@
  * Internal core bitmap interface.
  */
 
-#ifndef _TINYSURF_DESKTOP_BITMAP_H_
-#define _TINYSURF_DESKTOP_BITMAP_H_
+#ifndef _TINYFOX_DESKTOP_BITMAP_H_
+#define _TINYFOX_DESKTOP_BITMAP_H_
 
 #include <nsutils/endian.h>
 
-#include "tinysurf/types.h"
-#include "tinysurf/bitmap.h"
+#include "tinyfox/types.h"
+#include "tinyfox/bitmap.h"
 
 /** Pixel format: colour component order. */
 struct bitmap_colour_layout {
@@ -43,12 +43,12 @@ extern bitmap_fmt_t bitmap_fmt;
 extern struct bitmap_colour_layout bitmap_layout;
 
 /**
- * Convert a bitmap pixel to a TinySurf colour (0xAARRGGBB).
+ * Convert a bitmap pixel to a TinyFox colour (0xAARRGGBB).
  *
  * The bitmap must be in the client format.
  *
  * \param[in]  Pointer to a pixel in the bitmap's pixel data.
- * \return The corresponding TinySurf colour.
+ * \return The corresponding TinyFox colour.
  */
 static inline colour bitmap_pixel_to_colour(const uint8_t *pixel)
 {

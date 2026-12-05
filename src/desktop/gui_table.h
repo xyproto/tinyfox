@@ -1,13 +1,13 @@
 /*
  * Copyright 2014 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -21,11 +21,11 @@
  * top level interface table.
  *
  * \note This should probably not be included directly but rather
- * through tinysurf.h or gui_internal.h
+ * through tinyfox.h or gui_internal.h
  */
 
-#ifndef _TINYSURF_DESKTOP_GUI_TABLE_H_
-#define _TINYSURF_DESKTOP_GUI_TABLE_H_
+#ifndef _TINYFOX_DESKTOP_GUI_TABLE_H_
+#define _TINYFOX_DESKTOP_GUI_TABLE_H_
 
 struct gui_misc_table;
 struct gui_window_table;
@@ -41,11 +41,11 @@ struct gui_bitmap_table;
 struct gui_layout_table;
 
 /**
- * TinySurf operation function table
+ * TinyFox operation function table
  *
  * Function table implementing interface operations for the browser core.
  */
-struct tinysurf_table {
+struct tinyfox_table {
 
 	/**
 	 * Browser table.

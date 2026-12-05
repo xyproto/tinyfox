@@ -1,10 +1,10 @@
 /*
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  * Licensed under the MIT License.
  */
 
-#ifndef TINYSURF_HTML_IMAGE_SELECT_H
-#define TINYSURF_HTML_IMAGE_SELECT_H
+#ifndef TINYFOX_HTML_IMAGE_SELECT_H
+#define TINYFOX_HTML_IMAGE_SELECT_H
 
 #include <stdbool.h>
 #include <stddef.h>

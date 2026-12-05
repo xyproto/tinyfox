@@ -1,13 +1,13 @@
 /*
  * Copyright 2021 Vincent Sanders <vince@netsurf-browser.org>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -18,7 +18,7 @@
 
 /**
  * \file
- * Implementation of tinysurf bitmap for qt.
+ * Implementation of tinyfox bitmap for qt.
  */
 
 #include <stddef.h>
@@ -31,9 +31,9 @@ extern "C" {
 #include "utils/utils.h"
 #include "utils/errors.h"
 
-#include "tinysurf/content.h"
-#include "tinysurf/bitmap.h"
-#include "tinysurf/plotters.h"
+#include "tinyfox/content.h"
+#include "tinyfox/bitmap.h"
+#include "tinyfox/plotters.h"
 }
 
 #include "qt/plotters.h"

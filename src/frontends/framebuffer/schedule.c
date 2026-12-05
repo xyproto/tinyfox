@@ -1,13 +1,13 @@
 /*
  * Copyright 2008 Vincent Sanders <vince@simtec.co.uk>
  *
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
- * TinySurf is free software; you can redistribute it and/or modify
+ * TinyFox is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; version 2 of the License.
  *
- * TinySurf is distributed in the hope that it will be useful,
+ * TinyFox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
@@ -202,16 +202,12 @@ void list_schedule(void)
 
 	gettimeofday(&tv, NULL);
 
-	NSLOG(tinysurf,
-	      INFO,
-	      "schedule list at %ld:%ld",
-	      tv.tv_sec,
-	      tv.tv_usec);
+	NSLOG(tinyfox, INFO, "schedule list at %ld:%ld", tv.tv_sec, tv.tv_usec);
 
 	cur_nscb = schedule_list;
 
 	while (cur_nscb != NULL) {
-		NSLOG(tinysurf,
+		NSLOG(tinyfox,
 		      INFO,
 		      "Schedule %p at %ld:%ld",
 		      cur_nscb,

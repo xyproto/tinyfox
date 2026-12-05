@@ -1,12 +1,12 @@
 /*
- * This file is part of TinySurf, https://github.com/xyproto/tinysurf
+ * This file is part of TinyFox, https://github.com/xyproto/tinyfox
  *
  * Released under the terms of the MIT License,
  *         http://www.opensource.org/licenses/mit-license
  */
 
-#ifndef TINYSURF_HEADLESS_DUCK_H
-#define TINYSURF_HEADLESS_DUCK_H
+#ifndef TINYFOX_HEADLESS_DUCK_H
+#define TINYFOX_HEADLESS_DUCK_H
 
 struct gui_window;
 
