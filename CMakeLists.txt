@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(TinyFox VERSION 1.1.14 LANGUAGES C)
+project(TinyFox VERSION 1.1.15 LANGUAGES C)
 
 if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Windows)$")
   message(FATAL_ERROR "TinyFox supports Linux and Windows")
